@@ -30,32 +30,34 @@
       content="Explore UI styles, try them on components and copy design prompts for your coding agent."
     />
     <meta property="og:image" content="https://starvingarc.github.io/agent-ui-atlas/atlas.jpg" />
-    <link rel="icon" href="mark.svg" />
+    <link rel="icon" href="{{mark}}" />
     <script>
-      // Prioritize the featured posters only for home links, not library searches.
+      // Send only the asset needed by the initial view ahead of the HTML.
       const entry = new URLSearchParams(location.search)
       if (entry.get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
-      if ([...entry.keys()].every((key) => key === 'lang')) {
-        for (const href of ['deck-preview.webp', 'deck/liquid-glass.webp']) {
-          const image = document.createElement('link')
-          Object.assign(image, { rel: 'preload', as: 'image', href, fetchPriority: 'high' })
-          document.head.append(image)
-        }
+      const preload = document.createElement('link')
+      preload.rel = 'preload'
+      preload.fetchPriority = 'high'
+      if ([...entry.keys()].every((key) => key === 'lang' || key === 'v')) {
+        Object.assign(preload, { as: 'image', href: 'deck-preview.webp' })
+        document.head.append(preload)
+      } else if (['library', 'styles'].includes(entry.get('view'))) {
+        Object.assign(preload, { as: 'fetch', href: 'atlas.json?v=5', crossOrigin: 'anonymous' })
+        document.head.append(preload)
       }
     </script>
-    <link rel="preload" href="atlas.json?v=4" as="fetch" crossorigin />
-    <link rel="modulepreload" href="samples.js?v=4" />
-    <link rel="modulepreload" href="patterns.js?v=4" />
-    <link rel="modulepreload" href="search.js?v=4" />
-    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=4" />
-    <link rel="stylesheet" href="samples.css?v=4" />
-    <link rel="stylesheet" href="components.css?v=4" />
-    <script type="module" src="atlas.js?v=4"></script>
+    <style>{{atlas.css}}</style>
+    <script type="application/json" id="featured">{{featured}}</script>
+    <script type="module">
+      {{markup.js}}
+      {{search.js}}
+      {{atlas.js}}
+    </script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="#" data-action="home"><img src="mark.svg" alt="" />Agent UI Atlas</a>
+    <div id="startup" role="status"><img src="{{mark}}" alt="" />Agent UI Atlas</div>
+    <header hidden>
+      <a class="brand" href="#" data-action="home"><img src="{{mark}}" alt="" />Agent UI Atlas</a>
       <nav aria-label="Views">
         <button id="deckTab" data-action="deck">Deck</button
         ><button id="libraryTab" data-action="library">Library</button>
@@ -77,12 +79,12 @@
         </a>
       </div>
     </header>
-    <main id="deck">
+    <main id="deck" hidden>
       <div id="fan"></div>
       <div class="caption">
         <div class="title">
           <button id="prev" data-action="prev"></button>
-          <h1 aria-live="polite">Liquid Glass</h1>
+          <h1 aria-live="polite"></h1>
           <button id="next" data-action="next"></button>
         </div>
         <p id="cue"></p>
@@ -104,7 +106,7 @@
       <div id="compare" hidden></div>
       <div id="selection"></div>
       <div id="grid"></div>
-      <button class="pill" id="more" data-action="more"></button>
+      <button class="pill" id="more" data-action="more" hidden></button>
       <a
         id="credits"
         href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/updates/2026-12-22.md"
@@ -114,6 +116,7 @@
     <div id="toast" role="status"></div>
     <noscript>
       <style>
+        #startup,
         header,
         main {
           display: none !important;

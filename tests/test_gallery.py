@@ -1,8 +1,10 @@
 import copy
+import gzip
+import json
 import unittest
 from pathlib import Path
 
-from scripts.render_readmes import load_catalog, render, render_index, site_url
+from scripts.render_readmes import featured_catalog, load_catalog, render, render_home, render_index, site_url
 from scripts.validate_catalog import validate_gallery
 
 
@@ -19,6 +21,42 @@ class TestGallery(unittest.TestCase):
         root = Path(__file__).parents[1] / "docs"
         self.assertEqual(assets, {p.stem for p in (root / "samples").glob("*.webp")})
         self.assertEqual(set(self.catalog["deck"]), {p.stem for p in (root / "deck").glob("*.webp")})
+
+    def test_first_response_supports_deck_details_prompts_and_early_filters(self):
+        data = featured_catalog(self.catalog)
+        by_id = {a["id"]: a for a in data["styles"]}
+        full = {a["id"]: a for a in self.catalog["styles"]}
+        self.assertEqual(data["deck"], self.catalog["deck"])
+        for key in data["deck"]:
+            self.assertEqual(by_id[key], full[key])
+        for key, item in full.items():
+            if item["category"].endswith("_layer"):
+                for field in ("category", "name", "visual_cues", "resources"):
+                    self.assertEqual(by_id[key][field], item[field])
+            elif key not in data["deck"]:
+                self.assertNotIn(key, by_id)
+        for entry in by_id.values():
+            for skill in entry.get("skill_overrides", []):
+                self.assertIn(skill, {s["id"] for s in data["skills"]})
+        for key in ("families", "traits", "components", "layouts", "tones"):
+            self.assertEqual(set(data[key]), set(self.catalog[key]))
+            for tag, label in self.catalog[key].items():
+                for field in ("en", "zh", "group", "aliases"):
+                    self.assertEqual(data[key][tag].get(field), label.get(field))
+
+    def test_home_is_self_contained_and_catalog_text_cannot_end_the_data_element(self):
+        catalog = copy.deepcopy(self.catalog)
+        card = next(s for s in catalog["styles"] if s["id"] == catalog["deck"][0])
+        card["name"]["en"] = 'A </script><div> & "B"'
+        html = render_home(catalog)
+        embedded = html.split('<script type="application/json" id="featured">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(embedded), featured_catalog(catalog))
+        self.assertNotIn("<", embedded)
+        self.assertNotRegex(html, r"<script\b[^>]*\bsrc=")
+        self.assertNotRegex(html, r'<link\b[^>]*rel="stylesheet"')
+        self.assertNotIn("{{atlas.", html)
+        # Leave headroom for small changes while catching accidental inclusion of all records.
+        self.assertLess(len(gzip.compress(html.encode())), 64 * 1024)
 
     def test_bad_gallery_entries_fail_validation(self):
         fixture = copy.deepcopy(self.catalog)

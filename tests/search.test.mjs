@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync } from 'node:fs'
 import test from 'node:test'
 import {
@@ -15,11 +16,19 @@ import { studies } from '../docs/studies.js'
 const docs = new URL('../docs/', import.meta.url)
 const catalog = JSON.parse(readFileSync(new URL('atlas.json', docs)))
 const byId = new Map(catalog.styles.map((s) => [s.id, s]))
-const lookup = createSearch(catalog)
+const lookup = await createSearch(catalog)
 const filters = (query) => readFilters(catalog, new URLSearchParams(query))
 const find = (input = '', query = '', kind = '') => lookup.search(input, filters(query), kind)
 const ids = (...args) => find(...args).matches.map((a) => a.id)
 const sorted = (...args) => ids(...args).sort()
+
+test('the generated home module parses without a blocking import', () => {
+  const html = readFileSync(new URL('index.html', docs), 'utf8')
+  const [, entry] = html.match(/<script type="module">([\s\S]+?)<\/script>/)
+  assert.doesNotMatch(entry, /^\s*import\s/m)
+  assert.doesNotMatch(entry, /\{\{[\w.]+\}\}/)
+  execFileSync(process.execPath, ['--input-type=module', '--check'], { input: entry })
+})
 
 test('every term in both languages returns its representative and every style has a directory entry', () => {
   assert.equal(lookup.directory('').length, Object.keys(catalog.families).length)

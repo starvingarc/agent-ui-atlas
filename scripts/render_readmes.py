@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import sys
 from pathlib import Path
@@ -369,15 +370,53 @@ def render_index(catalog: dict, lang: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def featured_catalog(catalog: dict) -> dict:
+    """Everything needed to browse the deck and copy a complete brief before search loads."""
+    by_id = {a["id"]: a for a in catalog["styles"]}
+    cards = [by_id[key] for key in catalog["deck"]]
+    layers = [a for a in catalog["styles"] if a["category"].endswith("_layer")]
+    fields = ("id", "category", "name", "visual_cues", "resources", "skill_overrides")
+    needed = {key for a in cards + layers for key in a.get("skill_overrides", [])}
+    data = {
+        "deck": catalog["deck"],
+        "styles": cards + [{k: a[k] for k in fields if k in a} for a in layers],
+        "skills": [s for s in catalog["skills"] if s["id"] in needed],
+        "component_groups": catalog["component_groups"],
+        "trait_groups": catalog["trait_groups"],
+        "style_groups": catalog["style_groups"],
+    }
+    # Keep the URL vocabulary so shared filters survive a slow or failed download.
+    for field in ("families", "tones", "layouts", "traits", "components"):
+        data[field] = {
+            key: {k: item[k] for k in ("en", "zh", "group", "aliases") if k in item}
+            for key, item in catalog[field].items()
+        }
+    return data
+
+
+def render_home(catalog: dict) -> str:
+    template = (ROOT / "scripts/index.html").read_text(encoding="utf-8")
+    # The deck needs no second round trip for CSS, JS, or a separate manifest.
+    mark = base64.b64encode((ROOT / "docs/mark.svg").read_bytes()).decode("ascii")
+    template = template.replace("{{mark}}", "data:image/svg+xml;base64," + mark)
+    for asset in ("atlas.css", "markup.js", "search.js", "atlas.js"):
+        source = (ROOT / "docs" / asset).read_text(encoding="utf-8")
+        template = template.replace("{{" + asset + "}}", source)
+    data = json.dumps(featured_catalog(catalog), ensure_ascii=False, separators=(",", ":"))
+    # Catalog text is data, including any literal HTML or closing script tags.
+    return template.replace("{{featured}}", data.replace("<", r"\u003c"))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Fail when generated README files are stale")
-    parser.add_argument("--site", action="store_true", help="Also build the GitHub Pages data file")
+    parser.add_argument("--site", action="store_true", help="Also build the GitHub Pages homepage and data")
     args = parser.parse_args()
     catalog = load_catalog()
     if args.site:
         data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
         (ROOT / "docs/atlas.json").write_text(data, encoding="utf-8")
+        (ROOT / "docs/index.html").write_text(render_home(catalog), encoding="utf-8")
     outputs = {
         ROOT / "docs/catalog.md": render_index(catalog, "en"),
         ROOT / "docs/catalog.zh-CN.md": render_index(catalog, "zh"),

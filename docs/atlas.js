@@ -1,15 +1,5 @@
-import { specimen, escapeHTML as esc } from './samples.js?v=4'
-import {
-  facets,
-  facetKeys,
-  values,
-  readFilters,
-  filterParams,
-  labelTerms,
-  norm,
-  createSearch,
-} from './search.js?v=4'
-
+// Inlined with markup.js and search.js in one module by scripts/index.html.
+const esc = escapeHTML
 const $ = (s) => document.querySelector(s)
 const paths = {
   index: 'M3 5h3v3H3zM10 6.5h11M3 11h3v3H3zM10 12.5h11M3 17h3v3H3zM10 18.5h11',
@@ -60,6 +50,14 @@ let filters,
   styleGroup = '',
   kind = '',
   layers = {}
+let loading = false,
+  loadFailed = false,
+  pendingRecord = '',
+  pendingTheme = '',
+  pendingDemo = '',
+  loadingPreviews = false,
+  previewFailed = false,
+  renderSample
 const types = {
   agent: ['Agent UI', '智能体界面'],
   general: ['General UI', '通用界面'],
@@ -171,6 +169,26 @@ function chrome() {
 function copyButton() {
   return btn('copy', icon('copy') + t('Copy prompt', '复制提示词'), 'pill primary')
 }
+function upgradePoster(i) {
+  const el = fan.children[i]
+  if (el.querySelector('img')) return
+  const img = new Image()
+  img.alt = ''
+  img.draggable = false
+  img.decoding = 'async'
+  img.fetchPriority = i === selected ? 'high' : 'low'
+  img.onerror = () => img.remove()
+  img.src = 'deck/' + cards[i].id + '.webp'
+  el.prepend(img)
+}
+function upgradeNeighbors() {
+  if (listView || navigator.connection?.saveData) return
+  const limit = matchMedia('(max-width: 740px)').matches ? 1 : 3
+  for (let i = 1; i <= limit; i++) {
+    upgradePoster(wrap(selected - i))
+    upgradePoster(wrap(selected + i))
+  }
+}
 function flip(i) {
   selected = wrap(i)
   const a = cards[selected]
@@ -193,6 +211,9 @@ function flip(i) {
     el.tabIndex = delta ? -1 : 0
     el.querySelector('.label b').textContent = name(cards[j])
   }
+  // Use the contact sheet for the sides while the main poster and library load.
+  upgradePoster(selected)
+  if (lookup || loadFailed) upgradeNeighbors()
   const heading = $('.title h1')
   heading.textContent = name(a)
   heading.classList.toggle('long', name(a).length > 14)
@@ -214,9 +235,9 @@ function buildDeck() {
       if ([1, 6, 10, 11].includes(i)) classes.push('type')
       return btn(
         'card',
-        `<img draggable="false" decoding="async" fetchpriority="${i <= 3 || i >= 9 ? 'high' : 'low'}" src="deck/${a.id}.webp" alt=""><span class="folio">${format(i + 1)} / ${cards.length}${icon('star')}</span><span class="label"><b></b>${icon('arrow')}</span>`,
+        `<span class="folio">${format(i + 1)} / ${cards.length}${icon('star')}</span><span class="label"><b></b>${icon('arrow')}</span>`,
         classes.join(' '),
-        `data-index="${i}" style="background-position:${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 50}%"`,
+        `data-index="${i}" style="background-color:${a.sample.accent};background-position:${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 50}%"`,
       )
     })
     .join('')
@@ -238,10 +259,10 @@ function syncURL() {
     lang: lang === 'zh' || param.has('lang') ? lang : '',
     view: listView ? (directory ? 'styles' : 'library') : active ? 'detail' : '',
     group: listView && directory ? styleGroup : '',
-    demo: active ? modal.dataset.example : listView && directory ? comparison : '',
+    demo: active ? modal.dataset.example : pendingDemo || (listView && directory ? comparison : ''),
     linked: listView && !directory && linked ? '1' : '',
-    style: active?.id || (!listView && selected ? cards[selected].id : ''),
-    theme: listView ? theme?.id : '',
+    style: active?.id || pendingRecord || (!listView && selected ? cards[selected].id : ''),
+    theme: listView ? theme?.id || pendingTheme : '',
     q: listView ? query.value : '',
     ...(listView && !directory ? filterParams(filters) : {}),
     type: listView ? kind : '',
@@ -257,9 +278,11 @@ function switchView(toLibrary) {
   chrome()
   if (listView) {
     applyTheme(theme || cards[0])
+    loadLibrary()
     filterBar()
     filter()
   } else {
+    pendingRecord = pendingDemo = pendingTheme = ''
     if (!fan.childElementCount) buildDeck()
     flip(selected)
   }
@@ -338,11 +361,19 @@ function placeMenu(menu) {
   const panel = menu.querySelector('.choices')
   const offset = menu.getBoundingClientRect()
   const margin = 12
-  const left = Math.max(margin, Math.min(offset.left, innerWidth - panel.offsetWidth - margin))
+  // On phones innerWidth can already include the overflowing, unplaced menu.
+  const viewport = document.documentElement
+  const left = Math.max(
+    margin,
+    Math.min(offset.left, viewport.clientWidth - panel.offsetWidth - margin),
+  )
   panel.style.left = left - offset.left + 'px'
   const bottom = panel.getBoundingClientRect().bottom
-  if (bottom > innerHeight - margin)
-    window.scrollBy(0, Math.min(bottom - innerHeight + margin, Math.max(0, offset.top - margin)))
+  if (bottom > viewport.clientHeight - margin)
+    window.scrollBy(
+      0,
+      Math.min(bottom - viewport.clientHeight + margin, Math.max(0, offset.top - margin)),
+    )
 }
 function findTag(input) {
   const menu = input.closest('.facet')
@@ -459,9 +490,9 @@ function refreshTags(counts, convertible) {
     for (const id of filters[key]) badges.push(remove(key, id, label(key, id)))
     for (const row of menu.querySelectorAll('.choice')) {
       const input = row.querySelector('input')
-      const count = counts[key][input.value] || 0
+      const count = counts ? counts[key][input.value] || 0 : ''
       input.checked = filters[key].includes(input.value)
-      input.disabled = !input.checked && !count
+      input.disabled = !input.checked && count === 0
       row.querySelector('small').textContent = count
     }
     menu.querySelector('[data-action="unselect"]').disabled = !filters[key].length
@@ -569,8 +600,14 @@ function renderDirectory() {
   syncURL()
 }
 function filter() {
-  if (directory) return renderDirectory()
   if (!filters.component.length) linked = false
+  if (!lookup) {
+    if (!directory) refreshTags(null, false)
+    libraryStatus()
+    syncURL()
+    return
+  }
+  if (directory) return renderDirectory()
   const result = lookup.search(query.value, filters, kind, linked)
   matches = result.matches
   keywordTags = result.keywordTags
@@ -630,6 +667,7 @@ function more() {
   $('#more').textContent = t('Show more', '加载更多')
 }
 function clearFilters() {
+  pendingRecord = pendingDemo = ''
   linked = false
   query.value = ''
   styleGroup = kind = ''
@@ -650,6 +688,7 @@ function goToIndex(index, family = '', keyword = '', demo = '') {
   switchView(true)
 }
 function setFacet(key, value) {
+  pendingRecord = pendingDemo = ''
   if (key === 'kind') {
     kind = value
     if (kind === 'skills' || kind.endsWith('_layer'))
@@ -720,7 +759,8 @@ function showStudy(bar, id) {
   picker.classList.toggle('active', !!id)
   if (bar.closest('#compare')) {
     comparison = id
-    renderDirectory()
+    pendingRecord = pendingDemo = ''
+    filter()
     return
   }
   modal.dataset.example = id
@@ -919,9 +959,13 @@ function pointerEnd(event) {
 }
 function bind() {
   $('#search-box').insertAdjacentHTML('afterbegin', icon('search'))
-  query.addEventListener('input', filter)
+  query.addEventListener('input', () => {
+    pendingRecord = pendingDemo = ''
+    filter()
+  })
   $('#filters').onchange = (e) => {
     if (e.target.id === 'group') {
+      pendingRecord = pendingDemo = ''
       styleGroup = e.target.value
       for (const group of document.querySelectorAll('.group-link'))
         group.setAttribute('aria-pressed', String(group.dataset.id === styleGroup))
@@ -935,9 +979,14 @@ function bind() {
   $('#filters').oninput = (e) => {
     if (e.target.classList.contains('find-tag')) findTag(e.target)
   }
-  window.addEventListener('resize', () => {
+  const reposition = () => {
     const menu = $('.facet[open]')
     if (menu) placeMenu(menu)
+  }
+  document.fonts?.addEventListener('loadingdone', reposition)
+  window.addEventListener('resize', () => {
+    if (lookup || loadFailed) upgradeNeighbors()
+    reposition()
   })
   document.addEventListener('focusin', (e) => {
     if (!e.target.closest('.facet')) closeMenus()
@@ -1062,6 +1111,11 @@ function bind() {
     if (action === 'close') closeRecord()
     if (action === 'copy') copy(b)
     if (action === 'more') more()
+    if (action === 'retry') {
+      loadLibrary()
+      filter()
+    }
+    if (action === 'retryPreview') loadPreviews()
     if (action === 'share') copy(b)
     if (action === 'directory') goToIndex(true)
     if (action === 'compareStyles') goToIndex(true, '', '', id)
@@ -1078,6 +1132,7 @@ function bind() {
       else goToIndex(false, id)
     }
     if (action === 'group') {
+      pendingRecord = pendingDemo = ''
       styleGroup = id
       $('#group').value = id
       $('#group').classList.toggle('active', !!id)
@@ -1151,13 +1206,17 @@ function restore() {
   }
   param = new URLSearchParams(location.search)
   lang = param.get('lang') === 'zh' ? 'zh' : 'en'
-  const record = byId.get(param.get('style'))
-  theme = byId.get(param.get('theme'))
-  selected = Math.max(0, cards.indexOf(record))
+  const index = cards.findIndex((a) => a.id === param.get('style'))
+  const record = lookup ? byId.get(param.get('style')) : cards[index]
+  theme = lookup ? byId.get(param.get('theme')) : cards.find((a) => a.id === param.get('theme'))
+  selected = Math.max(0, index)
   query.value = param.get('q') || ''
   directory = param.get('view') === 'styles'
   const requested = param.get('demo') === 'chat' ? 'composer' : param.get('demo')
   const demo = Object.hasOwn(catalog.components, requested) ? requested : ''
+  pendingRecord = !lookup && !record ? param.get('style') || '' : ''
+  pendingTheme = !lookup && !theme ? param.get('theme') || '' : ''
+  pendingDemo = pendingRecord ? demo : ''
   comparison = directory ? demo : ''
   styleGroup =
     directory && Object.hasOwn(catalog.style_groups, param.get('group')) ? param.get('group') : ''
@@ -1176,33 +1235,148 @@ function restore() {
       kind ||
       query.value ||
       theme ||
-      (record && !cards.includes(record))
+      pendingTheme ||
+      pendingRecord ||
+      (record && index < 0)
     ),
   )
   if (record && (listView || param.get('view') === 'detail')) openRecord(record, demo || undefined)
 }
-async function start() {
-  const response = await fetch('atlas.json?v=4')
-  catalog = await response.json()
+function libraryStatus() {
+  $('#more').hidden = true
+  $('#count').textContent = loadFailed ? '' : t('Loading…', '正在加载…')
+  const grid = $('#grid')
+  grid.setAttribute('aria-busy', String(!loadFailed))
+  const state = (loadFailed ? 'error-' : 'loading-') + lang
+  if (grid.dataset.state === state) return
+  grid.dataset.state = state
+  const file = t('catalog.md', 'catalog.zh-CN.md')
+  grid.innerHTML = loadFailed
+    ? `<div class="empty" role="alert">${t("Couldn't load the library.", '图库加载失败。')}
+        ${btn('retry', t('Try again', '重新加载'), 'pill primary')}
+        ${link('https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/' + file, t('Browse on GitHub', '在 GitHub 浏览目录'))}</div>`
+    : '<div class="loading-tile" aria-hidden="true"></div>'.repeat(6)
+}
+
+// The featured records all use image samples. Component studies and the full
+// gallery share a renderer, loaded separately so neither can block the deck.
+function specimen(a, detail, example, language) {
+  if (renderSample) return renderSample(a, detail, example, language)
+  if (!example && a.sample.asset)
+    return `<div class="frame" aria-hidden="true">${imageSample(a.sample.asset, detail)}</div>`
+  if (!previewFailed) loadPreviews()
+  const status = !previewFailed
+    ? t('Loading preview…', '正在加载预览…')
+    : detail
+      ? btn('retryPreview', t('Reload preview', '重新加载预览'), 'pill')
+      : t('Preview unavailable', '预览暂时无法加载')
+  return `<div class="frame pending-sample" data-sample="${a.id}" data-example="${example || ''}" data-detail="${detail ? '1' : ''}">${status}</div>`
+}
+function refreshPreviews() {
+  // Replace only previews still on screen, leaving the query, menus and focus intact.
+  for (const frame of document.querySelectorAll('.pending-sample')) {
+    const { sample, detail, example } = frame.dataset
+    frame.outerHTML = specimen(byId.get(sample), !!detail, example, lang)
+  }
+}
+async function loadPreviews() {
+  if (renderSample || loadingPreviews) return
+  loadingPreviews = true
+  const retry = previewFailed
+  previewFailed = false
+  if (retry) refreshPreviews()
+  const sheets = []
+  let timer
+  try {
+    const styles = ['samples.css?v=5', 'components.css?v=5'].map(
+      (href) =>
+        new Promise((resolve, reject) => {
+          const sheet = document.createElement('link')
+          Object.assign(sheet, { rel: 'stylesheet', href, onload: resolve, onerror: reject })
+          sheets.push(sheet)
+          document.head.append(sheet)
+        }),
+    )
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(reject, 30000)
+    })
+    const src = './samples.js?v=5' + (retry ? '&retry=' + Date.now() : '')
+    const [module] = await Promise.race([Promise.all([import(src), ...styles]), timeout])
+    renderSample = module.specimen
+  } catch {
+    for (const sheet of sheets) sheet.remove()
+    previewFailed = true
+  } finally {
+    clearTimeout(timer)
+    loadingPreviews = false
+  }
+  refreshPreviews()
+}
+async function loadLibrary() {
+  if (loading || lookup) return
+  loading = true
+  const retry = loadFailed
+  loadFailed = false
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 30000)
+  try {
+    loadPreviews()
+    const response = await fetch('atlas.json?v=5', {
+      signal: controller.signal,
+      priority: listView ? 'high' : 'low',
+      cache: retry ? 'reload' : 'default',
+    })
+    if (!response.ok) throw new Error('Library HTTP ' + response.status)
+    const full = await response.json()
+    const search = await createSearch(full)
+    byId = new Map(full.styles.map((a) => [a.id, a]))
+    catalog = full
+    lookup = search
+  } catch {
+    loadFailed = true
+    if (listView) libraryStatus()
+    return
+  } finally {
+    clearTimeout(timer)
+    loading = false
+    upgradeNeighbors()
+  }
+  // Do not restore the entry URL here. The user may have changed language,
+  // cards, filters, or even views while the catalog was in flight.
+  $('#grid').removeAttribute('aria-busy')
+  delete $('#grid').dataset.state
+  if (!listView) return
+  if (pendingTheme) {
+    theme = byId.get(pendingTheme)
+    applyTheme(theme || cards[0])
+    filterBar()
+  }
+  const record = byId.get(pendingRecord)
+  const demo = pendingDemo
+  pendingTheme = pendingRecord = pendingDemo = ''
+  filter()
+  if (record) openRecord(record, demo || undefined)
+}
+
+function start() {
+  catalog = JSON.parse($('#featured').textContent)
   byId = new Map(catalog.styles.map((a) => [a.id, a]))
   cards = catalog.deck.map((id) => byId.get(id))
-  lookup = createSearch(catalog)
   bind()
+  $('#startup').hidden = true
+  $('header').hidden = false
   restore()
+  // Let the first frame paint. Opening the library starts the same request immediately.
+  if (!listView)
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (!loadFailed) loadLibrary()
+      }, 0),
+    )
   window.addEventListener('popstate', (event) => {
     restore()
     if (event.state?.scroll) window.scrollTo(0, event.state.scroll)
   })
 }
 
-start().catch((error) => {
-  console.error(error)
-  document.documentElement.lang = t('en', 'zh-CN')
-  $('#library').hidden = true
-  $('#deck').hidden = false
-  $('.title h1').textContent = 'Agent UI Atlas'
-  const file = t('catalog.md', 'catalog.zh-CN.md')
-  $('#cue').innerHTML =
-    t('The gallery could not load.', '图库未能加载。') +
-    `<a href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/${file}">${t('Browse the catalog on GitHub', '在 GitHub 浏览目录')} ↗</a>`
-})
+start()

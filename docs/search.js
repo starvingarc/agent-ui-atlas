@@ -94,7 +94,8 @@ const priority = [
   'midnight-glass',
   'airbnb',
 ]
-export function createSearch(catalog) {
+export async function createSearch(catalog) {
+  let sliceStart = performance.now()
   const glossary = new Map()
   // The same query should reach the same Agent UI collection in either language.
   for (const term of ['agent ui', 'agentic ui', 'ai agent ui', '智能体界面', '智能体交互界面'])
@@ -129,6 +130,12 @@ export function createSearch(catalog) {
   }
   const index = new Map()
   for (const a of [...catalog.styles, ...catalog.skills]) {
+    // Leave room for input and animation on slower phones while indexing.
+    if (index.size % 32 === 0 && performance.now() - sliceStart >= 6) {
+      if (globalThis.scheduler?.yield) await globalThis.scheduler.yield()
+      else await new Promise((resume) => setTimeout(resume, 0))
+      sliceStart = performance.now()
+    }
     const names = [a.id, ...bilingual(a.name)].map(norm)
     const aliases = bilingual(a.aliases).map(norm)
     const fields = [

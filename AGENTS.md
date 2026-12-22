@@ -72,4 +72,4 @@ node --test tests/*.mjs
 
 Keep IDs stable, keep English and Chinese records aligned, and add a canonical HTTPS resource for every new style.
 
-Keep the generated Markdown indexes and READMEs in sync. The Pages workflow builds the ignored `docs/atlas.json` at publish time. See [the build and attribution notes](docs/updates/2026-12-22.md).
+Keep the generated Markdown indexes and READMEs in sync. The Pages workflow generates both `docs/index.html` and `docs/atlas.json` with `--site`. Edit the page template in `scripts/index.html` and the JS and CSS sources in `docs/`. Rebuild before serving locally. See [the build and attribution notes](docs/updates/2026-12-22.md).

@@ -1,12 +1,6 @@
 import { drawStudy } from './studies.js?v=4'
 import { pattern } from './patterns.js?v=4'
-
-export const escapeHTML = (value) =>
-  String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
+import { escapeHTML, imageSample } from './markup.js?v=5'
 
 const covers = {
   '3d-hyperreal-ui': 0,
@@ -286,7 +280,7 @@ export function specimen(a, detail = false, example = '', lang = 'en') {
   let inner
   if (example) inner = componentStudy(a, example, lang)
   else if (asset) {
-    inner = `<img ${detail ? '' : 'loading="lazy"'} class="${asset.startsWith('atlas-') ? 'wide' : ''}" src="samples/${asset}.webp" alt="">`
+    inner = imageSample(asset, detail)
   } else if (motion) {
     inner = `<div class="movement ${motion}"><b>${motionNames[motion]}</b></div>`
   } else inner = drawStudy(a.id, detail) || study(a)
