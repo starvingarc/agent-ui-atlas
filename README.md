@@ -2,7 +2,7 @@
 
 <h1 align="center">Agent UI Atlas</h1>
 
-<h3 align="center"><a href="https://starvingarc.github.io/agent-ui-atlas/?lang=en">Open website ↗</a> &nbsp;·&nbsp; <a href="https://starvingarc.github.io/agent-ui-atlas/?lang=zh">打开中文站 ↗</a></h3>
+<h3 align="center"><a href="https://starvingarc.github.io/agent-ui-atlas/?lang=en">Open website</a> · <a href="https://starvingarc.github.io/agent-ui-atlas/?lang=zh">打开中文站</a></h3>
 
 <p align="center">Explore <strong>1,224 design examples</strong> by style or component.<br>Try a style on a prompt input, table or dialog, then copy the prompt for your coding agent.</p>
 

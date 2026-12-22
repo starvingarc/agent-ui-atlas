@@ -146,8 +146,8 @@ def render(catalog: dict, lang: str) -> str:
     components = catalog["components"]
     full = "docs/catalog.zh-CN.md" if zh else "docs/catalog.md"
     index = {a["id"]: a for a in styles}
-    en_site = f'<a href="{site_url("en")}">{tr("Open website", "English site")} ↗</a>'
-    zh_site = f'<a href="{site_url("zh")}">打开中文站 ↗</a>'
+    en_site = f'<a href="{site_url("en")}">{tr("Open website", "English site")}</a>'
+    zh_site = f'<a href="{site_url("zh")}">打开中文站</a>'
     first, second = (zh_site, en_site) if zh else (en_site, zh_site)
     intro = tr(
         f"Explore <strong>{len(styles):,} design examples</strong> by style or component.<br>"
@@ -162,7 +162,7 @@ def render(catalog: dict, lang: str) -> str:
         "",
         '<h1 align="center">Agent UI Atlas</h1>',
         "",
-        f'<h3 align="center">{first} &nbsp;·&nbsp; {second}</h3>',
+        f'<h3 align="center">{first} · {second}</h3>',
         "",
         f'<p align="center">{intro}</p>',
         "",

@@ -2,7 +2,7 @@
 
 <h1 align="center">Agent UI Atlas</h1>
 
-<h3 align="center"><a href="https://starvingarc.github.io/agent-ui-atlas/?lang=zh">打开中文站 ↗</a> &nbsp;·&nbsp; <a href="https://starvingarc.github.io/agent-ui-atlas/?lang=en">English site ↗</a></h3>
+<h3 align="center"><a href="https://starvingarc.github.io/agent-ui-atlas/?lang=zh">打开中文站</a> · <a href="https://starvingarc.github.io/agent-ui-atlas/?lang=en">English site</a></h3>
 
 <p align="center">按风格和组件查找 <strong>1,224 个设计案例</strong>。<br>在输入框、表格或弹窗上试试效果，再把提示词复制给编程助手。</p>
 
