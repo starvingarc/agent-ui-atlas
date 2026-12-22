@@ -1,3 +1,6 @@
+import { drawStudy } from './studies.js?v=4'
+import { pattern } from './patterns.js?v=4'
+
 export const escapeHTML = (value) =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -7,7 +10,6 @@ export const escapeHTML = (value) =>
 
 const covers = {
   '3d-hyperreal-ui': 0,
-  'kenya-hara-white-gallery': 33,
   'atelier-zero-editorial-collage': 19,
   'modern-dark-cinema': 8,
   'editorial-brutalism': 27,
@@ -99,15 +101,17 @@ const tasks = {
   todoist: ['Today', 'Send agenda', 'Book studio', 'Print posters', 'Schedule'],
   basecamp: ['To-dos', 'Kickoff', 'Design signoff', 'QA checklist', 'Assign'],
 }
-function study(a, example) {
+function study(a) {
   const { accent = '#4561dc' } = a.sample,
-    layout = example || a.sample.layout
+    layout = a.sample.layout
   const k = a.id,
     name = escapeHTML(a.name.en)
   const num = [...k].reduce((n, ch) => n + ch.charCodeAt(0), 0)
   const cover = 'samples/art-' + art[covers[k] ?? num % art.length] + '.webp'
-  const dark = a.families.includes('dark') || a.sample.dark || k === 'astryx-chocolate'
-  const radius = a.families.some((f) => ['corporate', 'grid', 'tech'].includes(f)) ? 0.7 : 2.5
+  const dark = a.tone === 'dark'
+  const radius = a.families.some((f) => ['corporate', 'swiss', 'tech', 'terminal'].includes(f))
+    ? 0.7
+    : 2.5
   const mode = dark ? 'night' : 'day'
   const style = `--spot:${accent};--round:${radius}cqw;--photo:url(${cover});${themes[k] ? '--base:' + themes[k] : ''}`
   const header = `<div class="top"><b>${name}</b><span>Overview　 /　 ${String((num % 24) + 1).padStart(2, '0')}</span></div>`
@@ -227,12 +231,7 @@ ${cli ? '$ git diff --stat' : '- const theme = null'}
         .replace('Team visibility', 'More options')
         .replace('Save changes', 'Continue')
   }
-  if (example === 'tables')
-    content.tables = `<h3>Team</h3><div class="line">Name <span>Role</span><span>Status</span></div><div class="line">Jo Lin <span>Design</span>${action('Active')}</div><div class="line">Alex Li <span>Engineering</span>${action('Away')}</div>`
-  if (example === 'buttons')
-    content.buttons = `<section><h3>Save this project?</h3><p>Changes will be visible to the team.</p><div class="line"><span>Cancel</span>${action('Save project')}</div></section>`
-  const skin = example ? ' skin ' + a.families.join(' ') : ''
-  return `<div class="study${skin} ${layout} ${mode} ${k}" style="${style}">${header + content[layout]}</div>`
+  return `<div class="study ${layout} ${mode} ${k}" style="${style}">${header + content[layout]}</div>`
 }
 const motionNames = {
   'apple-fluid-motion': 'Fluid',
@@ -254,14 +253,42 @@ const motionNames = {
   'styleseed-snap': 'Snap',
   'styleseed-spring': 'Spring',
 }
-export function specimen(a, detail = false, example = '') {
+// Every control uses the same content and dimensions across all styles.
+// It is a comparison study, separate from the linked component libraries.
+function componentStudy(a, mode, lang) {
+  const t = (en, zh) => (lang === 'zh' ? zh : en)
+  const title = escapeHTML(a.name[lang])
+  const bar = `<div class="sample-head"><b>${title}</b><span>•••</span></div>`
+  let body
+  if (mode === 'composer' || mode === 'chat') {
+    body = `<div class="prompt-box">
+     <div class="sample-title">${t('What can I help with?', '今天想做点什么？')}</div>
+     <div class="control"><div>${t('Ask anything…', '输入问题…')}</div>
+       <div class="sample-row"><span>＋　${t('Attach', '添加附件')}</span><b class="cta">↑</b></div>
+     </div></div>`
+  } else if (mode === 'tables') {
+    const row = (one, two, three) =>
+      `<div class="sample-row"><span>${one}</span><span>${two}</span><span>${three}</span></div>`
+    body = `<div class="table-box"><div class="sample-title">${t('Team', '团队成员')}</div><div class="control">
+     ${row(t('Name', '姓名'), t('Role', '角色'), t('Status', '状态'))}
+     ${row('Jo Lin', t('Design', '设计'), '<b class="cta">' + t('Active', '在线') + '</b>')}
+     ${row('Alex Li', t('Engineering', '工程'), t('Away', '离开'))}</div></div>`
+  } else if (mode === 'dialog') {
+    body = `<div class="control dialog-box"><div class="sample-title">${t('Save changes?', '保存更改？')}</div>
+     <div>${t('Your team will see the new version.', '团队成员将看到新版本。')}</div>
+     <div class="sample-row"><span>${t('Cancel', '取消')}</span><b class="cta">${t('Save project', '保存项目')}</b></div></div>`
+  } else body = pattern(mode, t)
+  return `<div class="demo-ui" data-family="${a.families[0]}" data-tone="${a.tone}" style="--swatch:${a.sample.accent}">${bar}${body}</div>`
+}
+
+export function specimen(a, detail = false, example = '', lang = 'en') {
   const { asset, motion } = a.sample
   let inner
-  if (example) inner = study(a, example)
+  if (example) inner = componentStudy(a, example, lang)
   else if (asset) {
     inner = `<img ${detail ? '' : 'loading="lazy"'} class="${asset.startsWith('atlas-') ? 'wide' : ''}" src="samples/${asset}.webp" alt="">`
   } else if (motion) {
     inner = `<div class="movement ${motion}"><b>${motionNames[motion]}</b></div>`
-  } else inner = study(a)
+  } else inner = drawStudy(a.id, detail) || study(a)
   return `<div class="frame" aria-hidden="true">${inner}</div>`
 }

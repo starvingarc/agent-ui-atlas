@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/validate_catalog.py
       - run: python -m unittest discover -s tests
       - run: python scripts/render_readmes.py --check --site
+      - run: node --test tests/*.mjs
       - run: git diff --check
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

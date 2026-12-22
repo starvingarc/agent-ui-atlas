@@ -43,12 +43,15 @@
         }
       }
     </script>
-    <link rel="preload" href="atlas.json" as="fetch" crossorigin />
-    <link rel="modulepreload" href="samples.js" />
+    <link rel="preload" href="atlas.json?v=4" as="fetch" crossorigin />
+    <link rel="modulepreload" href="samples.js?v=4" />
+    <link rel="modulepreload" href="patterns.js?v=4" />
+    <link rel="modulepreload" href="search.js?v=4" />
     <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=3" />
-    <link rel="stylesheet" href="samples.css?v=3" />
-    <script type="module" src="atlas.js?v=3"></script>
+    <link rel="stylesheet" href="atlas.css?v=4" />
+    <link rel="stylesheet" href="samples.css?v=4" />
+    <link rel="stylesheet" href="components.css?v=4" />
+    <script type="module" src="atlas.js?v=4"></script>
   </head>
   <body>
     <header>
@@ -98,6 +101,8 @@
         ><label id="search-box"><input type="search" id="query" autocomplete="off" /></label>
       </div>
       <section id="filters"></section>
+      <div id="compare" hidden></div>
+      <div id="selection"></div>
       <div id="grid"></div>
       <button class="pill" id="more" data-action="more"></button>
       <a

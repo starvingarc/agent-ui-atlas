@@ -16,9 +16,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_COUNTS = {
     "brand": 899,
-    "general": 208,
+    "general": 246,
     "game_ip_scene": 24,
-    "reference": 39,
+    "reference": 47,
     "image_layer": 36,
     "motion_layer": 18,
 }
@@ -142,7 +142,7 @@ MERGED_SOURCE_URLS = {
     "https://github.com/AnxForever/stylekit/blob/main/lib/styles/warm-organic.ts",
     "https://github.com/AnxForever/stylekit/blob/main/lib/styles/watercolor-art.ts",
     "https://github.com/AnxForever/stylekit/blob/main/lib/styles/watercolor-style.ts",
-    "https://github.com/marvkr/better-design/tree/main/components/beam-custom",
+    "https://github.com/marvkr/better-design/tree/175e7ba49bcf83857abc32933686b5aa3abb197e/components/beam-custom",
     "https://github.com/marvkr/better-design/tree/main/components/linear-quality",
     "https://github.com/marvkr/better-design/tree/main/components/pillow-light",
 }
@@ -231,6 +231,21 @@ SAMPLE_LAYOUTS = {
     "form", "chat", "chart", "task", "code", "store", "editorial", "radio", "os", "voice", "flow",
 }
 
+# Some preview sections show several controls, and upstream IDs can be
+# singular, plural or abbreviated. Restrict alternate anchors by component.
+PREVIEW_SECTIONS = {
+    "input": {"#forms", "#search"},
+    "textarea": {"#forms"},
+    "select": {"#forms", "#search"},
+    "checkbox": {"#forms"},
+    "radio": {"#forms"},
+    "typography": {"#type", "#font"},
+    "badge": {"#badges", "#tags"},
+    "tag": {"#tags"},
+    "messages": {"#chat"},
+    "tables": {"#table"},
+}
+
 
 def validate_gallery(errors: list[str], catalog: dict) -> None:
     styles = {s["id"]: s for s in catalog["styles"]}
@@ -240,22 +255,69 @@ def validate_gallery(errors: list[str], catalog: dict) -> None:
     for key in deck:
         if key not in styles or not (ROOT / "docs/deck" / f"{key}.webp").is_file():
             fail(errors, f"unknown or missing cover: {key}")
-    for group in ("families", "components"):
-        for key, label in catalog.get(group, {}).items():
+    # Only the first family owns the entry in the index. Secondary families
+    # stay searchable without repeating an entry under several headings.
+    dimensions = ("families", "layouts", "traits", "components")
+    groups = {"style_groups": "families", "component_groups": "components", "trait_groups": "traits"}
+    for group in (*groups, *dimensions, "tones"):
+        terms = catalog.get(group, {})
+        if not terms:
+            fail(errors, f"missing {group}")
+        seen = {}
+        for key, label in terms.items():
             validate_display_language(errors, key, label)
-            if not ID_RE.fullmatch(key) or not any(key in a.get(group, []) for a in styles.values()):
+            if not isinstance(label, dict) or not all(label.get(lang) for lang in ("en", "zh")):
+                fail(errors, f"{key}: empty {group} label")
+                continue
+            for lang in ("en", "zh"):
+                title = label[lang].casefold()
+                if title in seen and seen[title] != key:
+                    fail(errors, f"{key}: ambiguous {group} label {title}")
+                seen[title] = key
+            if group in groups:
+                used = any(a.get("group") == key for a in catalog.get(groups[group], {}).values())
+            elif group == "tones":
+                used = any(a.get("tone") == key for a in styles.values())
+            else:
+                used = any(key in a.get(group, []) for a in styles.values())
+            if not ID_RE.fullmatch(key) or not used:
                 fail(errors, f"invalid or unused {group}: {key}")
+            if group == "components" and label.get("group") not in catalog.get("component_groups", {}):
+                fail(errors, f"{key}: missing component group")
+            if group == "traits" and label.get("group") not in catalog.get("trait_groups", {}):
+                fail(errors, f"{key}: missing trait group")
+            if group not in groups:
+                aliases = label.get("aliases")
+                if not isinstance(aliases, list) or not aliases or not all(isinstance(v, str) and v.strip() for v in aliases):
+                    fail(errors, f"{key}: invalid aliases")
+            if group == "families":
+                if label.get("group") not in catalog.get("style_groups", {}):
+                    fail(errors, f"{key}: missing style group")
+                definition = label.get("definition", {})
+                validate_display_language(errors, f"{key} definition", definition)
+                if not isinstance(definition, dict) or not all(definition.get(lang) for lang in ("en", "zh")):
+                    fail(errors, f"{key}: empty definition")
+                example = styles.get(label.get("example"), {})
+                if example.get("families", [])[:1] != [key]:
+                    fail(errors, f"{key}: example must have this primary family")
 
     assets = set()
     for key, style in styles.items():
-        if not style.get("families"):
-            fail(errors, f"{key}: missing style family")
-        for group in ("families", "components"):
+        if style["category"].endswith("_layer"):
+            if any(style.get(k) for k in (*dimensions, "tone")):
+                fail(errors, f"{key}: supporting layers must not be classified as interfaces")
+        else:
+            if not style.get("families"):
+                fail(errors, f"{key}: missing style family")
+            if style.get("tone") not in catalog.get("tones", {}):
+                fail(errors, f"{key}: invalid sample tone")
+        for group in dimensions:
             tags = style.get(group, [])
-            if len(tags) != len(set(tags)) or set(tags) - catalog.get(group, {}).keys():
+            if not isinstance(tags, list) or len(tags) != len(set(tags)) or set(tags) - catalog.get(group, {}).keys():
                 fail(errors, f"{key}: unknown or duplicate {group}")
         for component, href in style.get("component_links", {}).items():
-            anchor = href == "#" + component and any(
+            named_section = href == "#" + component or href in PREVIEW_SECTIONS.get(component, ())
+            anchor = named_section and any(
                 p["url"].startswith("https://kzhrknt.github.io/awesome-design-md-jp/")
                 for p in style.get("previews", [])
             )
@@ -438,7 +500,8 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"Validated {len(styles)} styles, {len(skills)} skills, and {len(set(all_urls))} unique resource URLs.")
+    print(f"Validated {len(styles)} examples, {len(catalog['families'])} styles, "
+          f"{len(skills)} skills, and {len(set(all_urls))} unique resource URLs.")
     return 0
 
 

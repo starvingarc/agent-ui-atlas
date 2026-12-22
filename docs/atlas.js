@@ -1,7 +1,20 @@
-import { specimen, escapeHTML as esc } from './samples.js'
+import { specimen, escapeHTML as esc } from './samples.js?v=4'
+import {
+  facets,
+  facetKeys,
+  values,
+  readFilters,
+  filterParams,
+  labelTerms,
+  norm,
+  createSearch,
+} from './search.js?v=4'
 
 const $ = (s) => document.querySelector(s)
 const paths = {
+  index: 'M3 5h3v3H3zM10 6.5h11M3 11h3v3H3zM10 12.5h11M3 17h3v3H3zM10 18.5h11',
+  down: 'm6 9 6 6 6-6',
+  share: 'M9 15l6-6m-3-2 2-2a4 4 0 1 1 6 6l-3 3M7 10l-3 3a4 4 0 1 0 6 6l2-2',
   deck: 'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   library: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   search: 'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0ZM16 16l5 5',
@@ -20,7 +33,7 @@ const btn = (action, label, cls = '', attr = '') =>
   `<button data-action="${action}" class="${cls}" ${attr}>${label}</button>`
 const link = (url, label) =>
   `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ${icon('arrow')}</a>`
-const param = new URLSearchParams(location.search)
+let param = new URLSearchParams(location.search)
 let lang = param.get('lang') === 'zh' ? 'zh' : 'en'
 const t = (en, zh) => (lang === 'zh' ? zh : en)
 const loc = (obj) => obj[lang]
@@ -38,8 +51,13 @@ let catalog,
   showing = 0,
   selected = 0,
   theme
-let family = '',
-  component = '',
+let filters,
+  lookup,
+  keywordTags = [],
+  linked = false,
+  directory = false,
+  comparison = '',
+  styleGroup = '',
   kind = '',
   layers = {}
 const types = {
@@ -72,16 +90,18 @@ const scheme = {
 function applyTheme(a) {
   const root = document.documentElement
   const f = a.families,
-    night = f.includes('dark') || f.includes('cyber')
+    night = a.tone === 'dark'
   const tone = a.sample.accent || '#2548ce'
   const ink = night ? '#fafafa' : '#131315'
-  const face = f.some((k) => ['quiet', 'editorial', 'classic', 'deco', 'print'].includes(k))
+  const face = f.some((k) =>
+    ['quiet', 'editorial', 'classic', 'deco', 'press', 'wabi', 'ink', 'luxury'].includes(k),
+  )
     ? 'serif'
-    : f.some((k) => ['tech', 'retro', 'pixel'].includes(k))
+    : f.some((k) => ['tech', 'retro', 'pixel', 'terminal'].includes(k))
       ? 'mono'
       : 'sans'
   const sharp = f.some((k) =>
-    ['swiss', 'pixel', 'brutal', 'grid', 'geometric', 'retro', 'tech'].includes(k),
+    ['swiss', 'pixel', 'brutal', 'raw', 'geometric', 'retro', 'tech'].includes(k),
   )
   const [paper, color, accent, font = 'sans', curve = '99px', weight = 790] = scheme[a.id] || [
     `color-mix(in srgb,${tone} 15%,${night ? '#090a10' : '#fff'})`,
@@ -146,7 +166,6 @@ function chrome() {
   $('#shuffle').innerHTML = icon('shuffle') + t('Shuffle', '随机')
   $('#position').setAttribute('aria-label', t('Card', '卡片位置'))
   $('#position').max = cards.length
-  $('#library h1').textContent = t('Library', '图库')
   $('#credits').textContent = t('Sources & credits', '来源与署名')
 }
 function copyButton() {
@@ -207,24 +226,31 @@ function buildDeck() {
   )
 }
 function syncURL() {
-  const title = active ? name(active) : listView ? t('Library', '图库') : name(cards[selected])
+  const title = active
+    ? name(active)
+    : listView
+      ? $('#library h1').textContent
+      : name(cards[selected])
   document.title = title + t(' · Agent UI Atlas', ' · Agent UI Atlas 设计图鉴')
   const url = new URL(location.href)
   url.search = ''
   const state = {
     lang: lang === 'zh' || param.has('lang') ? lang : '',
-    view: listView ? 'library' : active ? 'detail' : '',
+    view: listView ? (directory ? 'styles' : 'library') : active ? 'detail' : '',
+    group: listView && directory ? styleGroup : '',
+    demo: active ? modal.dataset.example : listView && directory ? comparison : '',
+    linked: listView && !directory && linked ? '1' : '',
     style: active?.id || (!listView && selected ? cards[selected].id : ''),
     theme: listView ? theme?.id : '',
     q: listView ? query.value : '',
-    family: listView ? family : '',
-    component: listView ? component : '',
+    ...(listView && !directory ? filterParams(filters) : {}),
     type: listView ? kind : '',
   }
   for (const [k, v] of Object.entries(state)) if (v) url.searchParams.set(k, v)
   history.replaceState(null, '', url)
 }
 function switchView(toLibrary) {
+  closeMenus()
   listView = toLibrary
   $('#library').hidden = !listView
   $('#deck').hidden = listView
@@ -251,137 +277,334 @@ function options(id, placeholder, values, value) {
     '</select>'
   )
 }
-const labels = (fields) =>
-  Object.fromEntries(Object.entries(fields).map(([key, v]) => [key, loc(v)]))
-function filterBar() {
-  query.placeholder =
-    kind === 'skills'
-      ? t('Search skills and resources…', '搜索技能与资源…')
-      : t('Search styles or components…', '搜索风格或组件…')
-  query.setAttribute('aria-label', query.placeholder)
-  const hot = ['minimal', 'editorial', 'glass', 'brutal', 'cyber']
-  const chip = (key, label) =>
-    btn(
-      'family',
-      label,
-      '',
-      `data-id="${key}" aria-pressed="${family === key && kind !== 'skills'}"`,
-    )
-  const families = labels(catalog.families)
-  $('#filters').innerHTML =
-    chip('', t('All', '全部')) +
-    hot.map((key) => chip(key, families[key])).join('') +
-    options('family', t('Style', '风格'), families, family) +
-    options('component', t('Component', '组件'), labels(catalog.components), component) +
-    options(
-      'kind',
-      t('Type', '类型'),
-      Object.fromEntries(Object.entries(types).map(([k, v]) => [k, t(...v)])),
-      kind,
-    ) +
-    (theme
-      ? btn(
-          'resetTheme',
-          icon('close') + esc(name(theme)),
-          'text',
-          `aria-label="${t('Remove theme', '移除主题')} · ${esc(name(theme))}"`,
-        )
-      : '')
+const facetLabels = {
+  family: ['Style', '风格'],
+  tone: ['Tone', '明暗'],
+  layout: ['Layout', '布局'],
+  trait: ['Visual traits', '视觉特征'],
+  component: ['Component', '组件'],
 }
-const norm = (str) =>
-  str
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[-_./]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-function matchText(a) {
-  const fields = [
-    a.id,
-    a.name,
-    a.aliases,
-    a.visual_cues,
-    a.best_for,
-    a.keywords,
-    a.summary,
-    a.roles,
-    a.agent_ui ? 'agent ui 智能体界面' : '',
-    ...(a.families?.map((k) => catalog.families[k]) || []),
-    ...(a.components?.map((k) => catalog.components[k]) || []),
-  ]
-  return norm(
-    fields
-      .map((field) => (typeof field === 'object' ? Object.values(field).flat().join(' ') : field))
-      .join(' '),
-  )
+function label(key, id) {
+  return loc(catalog[facets[key]][id])
 }
-const searchIndex = new Map()
-function filter() {
-  const term = norm(query.value),
-    words = term.split(' ')
-  matches = (kind === 'skills' ? catalog.skills : catalog.styles).filter(
-    (a) =>
-      (!kind || kind === 'skills' || (kind === 'agent' ? a.agent_ui : kind === a.category)) &&
-      (!family || a.families?.includes(family)) &&
-      (!component || a.components?.includes(component)) &&
-      (!term || words.every((word) => searchIndex.get(a).includes(word))),
-  )
-  const priority = [
-    'liquid-glass',
-    'swiss-poster',
-    'wabi-sabi',
-    'ai-elements',
-    'y2k',
-    'developer-terminal',
-    'claymorphism',
-    'assistant-ui',
-    'pixel-anime',
-    'neon-tokyo',
-    'shadcn-ui-system',
-    'ant-design-x',
-    'bauhaus-geometric',
-    'figma',
-    'risograph',
-    'ai-chatbot',
-    'tokyo-night',
-    'nike',
-    'editorial-magazine',
-    'art-deco',
-    'acid-graphics',
-    'apple',
-    'midnight-glass',
-    'airbnb',
-  ]
-  function rank(a) {
-    const names = [a.id, ...Object.values(typeof a.name === 'string' ? [a.name] : a.name)].map(norm)
-    if (term && names.includes(term)) return -1000
-    if (term && names.some((n) => n.startsWith(term))) return -500
-    if (component && a.component_links?.[component]) return -200
-    const p = priority.indexOf(a.id)
-    if (p >= 0) return p
-    return a.agent_ui ? 40 : a.category === 'brand' ? 80 : 60
+const groupsFor = (key) =>
+  ({
+    family: catalog.style_groups,
+    trait: catalog.trait_groups,
+    component: catalog.component_groups,
+  })[key]
+function filterMenu(key) {
+  const dictionary = catalog[facets[key]]
+  const title = t(...facetLabels[key])
+  const option = ([id, item]) => `<label class="choice">
+     <input type="checkbox" data-key="${key}" value="${id}" ${filters[key].includes(id) ? 'checked' : ''}/>
+     <span>${esc(loc(item))}</span><small></small>
+  </label>`
+  let entries = Object.entries(dictionary).map(option).join('')
+  if (groupsFor(key)) {
+    entries = Object.entries(groupsFor(key))
+      .map(
+        ([group, item]) => `<section>
+      <h3>${esc(loc(item))}</h3>
+      ${Object.entries(dictionary)
+        .filter(([, term]) => term.group === group)
+        .map(option)
+        .join('')}
+    </section>`,
+      )
+      .join('')
   }
-  matches.sort((a, b) => rank(a) - rank(b))
+  const placeholder = t('Find ' + title.toLowerCase() + '…', '搜索' + title + '…')
+  return `<details class="facet" id="${key}" name="facet">
+     <summary>${title}<b></b>${icon('down')}</summary>
+     <div class="choices" role="group" aria-label="${title}">
+     ${Object.keys(dictionary).length > 8 ? `<input type="search" class="find-tag" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off">` : ''}
+     <div class="choice-list">${entries}</div>
+     <p hidden>${t('No matching tags', '找不到匹配的标签')}</p>
+     <div class="menu-foot">
+       <button data-action="unselect" data-key="${key}">${t('Clear', '清除')}</button>
+       <button data-action="done" class="done">${t('Done', '完成')}</button>
+     </div>
+     </div>
+    </details>`
+}
+function closeMenus(focus = false) {
+  const menu = $('.facet[open]')
+  if (!menu) return
+  menu.open = false
+  if (focus) menu.querySelector('summary').focus({ preventScroll: true })
+}
+function placeMenu(menu) {
+  const panel = menu.querySelector('.choices')
+  const offset = menu.getBoundingClientRect()
+  const margin = 12
+  const left = Math.max(margin, Math.min(offset.left, innerWidth - panel.offsetWidth - margin))
+  panel.style.left = left - offset.left + 'px'
+  const bottom = panel.getBoundingClientRect().bottom
+  if (bottom > innerHeight - margin)
+    window.scrollBy(0, Math.min(bottom - innerHeight + margin, Math.max(0, offset.top - margin)))
+}
+function findTag(input) {
+  const menu = input.closest('.facet')
+  const key = menu.id
+  const words = norm(input.value).split(' ')
+  for (const row of menu.querySelectorAll('.choice')) {
+    const item = catalog[facets[key]][row.querySelector('input').value]
+    const group = item.group ? groupsFor(key)[item.group] : {}
+    const text = norm([...labelTerms(item), group.en, group.zh].join(' '))
+    row.hidden = !words.every((word) => text.includes(word))
+  }
+  for (const section of menu.querySelectorAll('section'))
+    section.hidden = !section.querySelector('.choice:not([hidden])')
+  menu.querySelector('p').hidden = !!menu.querySelector('.choice:not([hidden])')
+}
+function filterBar() {
+  $('#library').classList.toggle('directory', directory)
+  $('#compare').hidden = !directory
+  $('#compare').innerHTML = directory
+    ? modeBar('compare', comparison) +
+      '<div id="study-sources"></div>' +
+      btn(
+        'share',
+        icon('share') + '<span>' + t('Copy link', '复制链接') + '</span>',
+        'share',
+        `aria-label="${t('Copy link', '复制链接')}"`,
+      )
+    : ''
+  $('#library h1').textContent = directory ? t('Style index', '风格目录') : t('Library', '图库')
+  query.placeholder = directory
+    ? t('Search styles or aliases…', '搜索风格名称或别名…')
+    : kind === 'skills'
+      ? t('Search skills and resources…', '搜索技能与资源…')
+      : t('Search styles, tags, components…', '搜索风格、标签、组件…')
+  query.setAttribute('aria-label', query.placeholder)
+  const source = options(
+    'kind',
+    t('All content', '全部内容'),
+    Object.fromEntries(Object.entries(types).map(([k, v]) => [k, t(...v)])),
+    kind,
+  )
+  const clearTheme = theme
+    ? btn(
+        'resetTheme',
+        icon('close') + esc(name(theme)),
+        'text',
+        `aria-label="${t('Remove theme', '移除主题')} · ${esc(name(theme))}"`,
+      )
+    : ''
+  if (directory) {
+    const groupButton = (key, title) =>
+      btn(
+        'group',
+        esc(title),
+        'group-link',
+        `aria-pressed="${styleGroup === key}" data-id="${key}"`,
+      )
+    $('#filters').innerHTML =
+      btn('examples', icon('prev') + t('All examples', '全部案例'), 'index-link') +
+      options(
+        'group',
+        t('All styles', '所有风格'),
+        Object.fromEntries(
+          Object.entries(catalog.style_groups).map(([key, title]) => [key, loc(title)]),
+        ),
+        styleGroup,
+      ) +
+      groupButton('', t('All styles', '所有风格')) +
+      Object.entries(catalog.style_groups)
+        .map(([key, item]) => groupButton(key, loc(item)))
+        .join('') +
+      clearTheme
+    $('#selection').replaceChildren()
+    return
+  }
+  const extra = kind === 'skills' || kind.endsWith('_layer')
+  $('#filters').innerHTML =
+    btn('directory', icon('index') + t('Style index', '风格目录'), 'index-link') +
+    (extra ? '' : facetKeys.map(filterMenu).join('')) +
+    source +
+    clearTheme
+  // Observe the native disclosure before paint. The toggle event can be a
+  // frame too late to position a wide list on a small phone.
+  for (const menu of document.querySelectorAll('.facet')) {
+    new MutationObserver(() => {
+      if (menu.open) {
+        for (const other of document.querySelectorAll('.facet[open]'))
+          if (other !== menu) other.open = false
+        placeMenu(menu)
+      } else {
+        const input = menu.querySelector('.find-tag')
+        if (input?.value) {
+          input.value = ''
+          findTag(input)
+        }
+      }
+    }).observe(menu, { attributes: true, attributeFilter: ['open'] })
+  }
+}
+function refreshTags(counts, convertible) {
+  const remove = (key, id, text) =>
+    btn(
+      'remove',
+      esc(text) + icon('close'),
+      'remove',
+      `data-key="${key}" data-id="${id}" aria-label="${t('Remove', '移除')} · ${esc(text)}"`,
+    )
+  const badges = []
+  for (const key of facetKeys) {
+    const menu = $('#' + key)
+    if (!menu) continue
+    menu.classList.toggle('has-choice', filters[key].length > 0)
+    menu.querySelector('summary b').textContent = filters[key].length || ''
+    for (const id of filters[key]) badges.push(remove(key, id, label(key, id)))
+    for (const row of menu.querySelectorAll('.choice')) {
+      const input = row.querySelector('input')
+      const count = counts[key][input.value] || 0
+      input.checked = filters[key].includes(input.value)
+      input.disabled = !input.checked && !count
+      row.querySelector('small').textContent = count
+    }
+    menu.querySelector('[data-action="unselect"]').disabled = !filters[key].length
+  }
+  if (kind) badges.push(remove('kind', kind, t(...types[kind])))
+  if (filters.component.length) {
+    badges.push(
+      btn(
+        'linked',
+        (linked ? icon('check') : '') + t('With source links', '仅含组件来源'),
+        'has-source',
+        `aria-pressed="${linked}"`,
+      ),
+    )
+  }
+  const focused = filters.component[0] || keywordTags.find(({ key }) => key === 'component')?.id
+  if (focused) {
+    const title = t('Compare styles', '对比风格')
+    const description = title + ' · ' + esc(label('component', focused))
+    badges.push(
+      btn(
+        'compareStyles',
+        title + icon('next'),
+        'text',
+        `data-id="${focused}" title="${description}" aria-label="${description}"`,
+      ),
+    )
+  }
+  if (convertible) {
+    const labels = keywordTags.map(({ key, id }) =>
+      key === 'kind' ? t(...types[id]) : label(key, id),
+    )
+    badges.push(
+      btn(
+        'tagSearch',
+        t('Use filters', '转为筛选标签') + ' · ' + esc(labels.join(' × ')),
+        'tag-search',
+      ),
+    )
+  }
+  const active = badges.length || query.value
+  $('#selection').innerHTML = active
+    ? badges.join('') +
+      btn('reset', t('Clear all', '清空筛选'), 'text') +
+      btn('share', icon('share') + t('Copy link', '复制链接'), 'share')
+    : ''
+}
+function emptyState() {
+  return (
+    '<div class="empty">' +
+    t('No matches for this selection.', '没有匹配这些条件的结果。') +
+    btn('reset', t('Clear filters', '清除筛选'), 'pill') +
+    '</div>'
+  )
+}
+function renderDirectory() {
+  const terms = lookup.directory(query.value, styleGroup)
+  const n = terms.length
+  $('#count').textContent = t(`${n} style${n === 1 ? '' : 's'}`, `${n} 种风格`)
+  $('#more').hidden = true
+  const other = query.value.trim() ? lookup.search(query.value, filters).matches.length : 0
+  const sources = comparison
+    ? catalog.styles.filter((s) => s.component_links?.[comparison]).length
+    : 0
+  $('#study-sources').innerHTML = sources
+    ? btn(
+        'linkedList',
+        t('Component sources', '组件来源') + ' (' + sources + ')' + icon('next'),
+        'text',
+        `data-id="${comparison}"`,
+      )
+    : ''
+  $('#selection').innerHTML = other
+    ? btn(
+        'searchExamples',
+        t('Search ' + other + ' matching examples', '查看匹配的 ' + other + ' 个案例') +
+          icon('next'),
+        'text',
+      )
+    : ''
+  $('#grid').classList.remove('gallery-front')
+  $('#grid').innerHTML =
+    Object.entries(catalog.style_groups)
+      .map(([group, title], i) => {
+        const members = terms.filter(([, a]) => a.group === group)
+        if (!members.length) return ''
+        const tiles = members
+          .map(([id, item]) => {
+            const preview = byId.get(item.example)
+            const alternate =
+              lang === 'zh' && item.en !== item.zh ? `<small lang="en">${esc(item.en)}</small>` : ''
+            const count = comparison ? '' : lookup.familyCounts[id]
+            return btn(
+              'chooseFamily',
+              specimen(preview, false, comparison, lang) +
+                `<strong><span>${esc(loc(item))}</span><em>${count} ${icon('arrow')}</em></strong>${alternate}<p>${esc(loc(item.definition))}</p>`,
+              'tile style-tile',
+              `data-id="${id}"`,
+            )
+          })
+          .join('')
+        return `<section class="index-group"><h2><span>${format(i + 1)}</span>${esc(loc(title))}</h2><div class="style-grid">${tiles}</div></section>`
+      })
+      .join('') || emptyState()
+  syncURL()
+}
+function filter() {
+  if (directory) return renderDirectory()
+  if (!filters.component.length) linked = false
+  const result = lookup.search(query.value, filters, kind, linked)
+  matches = result.matches
+  keywordTags = result.keywordTags
   const count = matches.length
-  const noun = kind === 'skills' ? 'resource' : 'style'
+  const noun = kind === 'skills' ? 'resource' : 'example'
   $('#count').textContent = t(
     `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`,
-    count.toLocaleString('zh-CN') + (kind === 'skills' ? ' 项资源' : ' 种风格'),
+    count.toLocaleString('zh-CN') + (kind === 'skills' ? ' 项资源' : ' 个案例'),
   )
+  refreshTags(result.counts, result.convertible)
   $('#grid').classList.toggle('gallery-front', matches.length === catalog.styles.length)
   showing = 0
   $('#grid').replaceChildren()
   more()
-  if (!matches.length)
-    $('#grid').innerHTML =
-      '<div class="empty">' +
-      t(
-        'No matches. Try a different search or clear the filters.',
-        '没有匹配的结果，试试其他关键词或清除筛选。',
-      ) +
-      btn('reset', t('Clear filters', '清除筛选'), 'pill') +
-      '</div>'
+  if (!matches.length) $('#grid').innerHTML = emptyState()
   syncURL()
+}
+
+function selectedComponents(a) {
+  if (!listView || directory) return []
+  const terms = keywordTags.filter(({ key }) => key === 'component').map(({ id }) => id)
+  return [...new Set([...filters.component, ...terms])].filter((id) =>
+    linked ? !!a.component_links?.[id] : a.components?.includes(id),
+  )
+}
+function tileMeta(a) {
+  const caption = isBase(a) ? label('family', a.families[0]) : t(...types[a.category])
+  const trait =
+    a.layouts?.find((key) => filters.layout.includes(key)) ||
+    a.layouts?.find((key) => key !== 'grid')
+  const component = selectedComponents(a)[0]
+  const context = component ? label('component', component) : trait && label('layout', trait)
+  const parts = [caption, context].filter((v) => v && v !== name(a))
+  return parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''
 }
 function more() {
   const page = matches.slice(showing, showing + 30)
@@ -392,7 +615,9 @@ function more() {
         a.category
           ? btn(
               'detail',
-              specimen(a) + `<strong><span>${esc(name(a))}</span>${icon('arrow')}</strong>`,
+              specimen(a) +
+                `<strong><span>${esc(name(a))}</span>${icon('arrow')}</strong>` +
+                tileMeta(a),
               'tile',
               `data-id="${a.id}"`,
             )
@@ -405,21 +630,43 @@ function more() {
   $('#more').textContent = t('Show more', '加载更多')
 }
 function clearFilters() {
+  linked = false
   query.value = ''
-  kind = family = component = ''
+  styleGroup = kind = ''
+  filters = readFilters(catalog, new URLSearchParams())
 }
-function setFacet(key, val) {
-  if (key === 'kind') {
-    kind = val
-    if (val === 'skills') family = component = ''
-  } else {
-    if (kind === 'skills') kind = ''
-    if (key === 'family') family = val
-    if (key === 'component') component = val
+function goToIndex(index, family = '', keyword = '', demo = '') {
+  history.replaceState({ scroll: window.scrollY }, '', location.href)
+  history.pushState(null, '', location.href)
+  directory = index
+  comparison = index ? demo : ''
+  clearFilters()
+  if (!index && demo) {
+    filters.component = [demo]
+    linked = true
   }
-  filterBar()
+  if (family) filters.family = [family]
+  query.value = keyword
+  switchView(true)
+}
+function setFacet(key, value) {
+  if (key === 'kind') {
+    kind = value
+    if (kind === 'skills' || kind.endsWith('_layer'))
+      filters = readFilters(catalog, new URLSearchParams())
+    filterBar()
+    $('#kind').focus({ preventScroll: true })
+  } else {
+    const old = filters[key]
+    filters[key] = !value
+      ? []
+      : old.includes(value)
+        ? old.filter((id) => id !== value)
+        : [...old, value]
+  }
   filter()
 }
+
 function describe(a) {
   const source = a.sample.asset || ''
   if (source.startsWith('jp-'))
@@ -432,33 +679,66 @@ function describe(a) {
     (a.sample.motion ? t('Motion study', '动效示例') : t('Original interpretation', '原创演绎'))
   )
 }
-function exampleBar(a) {
-  if (!isBase(a)) return ''
+function modeBar(action, selectedMode) {
   const modes = {
     '': t('Sample', '样本'),
-    chat: t('Prompt input', '输入框'),
+    composer: t('Prompt input', '输入框'),
     tables: t('Table', '表格'),
-    buttons: t('Dialog', '弹窗'),
+    dialog: t('Dialog', '弹窗'),
   }
+  const prompt = t('More components', '更多组件')
+  const groups = Object.entries(catalog.component_groups).map(([group, title]) => {
+    const fields = Object.entries(catalog.components).filter(([, item]) => item.group === group)
+    return (
+      `<optgroup label="${esc(loc(title))}">` +
+      fields
+        .map(
+          ([id, item]) =>
+            `<option value="${id}" ${selectedMode === id ? 'selected' : ''}>${esc(loc(item))}</option>`,
+        )
+        .join('') +
+      '</optgroup>'
+    )
+  })
   return (
-    '<div class="modes">' +
+    `<div class="modes" role="group" aria-label="${t('Compare components', '组件对比')}">` +
     Object.entries(modes)
       .map(([id, title]) =>
-        btn('example', title, '', `aria-pressed="${id === modal.dataset.example}" data-id="${id}"`),
+        btn(action, title, '', `aria-pressed="${id === selectedMode}" data-id="${id}"`),
       )
       .join('') +
-    '</div>'
+    `<label class="study-options"><span aria-hidden="true">${prompt} ${icon('down')}</span>
+     <select class="study-picker ${selectedMode ? 'active' : ''}" aria-label="${prompt}">
+      <option value="" disabled ${selectedMode ? '' : 'selected'}>${prompt}</option>${groups.join('')}</select></label></div>`
   )
+}
+function showStudy(bar, id) {
+  for (const button of bar.querySelectorAll('button'))
+    button.setAttribute('aria-pressed', String(button.dataset.id === id))
+  const picker = bar.querySelector('select')
+  picker.value = id
+  picker.classList.toggle('active', !!id)
+  if (bar.closest('#compare')) {
+    comparison = id
+    renderDirectory()
+    return
+  }
+  modal.dataset.example = id
+  $('.visual .frame').outerHTML = specimen(active, true, id, lang)
+  $('.visual > small').textContent = id
+    ? t('Atlas · Component study', 'Atlas · 组件演绎')
+    : describe(active)
+  syncURL()
 }
 function componentURL(a, key) {
   const url = a.component_links?.[key]
   if (!url?.startsWith('#')) return url
   return a.previews.find((p) => p.url.includes('kzhrknt.github.io/')).url + url
 }
-function openRecord(a) {
+function openRecord(a, mode) {
   active = a
   layers = {}
-  modal.dataset.example = ''
+  modal.dataset.example = isBase(a) ? (mode ?? selectedComponents(a)[0] ?? '') : ''
   renderRecord(a)
   modal.showModal()
   modal.scrollTop = 0
@@ -466,13 +746,38 @@ function openRecord(a) {
 }
 function renderRecord(a) {
   const example = modal.dataset.example
-  const facets = a.families.map((k) =>
-    btn('related', loc(catalog.families[k]), '', `data-id="${k}"`),
-  )
-  for (const k of a.components || []) {
-    const label = loc(catalog.components[k])
-    const url = componentURL(a, k)
-    facets.push(url ? link(url, label) : btn('similar', label, '', `data-id="${k}"`))
+  const tags = []
+  for (const key of facetKeys) {
+    const items = values(a, key)
+    if (!items.length) continue
+    const renderTag = (id) => {
+      const title = esc(label(key, id))
+      const url = key === 'component' && componentURL(a, id)
+      if (url) return link(url, label(key, id))
+      return btn('related', title, '', `data-key="${key}" data-id="${id}"`)
+    }
+    let content = items.map(renderTag).join('')
+    if (key === 'component' && items.length > 6) {
+      // Put the user's selection first even if the system has dozens of controls.
+      const first = [...new Set([...selectedComponents(a), ...items])].slice(0, 6)
+      const remaining = items.filter((id) => !first.includes(id))
+      const sections = Object.entries(catalog.component_groups)
+        .map(([group, title]) => {
+          const links = remaining
+            .filter((id) => catalog.components[id].group === group)
+            .map(renderTag)
+          return links.length
+            ? `<h4>${esc(loc(title))}</h4><div class="tags">${links.join('')}</div>`
+            : ''
+        })
+        .join('')
+      content =
+        first.map(renderTag).join('') +
+        `<details class="all-components"><summary>${t('More components', '更多组件')} (${remaining.length})</summary>${sections}</details>`
+    }
+    tags.push(
+      `<div class="tag-row"><dt>${t(...facetLabels[key])}</dt><dd class="tags">${content}</dd></div>`,
+    )
   }
   const previews = (a.previews || []).map((p) => link(p.url, loc(p.label)))
   const resources = a.resources.map((r) => link(r.url, loc(r.label)))
@@ -491,11 +796,11 @@ function renderRecord(a) {
   modal.innerHTML =
     btn('close', icon('close'), 'close', `aria-label="${t('Close', '关闭')}"`) +
     btn('language', '', 'record-language') +
-    `<article class="record"><div class="visual">${exampleBar(a)}${specimen(a, true, example)}<small>${example ? t('Atlas · Component study', 'Atlas · 组件演绎') : describe(a)}</small>${a.sample.motion ? btn('replay', t('Replay', '重新播放'), 'pill') : ''}</div>
+    `<article class="record"><div class="visual">${isBase(a) ? modeBar('example', example) : ''}${specimen(a, true, example, lang)}<small>${example ? t('Atlas · Component study', 'Atlas · 组件演绎') : describe(a)}</small>${a.sample.motion ? btn('replay', t('Replay', '重新播放'), 'pill') : ''}</div>
     <div class="info"><h2 id="record-title">${esc(name(a))}</h2>
     <p>${esc(list(a.visual_cues))}</p>
     <p><strong>${t('Best for', '适用场景')}</strong> · ${esc(list(a.best_for))}</p>
-    <div class="tags">${facets.join('')}</div>
+    ${tags.length ? '<dl class="record-tags">' + tags.join('') + '</dl>' : ''}
     <h3>${t('Design prompt', '设计提示词')}</h3>${mixer}
     <div class="actions">${copyButton()}${btn('apply', t('Apply to library', '应用到图库'), 'pill')}</div>
     ${previews.length ? '<h3>' + t('Original previews', '原始预览') + '</h3><div class="tags">' + previews.join('') + '</div>' : ''}
@@ -517,7 +822,14 @@ function brief(a) {
     lines.push(
       '',
       role + ' · ' + name(entry),
-      entry.families.map((k) => loc(catalog.families[k])).join(' / '),
+      ...(isBase(entry)
+        ? [
+            facetKeys
+              .filter((key) => key !== 'component')
+              .flatMap((key) => values(entry, key).map((id) => label(key, id)))
+              .join(' · '),
+          ]
+        : []),
       list(entry.visual_cues),
       loc(reference.label) + ' — ' + reference.url,
     )
@@ -539,9 +851,8 @@ function brief(a) {
     if (reference.type === 'background_theme')
       lines.push(t('Use the reference for scenery only.', '该来源仅用于场景背景。'))
   }
-  const chosen =
-    active && { chat: 'composer', tables: 'tables', buttons: 'dialog' }[modal.dataset.example]
-  const target = chosen || (listView && a.components?.includes(component) && component)
+  const chosen = active && modal.dataset.example
+  const target = chosen || selectedComponents(a)[0]
   if (target) {
     const label = loc(catalog.components[target])
     lines.push('', t('Component focus · ', '优先设计 · ') + label)
@@ -558,7 +869,8 @@ function brief(a) {
 }
 async function copy(b) {
   if (b.dataset.copied) return
-  const text = brief(active || cards[selected])
+  const share = b.dataset.action === 'share'
+  const text = share ? location.href : brief(active || cards[selected])
   try {
     await navigator.clipboard.writeText(text)
     const old = b.innerHTML
@@ -569,6 +881,10 @@ async function copy(b) {
       delete b.dataset.copied
     }, 1500)
   } catch {
+    if (share) {
+      window.prompt(t('Copy this link', '复制此链接'), text)
+      return
+    }
     if (!active) openRecord(cards[selected])
     let area = $('textarea')
     if (!area) {
@@ -605,10 +921,31 @@ function bind() {
   $('#search-box').insertAdjacentHTML('afterbegin', icon('search'))
   query.addEventListener('input', filter)
   $('#filters').onchange = (e) => {
-    setFacet(e.target.id, e.target.value)
-    $('#' + e.target.id).focus()
+    if (e.target.id === 'group') {
+      styleGroup = e.target.value
+      for (const group of document.querySelectorAll('.group-link'))
+        group.setAttribute('aria-pressed', String(group.dataset.id === styleGroup))
+      e.target.classList.toggle('active', !!styleGroup)
+      filter()
+      return
+    }
+    if (e.target.matches('select,input[type=checkbox]'))
+      setFacet(e.target.dataset.key || e.target.id, e.target.value)
   }
+  $('#filters').oninput = (e) => {
+    if (e.target.classList.contains('find-tag')) findTag(e.target)
+  }
+  window.addEventListener('resize', () => {
+    const menu = $('.facet[open]')
+    if (menu) placeMenu(menu)
+  })
+  document.addEventListener('focusin', (e) => {
+    if (!e.target.closest('.facet')) closeMenus()
+  })
+  $('#compare').onchange = (e) => showStudy(e.target.closest('.modes'), e.target.value)
   modal.onchange = (e) => {
+    if (e.target.matches('.study-picker'))
+      return showStudy(e.target.closest('.modes'), e.target.value)
     layers[e.target.id] = byId.get(e.target.value)
   }
   modal.oncancel = (e) => {
@@ -652,7 +989,14 @@ function bind() {
   document.addEventListener('keydown', (e) => {
     if (active || e.defaultPrevented) return
     if (e.key === 'Escape' && listView) {
-      switchView(false)
+      if ($('.facet[open]')) {
+        e.preventDefault()
+        closeMenus(true)
+      } else if (e.target === query && query.value) {
+        e.preventDefault()
+        query.value = ''
+        filter()
+      } else switchView(false)
       return
     }
     if (e.target.matches('input,select')) return
@@ -669,18 +1013,23 @@ function bind() {
     }
   })
   document.addEventListener('click', (e) => {
+    if (!e.target.closest('.facet')) closeMenus()
     const b = e.target.closest('[data-action]')
     if (!b) return
     const { action, id, index } = b.dataset
     if (action === 'home') {
       e.preventDefault()
       clearFilters()
+      directory = false
       selected = 0
       theme = null
       switchView(false)
     }
     if (action === 'deck') switchView(false)
-    if (action === 'library') switchView(true)
+    if (action === 'library') {
+      if (listView && directory) goToIndex(false)
+      else switchView(true)
+    }
     if (action === 'search') {
       switchView(true)
       query.focus()
@@ -693,11 +1042,13 @@ function bind() {
         const loaded = showing
         filterBar()
         filter()
-        while (showing < loaded && showing < matches.length) more()
+        while (!directory && showing < loaded && showing < matches.length) more()
       } else flip(selected)
       if (active) {
         const offset = modal.scrollTop
+        const expanded = $('.all-components')?.open
         renderRecord(active)
+        if (expanded) $('.all-components').open = true
         modal.scrollTop = offset
         $('.record-language').focus({ preventScroll: true })
       }
@@ -711,9 +1062,45 @@ function bind() {
     if (action === 'close') closeRecord()
     if (action === 'copy') copy(b)
     if (action === 'more') more()
-    if (action === 'family') {
-      if (!id) clearFilters()
-      setFacet('family', id)
+    if (action === 'share') copy(b)
+    if (action === 'directory') goToIndex(true)
+    if (action === 'compareStyles') goToIndex(true, '', '', id)
+    if (action === 'linkedList') goToIndex(false, '', '', id)
+    if (action === 'linked') {
+      linked = !linked
+      filter()
+      $('#selection .has-source').focus({ preventScroll: true })
+    }
+    if (action === 'examples') goToIndex(false)
+    if (action === 'searchExamples') goToIndex(false, '', query.value)
+    if (action === 'chooseFamily') {
+      if (comparison) openRecord(byId.get(catalog.families[id].example), comparison)
+      else goToIndex(false, id)
+    }
+    if (action === 'group') {
+      styleGroup = id
+      $('#group').value = id
+      $('#group').classList.toggle('active', !!id)
+      for (const group of document.querySelectorAll('.group-link'))
+        group.setAttribute('aria-pressed', String(group === b))
+      filter()
+    }
+    if (action === 'done') closeMenus(true)
+    if (action === 'tagSearch') {
+      for (const { key, id } of keywordTags) {
+        if (key === 'kind') kind = id
+        else filters[key] = [id]
+      }
+      query.value = ''
+      filterBar()
+      filter()
+      $('#selection .remove')?.focus({ preventScroll: true })
+    }
+    if (action === 'remove' || action === 'unselect') {
+      setFacet(b.dataset.key, b.dataset.key === 'kind' ? '' : id)
+      if (action === 'unselect')
+        b.closest('details').querySelector('summary').focus({ preventScroll: true })
+      else query.focus({ preventScroll: true })
     }
     if (action === 'reset') {
       clearFilters()
@@ -726,11 +1113,11 @@ function bind() {
       filterBar()
       syncURL()
     }
-    if (action === 'related' || action === 'similar') {
+    if (action === 'related') {
       closeRecord()
-      clearFilters()
-      if (action === 'related') family = id
-      else component = id
+      if (!listView || directory) clearFilters()
+      directory = false
+      filters[b.dataset.key] = [id]
       switchView(true)
     }
     if (action === 'apply') {
@@ -745,14 +1132,7 @@ function bind() {
         window.scrollTo(0, 0)
       }
     }
-    if (action === 'example') {
-      modal.dataset.example = id
-      for (const item of $('.modes').children) item.setAttribute('aria-pressed', String(item === b))
-      $('.visual .frame').outerHTML = specimen(active, true, id)
-      $('.visual > small').textContent = id
-        ? t('Atlas · Component study', 'Atlas · 组件演绎')
-        : describe(active)
-    }
+    if (action === 'example' || action === 'compare') showStudy(b.parentElement, id)
     if (action === 'replay') {
       const node = $('.visual .frame')
       node.classList.add('replaying')
@@ -763,35 +1143,58 @@ function bind() {
     }
   })
 }
-async function start() {
-  const response = await fetch('atlas.json')
-  catalog = await response.json()
-  byId = new Map(catalog.styles.map((a) => [a.id, a]))
-  for (const item of [...catalog.styles, ...catalog.skills]) searchIndex.set(item, matchText(item))
-  cards = catalog.deck.map((id) => byId.get(id))
-  bind()
+function restore() {
+  if (active) {
+    modal.close()
+    active = undefined
+    layers = {}
+  }
+  param = new URLSearchParams(location.search)
+  lang = param.get('lang') === 'zh' ? 'zh' : 'en'
   const record = byId.get(param.get('style'))
   theme = byId.get(param.get('theme'))
   selected = Math.max(0, cards.indexOf(record))
   query.value = param.get('q') || ''
-  family = Object.hasOwn(catalog.families, param.get('family')) ? param.get('family') : ''
-  component = Object.hasOwn(catalog.components, param.get('component'))
-    ? param.get('component')
-    : ''
-  kind = Object.hasOwn(types, param.get('type')) ? param.get('type') : ''
+  directory = param.get('view') === 'styles'
+  const requested = param.get('demo') === 'chat' ? 'composer' : param.get('demo')
+  const demo = Object.hasOwn(catalog.components, requested) ? requested : ''
+  comparison = directory ? demo : ''
+  styleGroup =
+    directory && Object.hasOwn(catalog.style_groups, param.get('group')) ? param.get('group') : ''
+  kind = !directory && Object.hasOwn(types, param.get('type')) ? param.get('type') : ''
+  if (!kind && !directory && param.get('family') === 'kinetic') kind = 'motion_layer'
+  filters = readFilters(
+    catalog,
+    directory || kind === 'skills' || kind.endsWith('_layer') ? new URLSearchParams() : param,
+  )
+  linked = filters.component.length > 0 && param.get('linked') === '1'
   switchView(
     !!(
+      directory ||
       param.get('view') === 'library' ||
-      family ||
-      component ||
+      facetKeys.some((k) => filters[k].length) ||
       kind ||
       query.value ||
       theme ||
       (record && !cards.includes(record))
     ),
   )
-  if (record && (listView || param.get('view') === 'detail')) openRecord(record)
+  if (record && (listView || param.get('view') === 'detail')) openRecord(record, demo || undefined)
 }
+async function start() {
+  const response = await fetch('atlas.json?v=4')
+  catalog = await response.json()
+  byId = new Map(catalog.styles.map((a) => [a.id, a]))
+  cards = catalog.deck.map((id) => byId.get(id))
+  lookup = createSearch(catalog)
+  bind()
+  restore()
+  window.addEventListener('popstate', (event) => {
+    restore()
+    if (event.state?.scroll) window.scrollTo(0, event.state.scroll)
+  })
+}
+
 start().catch((error) => {
   console.error(error)
   document.documentElement.lang = t('en', 'zh-CN')

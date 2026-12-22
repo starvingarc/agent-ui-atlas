@@ -716,10 +716,7 @@
   color: #26241f;
 }
 .anthropic h3,
-.perplexity h3,
-.skin.quiet h3,
-.skin.editorial h3,
-.skin.classic h3 {
+.perplexity h3 {
   font-family: Georgia, serif;
   font-weight: 400;
 }
@@ -786,116 +783,6 @@
 .study.code span {
   color: var(--key);
 }
-.skin.glass,
-.skin.cinema {
-  background:
-    linear-gradient(#071c4740, #071c4799),
-    url(samples/art-cinematic-film-still.webp) center/cover;
-  color: #fff;
-  --line: #fff6;
-  --sheet: #fff3;
-}
-.skin.glass .message,
-.skin.glass section,
-.skin.glass.tables .line {
-  backdrop-filter: blur(1.4cqw);
-  background: #ffffff26;
-  border: 1px solid #fff9;
-}
-.skin.swiss,
-.skin.brutal {
-  background: #ff4528;
-  color: #080808;
-  --round: 0;
-  --spot: #111;
-  --line: #111;
-}
-.skin.brutal {
-  background: #e6ff3d;
-}
-.skin.brutal section,
-.skin.brutal .message {
-  box-shadow: 1cqw 1cqw black;
-  border: 0.55cqw solid;
-}
-.skin.swiss h3,
-.skin.brutal h3 {
-  text-transform: uppercase;
-  font-weight: 900;
-}
-.skin.quiet,
-.skin.classic,
-.skin.editorial {
-  background: #f5eddf;
-  color: #43372e;
-  --spot: #73411c;
-  --round: 0;
-  font-family: Georgia, serif;
-}
-.skin.y2k {
-  background: linear-gradient(145deg, #faa4d6, #deeefa);
-  color: #ac1164;
-  --spot: #dc3085;
-  --round: 6cqw;
-}
-.skin.tech,
-.skin.pixel,
-.skin.retro {
-  font-family: monospace;
-  --round: 0;
-}
-.skin.cyber,
-.skin.pixel {
-  background: #161136;
-  --spot: #8f26ef;
-  --line: #ec47e0;
-  --sheet: #141331;
-  color: #80effb;
-}
-.skin.deco {
-  background: #013832;
-  --fg: #ebce89;
-  --spot: #ab813e;
-  --sheet: #194941;
-  --line: #ba9856;
-  --round: 0;
-  font-family: Georgia, serif;
-}
-.skin.pop,
-.skin.print {
-  background: #ffcfdd;
-  color: #77181d;
-  --spot: #e92c00;
-}
-.skin.geometric {
-  --spot: #1444be;
-  background: #eee0c8;
-  --round: 0;
-  color: black;
-}
-.skin.play,
-.skin.soft,
-.skin.skeuo,
-.skin.spatial {
-  --spot: #7553b9;
-  --sheet: #efebfd;
-  background: #efebfd;
-  color: #291554;
-}
-.skin.play section,
-.skin.soft section,
-.skin.skeuo section,
-.skin.spatial section,
-.skin.play .message,
-.skin.soft .message,
-.skin.skeuo .message,
-.skin.spatial .message {
-  box-shadow:
-    -1cqw -1cqw 2cqw white,
-    1cqw 1cqw 2cqw #9888b9aa;
-  border: none;
-  border-radius: 3cqw;
-}
 @media (max-width: 740px) {
   .modes {
     gap: 1px;
@@ -918,4 +805,11 @@
 .copilot p {
   font-size: 2.5cqw;
   margin: 2.5cqw 0;
+}
+.frame > .scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  letter-spacing: normal;
+  font-style: normal;
 }

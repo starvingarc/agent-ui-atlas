@@ -31,9 +31,13 @@ Missing `previews` means no preview has been curated, not that none exists. Neve
 
 ## Visual library
 
-Use `families` for style and `components` for UI patterns. Match bilingual labels and aliases in the top-level dictionaries. `category` still determines base UI vs. image or motion layers. `agent_ui` marks conversational, generation and agent-workspace references across categories.
+The [style index](docs/coverage.md) uses one primary visual language per interface. The first entry in `families` determines its position. Add secondary families only when supported by the specification or the sample. Store each family's bilingual labels, definition, aliases, group and representative in the top-level dictionary. Use `tone` for the lightness of the local sample, `layouts` for composition, `traits` for visual features and `components` for UI patterns. Match bilingual labels and aliases. Combine alternatives within a dimension and intersect different dimensions.
+
+`category` determines base UI vs. image or motion layers. Supporting layers have `families: []` and no interface tags. `agent_ui` marks conversational, generation and agent-workspace references across categories.
 
 A `sample` selects exactly one local image, component study or motion example. Samples and theme colors are visual interpretations. Prefer the original specification for implementation. A component tag can describe a local study. Prefer `component_links` for a particular upstream control. Resolve fragment-only links against that record's Awesome Design MD JP preview.
+
+For a new component, include a bilingual study in `docs/patterns.js` or `docs/samples.js`. For a new visual style, include its treatment in `docs/components.css`. The style index pairs every study and style for comparison. Only a matching key in an example's `component_links` counts as an upstream source in the library.
 
 ## Default skills
 
@@ -62,7 +66,8 @@ Edit `catalog.yaml`, then run:
 python3 scripts/validate_catalog.py
 python3 -m unittest discover -s tests
 python3 scripts/render_readmes.py --site
-python3 scripts/render_readmes.py --check
+python3 scripts/render_readmes.py --check --site
+node --test tests/*.mjs
 ```
 
 Keep IDs stable, keep English and Chinese records aligned, and add a canonical HTTPS resource for every new style.
