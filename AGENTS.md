@@ -29,6 +29,12 @@ For visual selection, show a record's `previews` URL alongside its canonical res
 
 Missing `previews` means no preview has been curated, not that none exists. Never substitute a code file or invent a demo URL. Preview links do not replace resource precedence, install a skill, or change default skill routing. `reviewed_on` records review of an individual new entry; top-level `last_reviewed` is the latest catalog update and does not certify every legacy entry.
 
+## Visual library
+
+Use `families` for style and `components` for UI patterns. Match bilingual labels and aliases in the top-level dictionaries. `category` still determines base UI vs. image or motion layers. `agent_ui` marks conversational, generation and agent-workspace references across categories.
+
+A `sample` selects exactly one local image, component study or motion example. Samples and theme colors are visual interpretations. Prefer the original specification for implementation. A component tag can describe a local study. Prefer `component_links` for a particular upstream control. Resolve fragment-only links against that record's Awesome Design MD JP preview.
+
 ## Default skills
 
 Use `default_skills` only when the selected style has no `skill_overrides` or style-specific skill resource:
@@ -55,8 +61,10 @@ Edit `catalog.yaml`, then run:
 ```bash
 python3 scripts/validate_catalog.py
 python3 -m unittest discover -s tests
-python3 scripts/render_readmes.py
+python3 scripts/render_readmes.py --site
 python3 scripts/render_readmes.py --check
 ```
 
 Keep IDs stable, keep English and Chinese records aligned, and add a canonical HTTPS resource for every new style.
+
+Keep the generated Markdown indexes and READMEs in sync. The Pages workflow builds the ignored `docs/atlas.json` at publish time. See [the build and attribution notes](docs/updates/2026-12-22.md).

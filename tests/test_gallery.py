@@ -1,0 +1,50 @@
+import copy
+import unittest
+from pathlib import Path
+
+from scripts.render_readmes import load_catalog, render, site_url
+from scripts.validate_catalog import validate_gallery
+
+
+class TestGallery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = load_catalog()
+
+    def test_every_record_has_a_local_sample_and_a_style(self):
+        errors = []
+        validate_gallery(errors, self.catalog)
+        self.assertEqual(errors, [])
+        assets = {s["sample"].get("asset") for s in self.catalog["styles"]} - {None}
+        root = Path(__file__).parents[1] / "docs"
+        self.assertEqual(assets, {p.stem for p in (root / "samples").glob("*.webp")})
+        self.assertEqual(set(self.catalog["deck"]), {p.stem for p in (root / "deck").glob("*.webp")})
+
+    def test_bad_gallery_entries_fail_validation(self):
+        fixture = copy.deepcopy(self.catalog)
+        first = fixture["styles"][0]
+        first.update(families=["invalid"], components=["buttons"],
+                     component_links={"buttons": "javascript:example"},
+                     sample={"asset": "missing", "accent": "#000000"})
+        errors = []
+        validate_gallery(errors, fixture)
+        for fragment in ("families", "component target", "asset"):
+            self.assertTrue(any(fragment in e for e in errors))
+
+    def test_navigation_is_bilingual_and_the_examples_are_not_empty(self):
+        for lang in ("en", "zh"):
+            readme = render(self.catalog, lang)
+            for key in self.catalog["families"]:
+                self.assertIn(site_url(lang, family=key), readme)
+            for key in self.catalog["components"]:
+                self.assertIn(site_url(lang, component=key), readme)
+        for family, component in [("minimal", "composer"), ("quiet", "forms"), ("dark", "tables")]:
+            self.assertTrue(any(family in s["families"] and component in s.get("components", [])
+                                for s in self.catalog["styles"]))
+
+    def test_component_sources_are_kept_separate_from_design_references(self):
+        index = {s["id"]: s for s in self.catalog["styles"]}
+        self.assertEqual(index["ai-elements"]["component_links"]["composer"],
+                         "https://elements.ai-sdk.dev/components/prompt-input")
+        self.assertIn("data-table", index["shadcn-ui-system"]["component_links"]["tables"])
+        self.assertEqual(index["10x"]["component_links"]["forms"], "#forms")

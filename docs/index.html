@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f5" />
+    <title>Agent UI Atlas</title>
+    <meta
+      name="description"
+      content="Explore visual styles, UI components and motion studies. Build a design brief for your AI agent."
+    />
+    <meta property="og:image" content="https://starvingarc.github.io/agent-ui-atlas/atlas.jpg" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="deck/liquid-glass.webp" as="image" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="samples.css" />
+    <script type="module" src="atlas.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#" data-action="home"><img src="mark.svg" alt="" />Agent UI Atlas</a>
+      <nav aria-label="Views">
+        <button id="deckTab" data-action="deck">Deck</button
+        ><button id="libraryTab" data-action="library">Library</button>
+      </nav>
+      <div class="utilities">
+        <button data-action="search" id="find"></button>
+        <button data-action="language" id="language">中文</button>
+        <a
+          href="https://github.com/starvingarc/agent-ui-atlas"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub"
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor">
+            <path
+              d="M8 .2a8 8 0 0 0-2.53 15.59c.4.074.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49l-.01 2.32c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main id="deck">
+      <div id="fan"></div>
+      <div class="caption">
+        <div class="title">
+          <button id="prev" data-action="prev"></button>
+          <h1 aria-live="polite">Liquid Glass</h1>
+          <button id="next" data-action="next"></button>
+        </div>
+        <p id="cue"></p>
+        <div id="actions" class="actions"></div>
+      </div>
+      <footer>
+        <output id="number"></output>
+        <div id="ruler"><input type="range" id="position" min="1" value="1" /></div>
+        <button id="shuffle" data-action="shuffle"></button>
+      </footer>
+    </main>
+    <main id="library" hidden>
+      <div class="lib-title">
+        <h1></h1>
+        <span id="count" aria-live="polite"></span
+        ><label id="search-box"><input type="search" id="query" autocomplete="off" /></label>
+      </div>
+      <section id="filters"></section>
+      <div id="grid"></div>
+      <button class="pill" id="more" data-action="more"></button>
+      <a
+        id="credits"
+        href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/updates/2026-12-22.md"
+      ></a>
+    </main>
+    <dialog aria-labelledby="record-title" id="details"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript
+      >Enable JavaScript to browse, or read the
+      <a href="https://github.com/starvingarc/agent-ui-atlas">Markdown catalog</a>.</noscript
+    >
+  </body>
+</html>

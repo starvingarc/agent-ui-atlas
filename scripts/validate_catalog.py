@@ -15,10 +15,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_COUNTS = {
-    "brand": 536,
-    "general": 168,
+    "brand": 899,
+    "general": 208,
     "game_ip_scene": 24,
-    "reference": 6,
+    "reference": 39,
     "image_layer": 36,
     "motion_layer": 18,
 }
@@ -33,6 +33,25 @@ RESOURCE_TYPES = {
     "motion_resource",
 }
 EXPECTED_SKILL_IDS = {
+    "openai-frontend",
+    "web-design-skills",
+    "apple-design",
+    "ios-interface",
+    "mobile-review",
+    "ui-styles",
+    "frontend-skills",
+    "design-agent-skills",
+    "swiftui-expert",
+    "remotion",
+    "vue-skills",
+    "react-skills",
+    "composition-patterns",
+    "expo-skills",
+    "frontend-slides",
+    "design-taste",
+    "awesome-design-md",
+    "design-md-jp",
+    "open-design",
     "stylekit",
     "ui-ux-pro-max",
     "emil-design-engineering",
@@ -208,6 +227,60 @@ def validate_previews(errors: list[str], context: str, record: dict) -> None:
             fail(errors, f"{context}: checked_on must be an ISO date")
 
 
+SAMPLE_LAYOUTS = {
+    "form", "chat", "chart", "task", "code", "store", "editorial", "radio", "os", "voice", "flow",
+}
+
+
+def validate_gallery(errors: list[str], catalog: dict) -> None:
+    styles = {s["id"]: s for s in catalog["styles"]}
+    deck = catalog.get("deck", [])
+    if len(deck) != 12 or len(set(deck)) != 12:
+        fail(errors, "the featured deck needs 12 distinct styles")
+    for key in deck:
+        if key not in styles or not (ROOT / "docs/deck" / f"{key}.webp").is_file():
+            fail(errors, f"unknown or missing cover: {key}")
+    for group in ("families", "components"):
+        for key, label in catalog.get(group, {}).items():
+            validate_display_language(errors, key, label)
+            if not ID_RE.fullmatch(key) or not any(key in a.get(group, []) for a in styles.values()):
+                fail(errors, f"invalid or unused {group}: {key}")
+
+    assets = set()
+    for key, style in styles.items():
+        if not style.get("families"):
+            fail(errors, f"{key}: missing style family")
+        for group in ("families", "components"):
+            tags = style.get(group, [])
+            if len(tags) != len(set(tags)) or set(tags) - catalog.get(group, {}).keys():
+                fail(errors, f"{key}: unknown or duplicate {group}")
+        for component, href in style.get("component_links", {}).items():
+            anchor = href == "#" + component and any(
+                p["url"].startswith("https://kzhrknt.github.io/awesome-design-md-jp/")
+                for p in style.get("previews", [])
+            )
+            if component not in style.get("components", []) or not (anchor or valid_https(href)):
+                fail(errors, f"{key}: invalid component target {component}")
+        sample = style.get("sample", {})
+        modes = {"asset", "layout", "motion"} & sample.keys()
+        if len(modes) != 1 or not re.fullmatch(r"#[0-9a-fA-F]{6}", sample.get("accent", "")):
+            fail(errors, f"{key}: invalid visual sample")
+        if "layout" in sample and sample["layout"] not in SAMPLE_LAYOUTS:
+            fail(errors, f"{key}: unknown layout")
+        if (style["category"] == "motion_layer") != ("motion" in modes) or sample.get("motion", key) != key:
+            fail(errors, f"{key}: motion sample mismatch")
+        if "asset" in sample:
+            asset = sample["asset"]
+            path = ROOT / "docs/samples" / f"{asset}.webp"
+            if not ID_RE.fullmatch(asset) or asset in assets or not path.is_file():
+                fail(errors, f"{key}: invalid, missing or duplicate asset {asset}")
+            else:
+                with path.open("rb") as f:
+                    if f.read(12)[8:] != b"WEBP":
+                        fail(errors, f"{key}: expected WebP image")
+            assets.add(asset)
+
+
 def main() -> int:
     catalog = yaml.safe_load((ROOT / "catalog.yaml").read_text(encoding="utf-8"))
     errors: list[str] = []
@@ -224,6 +297,7 @@ def main() -> int:
     if len(styles) != sum(EXPECTED_COUNTS.values()):
         fail(errors, f"expected {sum(EXPECTED_COUNTS.values())} styles, found {len(styles)}")
 
+    validate_gallery(errors, catalog)
     ids = [style.get("id") for style in styles]
     names = [style.get("name", {}).get("en") for style in styles]
     for label, values in (("id", ids), ("English name", names)):
@@ -277,8 +351,8 @@ def main() -> int:
         resources = style.get("resources", [])
         if not resources:
             fail(errors, f"{sid}: must have at least one resource")
-        if sum(bool(item.get("canonical")) for item in resources) > 1:
-            fail(errors, f"{sid}: only one resource may be canonical")
+        if sum(bool(item.get("canonical")) for item in resources) != 1:
+            fail(errors, f"{sid}: exactly one resource must be canonical")
         for resource in resources:
             if resource.get("type") not in RESOURCE_TYPES:
                 fail(errors, f"{sid}: invalid resource type {resource.get('type')}")
@@ -346,16 +420,16 @@ def main() -> int:
                 fail(errors, f"quick pick {group.get('id')} references unknown style {style_id}")
 
     jp_urls = {url for url in all_urls if "kzhrknt/awesome-design-md-jp" in url and "/design-md/" in url}
-    if len(jp_urls) != 426:
-        fail(errors, f"expected 426 Japanese DESIGN.md URLs, found {len(jp_urls)}")
+    if len(jp_urls) != 735:
+        fail(errors, f"expected 735 Japanese DESIGN.md URLs, found {len(jp_urls)}")
     design_md_urls = {
         url
         for url in all_urls
         if re.search(r"getdesign\.md/[^/]+/design-md$", url)
         or "VoltAgent/awesome-design-md/blob/main/design-md/" in url
     }
-    if len(design_md_urls) != 74:
-        fail(errors, f"expected 74 awesome-design-md/GetDesign URLs, found {len(design_md_urls)}")
+    if len(design_md_urls) != 134:
+        fail(errors, f"expected 134 awesome-design-md/GetDesign URLs, found {len(design_md_urls)}")
     missing_merges = MERGED_SOURCE_URLS - set(all_urls)
     if len(MERGED_SOURCE_URLS) != 27 or missing_merges:
         fail(errors, f"missing planned merged sources: {sorted(missing_merges)}")
