@@ -4,21 +4,51 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f7f5" />
-    <title>Agent UI Atlas</title>
+    <title>Agent UI Atlas — UI styles, components and design prompts</title>
     <meta
       name="description"
-      content="Explore visual styles, UI components and motion studies. Build a design brief for your AI agent."
+      content="Browse UI examples by style or component. Preview a design on a prompt input, table or dialog and copy the prompt for your coding agent."
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://starvingarc.github.io/agent-ui-atlas/?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://starvingarc.github.io/agent-ui-atlas/?lang=zh"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://starvingarc.github.io/agent-ui-atlas/"
+    />
+    <meta property="og:title" content="Agent UI Atlas" />
+    <meta
+      property="og:description"
+      content="Explore UI styles, try them on components and copy design prompts for your coding agent."
     />
     <meta property="og:image" content="https://starvingarc.github.io/agent-ui-atlas/atlas.jpg" />
     <link rel="icon" href="mark.svg" />
-    <link rel="preload" href="deck-preview.webp" as="image" fetchpriority="high" />
+    <script>
+      // Prioritize the featured posters only for home links, not library searches.
+      const entry = new URLSearchParams(location.search)
+      if (entry.get('lang') === 'zh') document.documentElement.lang = 'zh-CN'
+      if ([...entry.keys()].every((key) => key === 'lang')) {
+        for (const href of ['deck-preview.webp', 'deck/liquid-glass.webp']) {
+          const image = document.createElement('link')
+          Object.assign(image, { rel: 'preload', as: 'image', href, fetchPriority: 'high' })
+          document.head.append(image)
+        }
+      }
+    </script>
     <link rel="preload" href="atlas.json" as="fetch" crossorigin />
     <link rel="modulepreload" href="samples.js" />
     <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="deck/liquid-glass.webp" as="image" />
-    <link rel="stylesheet" href="atlas.css?v=2" />
-    <link rel="stylesheet" href="samples.css" />
-    <script type="module" src="atlas.js?v=2"></script>
+    <link rel="stylesheet" href="atlas.css?v=3" />
+    <link rel="stylesheet" href="samples.css?v=3" />
+    <script type="module" src="atlas.js?v=3"></script>
   </head>
   <body>
     <header>
@@ -29,7 +59,7 @@
       </nav>
       <div class="utilities">
         <button data-action="search" id="find"></button>
-        <button data-action="language" id="language">中文</button>
+        <button data-action="language" id="language" lang="zh-CN">中文</button>
         <a
           href="https://github.com/starvingarc/agent-ui-atlas"
           target="_blank"
@@ -77,9 +107,22 @@
     </main>
     <dialog aria-labelledby="record-title" id="details"></dialog>
     <div id="toast" role="status"></div>
-    <noscript
-      >Enable JavaScript to browse, or read the
-      <a href="https://github.com/starvingarc/agent-ui-atlas">Markdown catalog</a>.</noscript
-    >
+    <noscript>
+      <style>
+        header,
+        main {
+          display: none !important;
+        }
+      </style>
+      <p>Enable JavaScript to use the gallery, or browse the catalog on GitHub.</p>
+      <a href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/catalog.md"
+        >English catalog ↗</a
+      >
+      <a
+        lang="zh-CN"
+        href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/catalog.zh-CN.md"
+        >中文目录 ↗</a
+      >
+    </noscript>
   </body>
 </html>

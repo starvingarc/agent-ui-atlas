@@ -118,8 +118,15 @@ function applyTheme(a) {
   )
   root.dataset.theme = a.id
 }
+function languageButton(button) {
+  button.textContent = t('中文', 'English')
+  button.lang = t('zh-CN', 'en')
+  button.title = t('Switch to Chinese', '切换到英文')
+}
 function chrome() {
   document.documentElement.lang = t('en', 'zh-CN')
+  $('nav').setAttribute('aria-label', t('Views', '浏览方式'))
+  languageButton($('#language'))
   for (const [id, en, zh] of [
     ['deck', 'Deck', '精选'],
     ['library', 'Library', '图库'],
@@ -136,13 +143,10 @@ function chrome() {
     $('#' + id).innerHTML = icon(glyph)
     $('#' + id).setAttribute('aria-label', label)
   }
-  $('#language').textContent = t('中文', 'EN')
   $('#shuffle').innerHTML = icon('shuffle') + t('Shuffle', '随机')
   $('#position').setAttribute('aria-label', t('Card', '卡片位置'))
   $('#position').max = cards.length
   $('#library h1').textContent = t('Library', '图库')
-  query.placeholder = t('Search styles or components…', '搜索风格或组件…')
-  query.setAttribute('aria-label', query.placeholder)
   $('#credits').textContent = t('Sources & credits', '来源与署名')
 }
 function copyButton() {
@@ -201,14 +205,15 @@ function buildDeck() {
     'beforeend',
     Array.from({ length: 61 }, (_, i) => `<i class="${i % 5 ? '' : 'major'}"></i>`).join(''),
   )
-  $('#search-box').insertAdjacentHTML('afterbegin', icon('search'))
 }
 function syncURL() {
+  const title = active ? name(active) : listView ? t('Library', '图库') : name(cards[selected])
+  document.title = title + t(' · Agent UI Atlas', ' · Agent UI Atlas 设计图鉴')
   const url = new URL(location.href)
   url.search = ''
   const state = {
-    lang: lang === 'zh' ? 'zh' : '',
-    view: listView ? 'library' : '',
+    lang: lang === 'zh' || param.has('lang') ? lang : '',
+    view: listView ? 'library' : active ? 'detail' : '',
     style: active?.id || (!listView && selected ? cards[selected].id : ''),
     theme: listView ? theme?.id : '',
     q: listView ? query.value : '',
@@ -228,7 +233,10 @@ function switchView(toLibrary) {
     applyTheme(theme || cards[0])
     filterBar()
     filter()
-  } else flip(selected)
+  } else {
+    if (!fan.childElementCount) buildDeck()
+    flip(selected)
+  }
   window.scrollTo(0, 0)
 }
 function options(id, placeholder, values, value) {
@@ -246,6 +254,11 @@ function options(id, placeholder, values, value) {
 const labels = (fields) =>
   Object.fromEntries(Object.entries(fields).map(([key, v]) => [key, loc(v)]))
 function filterBar() {
+  query.placeholder =
+    kind === 'skills'
+      ? t('Search skills and resources…', '搜索技能与资源…')
+      : t('Search styles or components…', '搜索风格或组件…')
+  query.setAttribute('aria-label', query.placeholder)
   const hot = ['minimal', 'editorial', 'glass', 'brutal', 'cyber']
   const chip = (key, label) =>
     btn(
@@ -266,7 +279,14 @@ function filterBar() {
       Object.fromEntries(Object.entries(types).map(([k, v]) => [k, t(...v)])),
       kind,
     ) +
-    (theme ? btn('resetTheme', icon('close') + esc(name(theme)), 'text') : '')
+    (theme
+      ? btn(
+          'resetTheme',
+          icon('close') + esc(name(theme)),
+          'text',
+          `aria-label="${t('Remove theme', '移除主题')} · ${esc(name(theme))}"`,
+        )
+      : '')
 }
 const norm = (str) =>
   str
@@ -342,9 +362,12 @@ function filter() {
     return a.agent_ui ? 40 : a.category === 'brand' ? 80 : 60
   }
   matches.sort((a, b) => rank(a) - rank(b))
-  $('#count').textContent =
-    matches.length +
-    t(kind === 'skills' ? ' resources' : ' styles', kind === 'skills' ? ' 项资源' : ' 种风格')
+  const count = matches.length
+  const noun = kind === 'skills' ? 'resource' : 'style'
+  $('#count').textContent = t(
+    `${count.toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`,
+    count.toLocaleString('zh-CN') + (kind === 'skills' ? ' 项资源' : ' 种风格'),
+  )
   $('#grid').classList.toggle('gallery-front', matches.length === catalog.styles.length)
   showing = 0
   $('#grid').replaceChildren()
@@ -352,7 +375,10 @@ function filter() {
   if (!matches.length)
     $('#grid').innerHTML =
       '<div class="empty">' +
-      t('No matches for this combination.', '没有匹配这个组合的结果。') +
+      t(
+        'No matches. Try a different search or clear the filters.',
+        '没有匹配的结果，试试其他关键词或清除筛选。',
+      ) +
       btn('reset', t('Clear filters', '清除筛选'), 'pill') +
       '</div>'
   syncURL()
@@ -397,7 +423,7 @@ function setFacet(key, val) {
 function describe(a) {
   const source = a.sample.asset || ''
   if (source.startsWith('jp-'))
-    return 'Awesome Design MD JP · ' + t('Specimen excerpt', '规范示例节选')
+    return 'Awesome Design MD JP · ' + t('Preview excerpt', '规范示例节选')
   if (source.startsWith('va-')) return 'VoltAgent · ' + t('Archived design study', '历史设计样本')
   if (source.startsWith('sk-')) return 'StyleKit · ' + t('Style illustration', '风格示意')
   if (source.startsWith('bs-')) return 'TypeUI · ' + t('Design example', '设计示例')
@@ -410,14 +436,16 @@ function exampleBar(a) {
   if (!isBase(a)) return ''
   const modes = {
     '': t('Sample', '样本'),
-    chat: t('Composer', '输入框'),
+    chat: t('Prompt input', '输入框'),
     tables: t('Table', '表格'),
     buttons: t('Dialog', '弹窗'),
   }
   return (
     '<div class="modes">' +
     Object.entries(modes)
-      .map(([id, title]) => btn('example', title, '', `aria-pressed="${!id}" data-id="${id}"`))
+      .map(([id, title]) =>
+        btn('example', title, '', `aria-pressed="${id === modal.dataset.example}" data-id="${id}"`),
+      )
       .join('') +
     '</div>'
   )
@@ -431,6 +459,13 @@ function openRecord(a) {
   active = a
   layers = {}
   modal.dataset.example = ''
+  renderRecord(a)
+  modal.showModal()
+  modal.scrollTop = 0
+  syncURL()
+}
+function renderRecord(a) {
+  const example = modal.dataset.example
   const facets = a.families.map((k) =>
     btn('related', loc(catalog.families[k]), '', `data-id="${k}"`),
   )
@@ -448,32 +483,31 @@ function openRecord(a) {
       Object.fromEntries(
         catalog.styles.filter((b) => b.category === key).map((b) => [b.id, name(b)]),
       ),
-      '',
+      layers[key]?.id || '',
     )
   const mixer = isBase(a)
     ? `<div class="layers">${pick('image_layer', t('+ Image layer', '＋ 图像层'))}${pick('motion_layer', t('+ Motion layer', '＋ 动效层'))}</div>`
     : ''
   modal.innerHTML =
     btn('close', icon('close'), 'close', `aria-label="${t('Close', '关闭')}"`) +
-    `<article class="record"><div class="visual">${exampleBar(a)}${specimen(a, true)}<small>${describe(a)}</small>${a.sample.motion ? btn('replay', t('Replay', '重新播放'), 'pill') : ''}</div>
+    btn('language', '', 'record-language') +
+    `<article class="record"><div class="visual">${exampleBar(a)}${specimen(a, true, example)}<small>${example ? t('Atlas · Component study', 'Atlas · 组件演绎') : describe(a)}</small>${a.sample.motion ? btn('replay', t('Replay', '重新播放'), 'pill') : ''}</div>
     <div class="info"><h2 id="record-title">${esc(name(a))}</h2>
     <p>${esc(list(a.visual_cues))}</p>
-    <p>${esc(list(a.best_for))}</p>
+    <p><strong>${t('Best for', '适用场景')}</strong> · ${esc(list(a.best_for))}</p>
     <div class="tags">${facets.join('')}</div>
-    <h3>${t('Design brief', '设计提示词')}</h3>${mixer}
-    <div class="actions">${copyButton()}${btn('apply', t('Apply theme', '应用到本站'), 'pill')}</div>
-    ${previews.length ? '<h3>' + t('Upstream previews', '上游预览') + '</h3><div class="tags">' + previews.join('') + '</div>' : ''}
-    <h3>${t('Specifications & resources', '规范与资源')}</h3>
+    <h3>${t('Design prompt', '设计提示词')}</h3>${mixer}
+    <div class="actions">${copyButton()}${btn('apply', t('Apply to library', '应用到图库'), 'pill')}</div>
+    ${previews.length ? '<h3>' + t('Original previews', '原始预览') + '</h3><div class="tags">' + previews.join('') + '</div>' : ''}
+    <h3>${t('Design specs & resources', '规范与资源')}</h3>
     <div class="tags">${resources.join('')}</div></div></article>`
-  modal.showModal()
-  modal.scrollTop = 0
-  syncURL()
+  languageButton($('.record-language'))
 }
 function brief(a) {
   const items = [a, ...Object.values(layers).filter(Boolean)]
   const lines = [
     t(
-      'Use this art direction for my interface. Keep existing tasks and content intact.',
+      'Use the following visual direction for my interface. Preserve the existing content and user flows.',
       '请按以下方向设计我的界面，保留现有任务流程与内容。',
     ),
   ]
@@ -496,7 +530,9 @@ function brief(a) {
     if (!isBase(entry))
       lines.push(
         t(
-          'Use this layer only for ' + role.toLowerCase() + '. Keep the base layout.',
+          entry.category === 'image_layer'
+            ? 'Apply this style only to the imagery. Keep the layout intact.'
+            : 'Use this direction only for motion and transitions. Keep the layout intact.',
           '此层仅用于' + role + '，保留基础布局。',
         ),
       )
@@ -505,29 +541,32 @@ function brief(a) {
   }
   const chosen =
     active && { chat: 'composer', tables: 'tables', buttons: 'dialog' }[modal.dataset.example]
-  if (chosen)
-    lines.push(t('Apply the style to ', '将这个风格应用到') + loc(catalog.components[chosen]))
-  else if (component && a.components?.includes(component)) {
-    lines.push(t('Focus on ', '优先设计') + loc(catalog.components[component]))
-    if (a.component_links?.[component]) lines.push(componentURL(a, component))
+  const target = chosen || (listView && a.components?.includes(component) && component)
+  if (target) {
+    const label = loc(catalog.components[target])
+    lines.push('', t('Component focus · ', '优先设计 · ') + label)
+    if (a.component_links?.[target]) lines.push(componentURL(a, target))
   }
   lines.push(
     '',
     t(
-      'Use original assets. Check contrast, keyboard focus, small screens and reduced motion.',
+      'Use original assets. Check color contrast, keyboard focus, small-screen layouts and reduced motion preferences.',
       '使用原创素材，检查对比度、键盘焦点、小屏幕布局与减少动态效果设置。',
     ),
   )
-  return [...new Set(lines.filter(Boolean))].join('\n')
+  return lines.join('\n')
 }
 async function copy(b) {
+  if (b.dataset.copied) return
   const text = brief(active || cards[selected])
   try {
     await navigator.clipboard.writeText(text)
     const old = b.innerHTML
+    b.dataset.copied = 'true'
     b.innerHTML = icon('check') + t('Copied', '已复制')
     setTimeout(() => {
       b.innerHTML = old
+      delete b.dataset.copied
     }, 1500)
   } catch {
     if (!active) openRecord(cards[selected])
@@ -537,6 +576,7 @@ async function copy(b) {
       $('.info .actions').after(area)
     }
     area.value = text
+    area.setAttribute('aria-label', t('Select and copy the design prompt', '选中并复制设计提示词'))
     area.select()
   }
 }
@@ -562,6 +602,7 @@ function pointerEnd(event) {
   fan.style.removeProperty('--tilt')
 }
 function bind() {
+  $('#search-box').insertAdjacentHTML('afterbegin', icon('search'))
   query.addEventListener('input', filter)
   $('#filters').onchange = (e) => {
     setFacet(e.target.id, e.target.value)
@@ -649,9 +690,17 @@ function bind() {
       lang = t('zh', 'en')
       chrome()
       if (listView) {
+        const loaded = showing
         filterBar()
         filter()
+        while (showing < loaded && showing < matches.length) more()
       } else flip(selected)
+      if (active) {
+        const offset = modal.scrollTop
+        renderRecord(active)
+        modal.scrollTop = offset
+        $('.record-language').focus({ preventScroll: true })
+      }
     }
     if (action === 'prev' || action === 'next') flip(selected + (action === 'next' ? 1 : -1))
     if (action === 'shuffle') flip(selected + 1 + Math.floor(Math.random() * (cards.length - 1)))
@@ -720,7 +769,6 @@ async function start() {
   byId = new Map(catalog.styles.map((a) => [a.id, a]))
   for (const item of [...catalog.styles, ...catalog.skills]) searchIndex.set(item, matchText(item))
   cards = catalog.deck.map((id) => byId.get(id))
-  buildDeck()
   bind()
   const record = byId.get(param.get('style'))
   theme = byId.get(param.get('theme'))
@@ -742,10 +790,16 @@ async function start() {
       (record && !cards.includes(record))
     ),
   )
-  if (listView && record) openRecord(record)
+  if (record && (listView || param.get('view') === 'detail')) openRecord(record)
 }
 start().catch((error) => {
   console.error(error)
+  document.documentElement.lang = t('en', 'zh-CN')
+  $('#library').hidden = true
+  $('#deck').hidden = false
+  $('.title h1').textContent = 'Agent UI Atlas'
+  const file = t('catalog.md', 'catalog.zh-CN.md')
   $('#cue').innerHTML =
-    '<a href="https://github.com/starvingarc/agent-ui-atlas">Open the Markdown catalog ↗</a>'
+    t('The gallery could not load.', '图库未能加载。') +
+    `<a href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/${file}">${t('Browse the catalog on GitHub', '在 GitHub 浏览目录')} ↗</a>`
 })

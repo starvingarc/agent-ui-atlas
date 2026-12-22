@@ -660,14 +660,27 @@ dialog[open] {
     opacity: 0;
   }
 }
+.close,
+.record-language {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 2;
+}
 .close {
   background: var(--paper);
   border: 1px solid var(--hair);
   width: 40px;
-  position: absolute;
-  right: 18px;
-  top: 18px;
-  z-index: 2;
+}
+.record-language {
+  right: 64px;
+  min-height: 40px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.record-language:hover {
+  text-decoration: underline;
 }
 .record {
   display: grid;
@@ -703,14 +716,14 @@ dialog[open] {
   font-size: 13px;
 }
 .info {
-  padding: 48px 32px 32px;
+  padding: 54px 32px 32px;
   min-width: 0;
 }
 .info h2 {
   font-size: clamp(28px, 2.6vw, 44px);
   letter-spacing: -0.05em;
   line-height: 1.12;
-  margin: 0 30px 0.4em 0;
+  margin: 0 0 0.4em;
   overflow-wrap: anywhere;
 }
 .info p {
@@ -810,6 +823,7 @@ textarea {
   .visual {
     position: static;
     min-height: 0;
+    padding-top: 64px;
   }
   .visual .frame {
     width: 100%;
@@ -937,7 +951,7 @@ textarea {
     gap: 25px;
   }
   .visual {
-    padding: 22px 16px;
+    padding: 56px 16px 20px;
   }
   .info {
     padding: 20px;
@@ -948,6 +962,10 @@ textarea {
   .close {
     top: 8px;
     right: 8px;
+  }
+  .record-language {
+    top: 8px;
+    right: 56px;
   }
 }
 @media (max-height: 650px) and (min-width: 741px) {
@@ -1019,6 +1037,13 @@ textarea {
   }
 }
 @media (max-width: 360px) {
+  .utilities {
+    gap: 0.5em;
+    font-size: 14px;
+  }
+  #language:before {
+    left: -0.24em;
+  }
   .actions {
     gap: 7px;
   }

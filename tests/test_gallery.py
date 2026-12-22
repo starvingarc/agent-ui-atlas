@@ -42,6 +42,24 @@ class TestGallery(unittest.TestCase):
             self.assertTrue(any(family in s["families"] and component in s.get("components", [])
                                 for s in self.catalog["styles"]))
 
+    def test_readmes_link_both_sites_before_the_cover(self):
+        for lang, alternate in (("en", "zh"), ("zh", "en")):
+            readme = render(self.catalog, lang)
+            intro, cover = readme.split("(docs/atlas.jpg)", 1)
+            first = f'href="{site_url(lang)}"'
+            second = f'href="{site_url(alternate)}"'
+            self.assertLess(intro.index(first), intro.index(second))
+            self.assertTrue(cover.startswith(f"]({site_url(lang)})"))
+            self.assertIn(f"{len(self.catalog['styles']):,}", intro)
+            self.assertIn(f"?lang={lang}", site_url(lang))
+
+    def test_links_in_each_group_are_distinguishable(self):
+        for item in self.catalog["styles"]:
+            for group in ("previews", "resources"):
+                for lang in ("en", "zh"):
+                    labels = [link["label"][lang] for link in item.get(group, [])]
+                    self.assertEqual(len(labels), len(set(labels)), (item["id"], group, lang))
+
     def test_component_sources_are_kept_separate_from_design_references(self):
         index = {s["id"]: s for s in self.catalog["styles"]}
         self.assertEqual(index["ai-elements"]["component_links"]["composer"],

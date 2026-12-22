@@ -624,6 +624,7 @@
 }
 .modes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 4px;
@@ -897,12 +898,17 @@
 }
 @media (max-width: 740px) {
   .modes {
-    justify-content: start;
     gap: 1px;
   }
   .modes button {
     font-size: 13px;
     padding: 7px 8px;
+  }
+}
+@media (max-width: 350px) {
+  .modes button {
+    padding: 8px 5px;
+    font-size: 12px;
   }
 }
 .copilot section {

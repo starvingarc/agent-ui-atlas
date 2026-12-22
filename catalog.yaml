@@ -990,6 +990,9 @@ components:
     - prompt
     - composer
     - sender
+    - chat input
+    - message box
+    - prompt box
     - 提示词
     - 聊天框
   messages:
@@ -1022,12 +1025,16 @@ components:
     zh: 工具调用
     aliases:
     - tool
+    - function calling
     - 工具
   approval:
-    en: Confirmation
+    en: Action approval
     zh: 操作审批
     aliases:
     - approval
+    - confirmation
+    - human in the loop
+    - tool approval
     - 确认
     - 人工介入
   artifacts:
@@ -1035,14 +1042,19 @@ components:
     zh: 产物面板
     aliases:
     - artifact
+    - artifacts
+    - output panel
     - 画布
   workflow:
-    en: Node canvas
+    en: Workflow canvas
     zh: 工作流画布
     aliases:
     - 流程图
     - canvas
     - workflow
+    - node canvas
+    - node editor
+    - flow editor
     - 节点
   voice:
     en: Voice controls
@@ -1050,6 +1062,8 @@ components:
     aliases:
     - audio
     - microphone
+    - waveform
+    - speech
     - 声音
     - 波形
   thread:
@@ -1132,6 +1146,7 @@ components:
     zh: 命令面板
     aliases:
     - cmdk
+    - command menu
     - command
   dialog:
     en: Dialog
@@ -42176,6 +42191,11 @@ styles:
     accent: '#ff5701'
   families:
   - flat
+  components:
+  - messages
+  - tools
+  - approval
+  - cards
   agent_ui: true
 - id: anti-design
   category: general
@@ -42839,14 +42859,14 @@ styles:
     canonical: true
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Bauhaus
+      zh: StyleKit · 包豪斯
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/bauhaus.ts
     canonical: false
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Bold Geometry
+      zh: StyleKit · 醒目几何
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/geometric-bold.ts
     canonical: false
   - type: agent_skill
@@ -42859,14 +42879,14 @@ styles:
   - url: https://www.stylekit.top/styles/bauhaus/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Bauhaus
+      zh: StyleKit · 包豪斯
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/geometric-bold/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Bold Geometry
+      zh: StyleKit · 醒目几何
     checked_on: '2026-10-26'
   sample:
     asset: sk-geometric-bold
@@ -47169,28 +47189,28 @@ styles:
   resources:
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Marble
+      zh: StyleKit · 大理石
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/marble-luxury.ts
     canonical: true
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Luxury Retail
+      zh: StyleKit · 奢侈品零售
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/luxury-retail.ts
     canonical: false
   previews:
   - url: https://www.stylekit.top/styles/marble-luxury/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Marble
+      zh: StyleKit · 大理石
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/luxury-retail/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Luxury Retail
+      zh: StyleKit · 奢侈品零售
     checked_on: '2026-10-26'
   sample:
     asset: sk-marble-luxury
@@ -48051,8 +48071,8 @@ styles:
   resources:
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Neo-Brutalism
+      zh: StyleKit · 新粗野主义
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/neo-brutalist.ts
     canonical: true
   - type: agent_skill
@@ -48063,8 +48083,8 @@ styles:
     canonical: false
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Brutalist Web
+      zh: StyleKit · 粗野主义网页
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/brutalist-web.ts
     canonical: false
   - type: agent_skill
@@ -48077,14 +48097,14 @@ styles:
   - url: https://www.stylekit.top/styles/neo-brutalist/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Neo-Brutalism
+      zh: StyleKit · 新粗野主义
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/brutalist-web/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Brutalist Web
+      zh: StyleKit · 粗野主义网页
     checked_on: '2026-10-26'
   sample:
     asset: sk-neo-brutalist
@@ -50235,14 +50255,14 @@ styles:
   resources:
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Terracotta
+      zh: StyleKit · 陶土色
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/terracotta.ts
     canonical: true
   - type: reference_implementation
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Warm Organic
+      zh: StyleKit · 暖色有机
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/warm-organic.ts
     canonical: false
   - type: agent_skill
@@ -50255,14 +50275,14 @@ styles:
   - url: https://www.stylekit.top/styles/terracotta/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Terracotta
+      zh: StyleKit · 陶土色
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/warm-organic/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Warm Organic
+      zh: StyleKit · 暖色有机
     checked_on: '2026-10-26'
   sample:
     asset: sk-terracotta
@@ -54532,28 +54552,28 @@ styles:
     canonical: true
   - type: image_resource
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Watercolor Art
+      zh: StyleKit · 水彩艺术
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/watercolor-art.ts
     canonical: false
   - type: image_resource
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Watercolor UI
+      zh: StyleKit · 水彩界面
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/watercolor-style.ts
     canonical: false
   previews:
   - url: https://www.stylekit.top/styles/watercolor-art/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Watercolor Art
+      zh: StyleKit · 水彩艺术
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/watercolor-style/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Watercolor UI
+      zh: StyleKit · 水彩界面
     checked_on: '2026-10-26'
   sample:
     asset: art-watercolor
@@ -55065,28 +55085,28 @@ styles:
     canonical: true
   - type: motion_resource
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Editorial Parallax
+      zh: StyleKit · 编辑排版视差
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/parallax-editorial.ts
     canonical: false
   - type: motion_resource
     label:
-      en: StyleKit
-      zh: StyleKit
+      en: StyleKit · Section Parallax
+      zh: StyleKit · 区块视差
     url: https://github.com/AnxForever/stylekit/blob/main/lib/styles/parallax-sections.ts
     canonical: false
   previews:
   - url: https://www.stylekit.top/styles/parallax-editorial/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Editorial Parallax
+      zh: StyleKit · 编辑排版视差
     checked_on: '2026-10-26'
   - url: https://www.stylekit.top/styles/parallax-sections/showcase
     kind: showcase
     label:
-      en: StyleKit showcase
-      zh: StyleKit 风格展示
+      en: StyleKit · Section Parallax
+      zh: StyleKit · 区块视差
     checked_on: '2026-10-26'
   sample:
     motion: parallax-storytelling
@@ -73303,9 +73323,9 @@ styles:
     - atHauss、#202024、#fafafa、#131316
   best_for:
     en:
-    - Conversational tools
+    - Character chats with alternate replies and distinct speaker voices
     zh:
-    - 对话工具
+    - 角色对话、切换回复和比较不同语气
   keywords:
   - character
   - ai
@@ -73509,9 +73529,9 @@ styles:
     - Montserrat、#4176e6、#ffffff、#c0d0ee
   best_for:
     en:
-    - Conversational tools
+    - Question answering and drafting follow-up prompts
     zh:
-    - 对话工具
+    - 问答工具和多轮追问
   keywords:
   - deepseek
   - open-weight
@@ -73815,9 +73835,9 @@ styles:
     - Google Sans Flex、#9dd2ff、#000000、#0b57d0
   best_for:
     en:
-    - Conversational tools
+    - A personal assistant with shortcuts for writing and brainstorming
     zh:
-    - 对话工具
+    - 带写作与头脑风暴快捷操作的个人助手
   keywords:
   - gemini
   - google
@@ -75767,14 +75787,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - A research thread with composable reasoning and sources
+    - A research conversation with expandable steps and source citations
     zh:
     - 组合推理过程与来源的研究对话
   best_for:
     en:
-    - Agent interfaces
+    - Research chats where readers can check the sources behind an answer
     zh:
-    - 智能体应用
+    - 需要核对回答出处的研究对话
   keywords:
   - ai-elements
   - agent
@@ -75848,9 +75868,9 @@ styles:
     - 支持分支切换与消息操作的会话
   best_for:
     en:
-    - Agent interfaces
+    - Comparing alternative replies and revisiting earlier conversation branches
     zh:
-    - 智能体应用
+    - 比较不同回答、回到之前的对话分支
   keywords:
   - assistant-ui
   - agent
@@ -75902,14 +75922,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Enterprise message bubbles with avatars, sender and thought steps
+    - Chat bubbles with avatars, a prompt input and a step-by-step progress display
     zh:
     - 含头像、发送框和步骤的企业消息气泡
   best_for:
     en:
-    - Agent interfaces
+    - Support conversations that show progress while the assistant checks sources
     zh:
-    - 智能体应用
+    - 在核对资料时显示进度的客服对话
   keywords:
   - ant-design-x
   - agent
@@ -75974,9 +75994,9 @@ styles:
     - Vue 对话气泡与输入操作
   best_for:
     en:
-    - Agent interfaces
+    - Customer service chats with inline order updates
     zh:
-    - 智能体应用
+    - 在对话里展示订单进度的客服助手
   keywords:
   - element-plus-x
   - agent
@@ -76024,9 +76044,9 @@ styles:
     - 对话中嵌入的生成式组件
   best_for:
     en:
-    - Agent interfaces
+    - Booking a table or completing a short form without leaving the chat
     zh:
-    - 智能体应用
+    - 在对话里订座或填写简短表单
   keywords:
   - tambo
   - agent
@@ -76074,14 +76094,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - An application side panel with a shared action context
+    - A side panel that connects the conversation to actions in the app
     zh:
     - 侧边助手与应用操作共享上下文
   best_for:
     en:
-    - Agent interfaces
+    - An in-app assistant that works with the document on screen
     zh:
-    - 智能体应用
+    - 围绕当前文档操作的应用内侧栏助手
   keywords:
   - copilotkit
   - agent
@@ -76128,14 +76148,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Declarative surfaces with native controls and bound data
+    - Native form controls that display and update structured data
     zh:
     - 由声明式数据生成的原生控件与表单
   best_for:
     en:
-    - Agent interfaces
+    - Trip planners with editable dates, destinations and choices
     zh:
-    - 智能体应用
+    - 可编辑日期、目的地和选项的行程规划器
   keywords:
   - a2ui
   - agent
@@ -76187,9 +76207,9 @@ styles:
     - 从受限组件目录渲染结构化界面
   best_for:
     en:
-    - Agent interfaces
+    - Reports built from a fixed set of cards, charts and tables
     zh:
-    - 智能体应用
+    - 用预设卡片、图表和表格组合的报告
   keywords:
   - json-render
   - agent
@@ -76244,9 +76264,9 @@ styles:
     - 带有可操作小组件的嵌入式输入框
   best_for:
     en:
-    - Agent interfaces
+    - Guided conversations where a user picks from suggested actions
     zh:
-    - 智能体应用
+    - 通过建议操作引导用户选择的嵌入式对话
   keywords:
   - chatkit
   - agent
@@ -76301,9 +76321,9 @@ styles:
     - 流式生成图表与行内控件
   best_for:
     en:
-    - Agent interfaces
+    - Data exploration with charts and filters alongside the answer
     zh:
-    - 智能体应用
+    - 在回答旁展示图表和筛选器的数据探索工具
   keywords:
   - openui
   - agent
@@ -76358,9 +76378,9 @@ styles:
     - 内嵌在消息中的交互工具结果
   best_for:
     en:
-    - Agent interfaces
+    - Exploring a tool result directly inside the conversation
     zh:
-    - 智能体应用
+    - 在对话内查看和操作工具返回的结果
   keywords:
   - mcp-apps
   - agent
@@ -76404,14 +76424,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Visible tool calls and interrupts in a message thread
+    - A chat thread with visible tool calls and approval requests
     zh:
     - 消息流中可见的工具调用与人工中断
   best_for:
     en:
-    - Agent interfaces
+    - Workflows that pause for human approval before the next tool call
     zh:
-    - 智能体应用
+    - 在下一次调用工具前需要人工审批的任务
   keywords:
   - langgraph-chat
   - agent
@@ -76461,9 +76481,9 @@ styles:
     - 模型选择、居中输入和提示建议
   best_for:
     en:
-    - Agent interfaces
+    - Switching between models and starting a chat from a suggested prompt
     zh:
-    - 智能体应用
+    - 切换模型或从推荐提示词开始对话
   keywords:
   - open-webui
   - agent
@@ -76517,9 +76537,9 @@ styles:
     - 带智能体头像和话题分组的多助手工作区
   best_for:
     en:
-    - Agent interfaces
+    - Coordinating specialist assistants across multiple topics
     zh:
-    - 智能体应用
+    - 按主题组织多个分工不同的助手
   keywords:
   - lobehub
   - agent
@@ -76571,9 +76591,9 @@ styles:
     - 节点画布上的模型请求路由
   best_for:
     en:
-    - Agent interfaces
+    - Mapping how a request moves through a multi-step AI workflow
     zh:
-    - 智能体应用
+    - 梳理请求如何在多步工作流中流转
   keywords:
   - dify-studio
   - agent
@@ -76627,9 +76647,9 @@ styles:
     - 画布上互连的端口与可编辑节点参数
   best_for:
     en:
-    - Agent interfaces
+    - Connecting model inputs and tuning node settings on a canvas
     zh:
-    - 智能体应用
+    - 在画布上连接模型输入并调整节点参数
   keywords:
   - langflow
   - agent
@@ -76681,9 +76701,9 @@ styles:
     - 用颜色区分模块的智能体编排画布
   best_for:
     en:
-    - Agent interfaces
+    - Building a visual workflow with distinct model and tool nodes
     zh:
-    - 智能体应用
+    - 用不同类型的模型与工具节点搭建流程
   keywords:
   - flowise
   - agent
@@ -76728,9 +76748,9 @@ styles:
     - 将事件呈现为进度、工具调用与共享状态
   best_for:
     en:
-    - Agent interfaces
+    - Tracking a running task and inspecting updates from its tools
     zh:
-    - 智能体应用
+    - 追踪任务进度并查看工具返回的更新
   keywords:
   - ag-ui-playground
   - agent
@@ -76773,14 +76793,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Inline weather, choices and generated app surfaces
+    - Weather cards, choices and forms embedded in a message
     zh:
     - 消息内嵌的天气、选项与生成界面
   best_for:
     en:
-    - Agent interfaces
+    - Chat replies with interactive cards such as a local forecast
     zh:
-    - 智能体应用
+    - 在回答中嵌入天气预报等交互卡片
   keywords:
   - open-generative-ui
   - agent
@@ -76829,9 +76849,9 @@ styles:
     - 语音助手的电平条和麦克风状态
   best_for:
     en:
-    - Agent interfaces
+    - Voice sessions where users need to see when the microphone is active
     zh:
-    - 智能体应用
+    - 需要清楚显示麦克风状态的语音会话
   keywords:
   - livekit-agent
   - agent
@@ -76876,9 +76896,9 @@ styles:
     - 语音光球、波形与会话控件
   best_for:
     en:
-    - Agent interfaces
+    - Voice assistants with a single focal point for listening and speaking
     zh:
-    - 智能体应用
+    - 用单个视觉焦点呈现收听与说话状态的语音助手
   keywords:
   - elevenlabs-ui
   - agent
@@ -76922,9 +76942,9 @@ styles:
     - 带实时转写的语音交互
   best_for:
     en:
-    - Agent interfaces
+    - Voice conversations with a live transcript for easy review
     zh:
-    - 智能体应用
+    - 带实时字幕和文本回看的语音对话
   keywords:
   - agora-agent
   - agent
@@ -76966,14 +76986,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Modular voice and conversational surfaces
+    - A voice control paired with a text input
     zh:
     - 模块式语音和会话界面
   best_for:
     en:
-    - Agent interfaces
+    - Assistants that let people switch between speaking and typing
     zh:
-    - 智能体应用
+    - 在语音与文字输入之间切换的助手
   keywords:
   - agents-kit
   - agent
@@ -77015,14 +77035,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Step traces and artifacts next to a threaded assistant
+    - A conversation with a step history and a panel for generated files
     zh:
     - 会话旁的步骤记录和产物面板
   best_for:
     en:
-    - Agent interfaces
+    - Reviewing research steps alongside generated files and charts
     zh:
-    - 智能体应用
+    - 对照研究步骤查看生成的文件和图表
   keywords:
   - chainlit
   - agent
@@ -77075,9 +77095,9 @@ styles:
     - 带历史会话的紧凑型聊天工作区
   best_for:
     en:
-    - Agent interfaces
+    - Reopening past chats and organizing an ongoing conversation
     zh:
-    - 智能体应用
+    - 找回历史聊天并继续对话
   keywords:
   - chatbot-ui
   - agent
@@ -77123,9 +77143,9 @@ styles:
     - 多模态输入与并列产物面板
   best_for:
     en:
-    - Agent interfaces
+    - Drafting a document in a side panel while discussing edits in chat
     zh:
-    - 智能体应用
+    - 一边对话一边在侧栏修改文稿
   keywords:
   - ai-chatbot
   - agent
@@ -77172,9 +77192,9 @@ styles:
     - 编码对话与终端、文件视图并列
   best_for:
     en:
-    - Agent interfaces
+    - Reviewing code changes alongside terminal output and project files
     zh:
-    - 智能体应用
+    - 对照终端输出和项目文件审阅代码改动
   keywords:
   - openhands
   - agent
@@ -77227,9 +77247,9 @@ styles:
     - 编辑器内的行内建议与文件上下文
   best_for:
     en:
-    - Agent interfaces
+    - Editing code with suggestions tied to the current file
     zh:
-    - 智能体应用
+    - 结合当前文件的行内代码编辑
   keywords:
   - continue-dev
   - agent
@@ -77283,9 +77303,9 @@ styles:
     - 带工具授权步骤的编码任务
   best_for:
     en:
-    - Agent interfaces
+    - Approving tool actions one at a time during a coding task
     zh:
-    - 智能体应用
+    - 在编码任务中逐项审批工具操作
   keywords:
   - cline
   - agent
@@ -77338,9 +77358,9 @@ styles:
     - 桌面任务会话与扩展调用
   best_for:
     en:
-    - Agent interfaces
+    - Following a desktop task across multiple extensions
     zh:
-    - 智能体应用
+    - 跟踪跨多个扩展执行的桌面任务
   keywords:
   - goose
   - agent
@@ -77393,9 +77413,9 @@ styles:
     - 终端原生的文件变更与命令输出
   best_for:
     en:
-    - Agent interfaces
+    - Inspecting file changes and command output in a terminal
     zh:
-    - 智能体应用
+    - 在终端里检查文件改动和命令输出
   keywords:
   - opencode-tui
   - agent
@@ -77450,9 +77470,9 @@ styles:
     - 命令历史、改动摘要与执行审批
   best_for:
     en:
-    - Agent interfaces
+    - Reviewing diffs and approving commands from the command line
     zh:
-    - 智能体应用
+    - 在命令行审阅变更并确认命令执行
   keywords:
   - codex-cli
   - agent
@@ -77502,14 +77522,14 @@ styles:
     - 智能体界面
   visual_cues:
     en:
-    - Gradient terminal identity and inline shell results
+    - A gradient wordmark and command output in the terminal
     zh:
     - 渐变终端标识与行内命令结果
   best_for:
     en:
-    - Agent interfaces
+    - Conversational shell sessions with results next to each command
     zh:
-    - 智能体应用
+    - 将命令与结果并排呈现的交互式终端
   keywords:
   - gemini-cli
   - agent
