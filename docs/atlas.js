@@ -191,9 +191,9 @@ function buildDeck() {
       if ([1, 6, 10, 11].includes(i)) classes.push('type')
       return btn(
         'card',
-        `<img draggable="false" src="deck/${a.id}.webp" alt=""><span class="folio">${format(i + 1)} / ${cards.length}${icon('star')}</span><span class="label"><b></b>${icon('arrow')}</span>`,
+        `<img draggable="false" decoding="async" fetchpriority="${i <= 3 || i >= 9 ? 'high' : 'low'}" src="deck/${a.id}.webp" alt=""><span class="folio">${format(i + 1)} / ${cards.length}${icon('star')}</span><span class="label"><b></b>${icon('arrow')}</span>`,
         classes.join(' '),
-        `data-index="${i}"`,
+        `data-index="${i}" style="background-position:${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 50}%"`,
       )
     })
     .join('')
