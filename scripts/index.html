@@ -41,8 +41,8 @@
       if ([...entry.keys()].every((key) => key === 'lang' || key === 'v')) {
         Object.assign(preload, { as: 'image', href: 'deck-preview.webp' })
         document.head.append(preload)
-      } else if (['library', 'styles'].includes(entry.get('view'))) {
-        Object.assign(preload, { as: 'fetch', href: 'atlas.json?v=5', crossOrigin: 'anonymous' })
+      } else if (['library', 'styles', 'components'].includes(entry.get('view'))) {
+        Object.assign(preload, { as: 'fetch', href: 'atlas.json?v=6', crossOrigin: 'anonymous' })
         document.head.append(preload)
       }
     </script>
@@ -55,6 +55,7 @@
     </script>
   </head>
   <body>
+    <div id="theme-art" class="demo-ui" aria-hidden="true" hidden></div>
     <div id="startup" role="status"><img src="{{mark}}" alt="" />Agent UI Atlas</div>
     <header hidden>
       <a class="brand" href="#" data-action="home"><img src="{{mark}}" alt="" />Agent UI Atlas</a>
@@ -105,11 +106,12 @@
       <section id="filters"></section>
       <div id="compare" hidden></div>
       <div id="selection"></div>
+      <button class="pill" id="retry-previews" data-action="retryPreview" hidden></button>
       <div id="grid"></div>
       <button class="pill" id="more" data-action="more" hidden></button>
       <a
         id="credits"
-        href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/updates/2026-12-22.md"
+        href="https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/updates/2026-12-27.md"
       ></a>
     </main>
     <dialog aria-labelledby="record-title" id="details"></dialog>

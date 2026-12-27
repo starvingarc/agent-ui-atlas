@@ -94,6 +94,19 @@ const priority = [
   'midnight-glass',
   'airbnb',
 ]
+// Open the agent collection with different tasks, not six similar chat screens.
+const agentPicks = [
+  'agents-starter',
+  'codex-workspace',
+  'ragflow',
+  'gpt-researcher',
+  'claude-code',
+  'browser-use-ui',
+  'google-adk',
+  'ai-elements',
+  'assistant-ui',
+  'ant-design-x',
+]
 export async function createSearch(catalog) {
   let sliceStart = performance.now()
   const glossary = new Map()
@@ -101,6 +114,7 @@ export async function createSearch(catalog) {
   for (const term of ['agent ui', 'agentic ui', 'ai agent ui', '智能体界面', '智能体交互界面'])
     glossary.set(term, [{ key: 'kind', id: 'agent' }])
   const familyCounts = {}
+  const sourceCounts = Object.fromEntries(Object.keys(catalog.components).map((key) => [key, 0]))
   const terms = {}
   for (const key of facetKeys) {
     terms[key] = {}
@@ -138,6 +152,7 @@ export async function createSearch(catalog) {
     }
     const names = [a.id, ...bilingual(a.name)].map(norm)
     const aliases = bilingual(a.aliases).map(norm)
+    for (const key of Object.keys(a.component_links || {})) sourceCounts[key]++
     const fields = [
       ...names,
       ...aliases,
@@ -159,25 +174,20 @@ export async function createSearch(catalog) {
     index.set(a, { names, aliases, text: norm(fields.join(' ')), order })
   }
 
-  const directoryTerms = new Map()
-  for (const [id, item] of Object.entries(catalog.families)) {
-    const example = index.get(catalog.styles.find((s) => s.id === item.example))
-    directoryTerms.set(
-      id,
-      norm(
-        [
-          ...terms.family[id],
-          ...bilingual(item.definition),
-          ...example.names,
-          ...example.aliases,
-        ].join(' '),
-      ),
-    )
-  }
+  const directoryTerms = { family: new Map(), component: new Map() }
+  const entries = new Map(catalog.styles.map((a) => [a.id, index.get(a)]))
+  for (const key of Object.keys(directoryTerms))
+    for (const [id, item] of Object.entries(catalog[facets[key]])) {
+      const example = entries.get(item.example)
+      const words = [...terms[key][id], ...bilingual(item.definition)]
+      if (example) words.push(...example.names, ...example.aliases)
+      directoryTerms[key].set(id, norm(words.join(' ')))
+    }
   function search(input, selected, kind = '', linked = false) {
     const term = norm(input)
     const words = tokens(term, glossary)
     const exact = glossary.get(term)
+    const agentCollection = kind === 'agent' || exact?.some(({ key }) => key === 'kind')
     const useTags = kind !== 'skills' && !kind.endsWith('_layer')
     const keywordTags = useTags ? words.flatMap(({ tags }) => (tags?.length === 1 ? tags : [])) : []
     const selectedKeys = facetKeys.filter((key) => selected[key].length)
@@ -192,6 +202,7 @@ export async function createSearch(catalog) {
       if (kind && kind !== 'skills' && !(kind === 'agent' ? a.agent_ui : a.category === kind))
         continue
       const { names, aliases, text, order } = index.get(a)
+      const pick = agentCollection ? agentPicks.indexOf(a.id) : -1
       const named = term && (names.includes(term) || aliases.includes(term))
       if (
         term &&
@@ -236,7 +247,9 @@ export async function createSearch(catalog) {
                 ? -500
                 : focused
                   ? -200
-                  : order
+                  : pick >= 0
+                    ? pick - agentPicks.length
+                    : order
       matches.push(a)
       score.set(a, rank)
     }
@@ -255,19 +268,19 @@ export async function createSearch(catalog) {
     return { matches, counts, keywordTags, convertible }
   }
 
-  function directory(input, group = '') {
+  function directory(input, group = '', facet = 'family') {
     const term = norm(input)
     const keys = glossary
       .get(term)
-      ?.filter((r) => r.key === 'family')
+      ?.filter((r) => r.key === facet)
       .map((r) => r.id)
     const words = term.split(' ')
-    return Object.entries(catalog.families).filter(([id, item]) => {
+    return Object.entries(catalog[facets[facet]]).filter(([id, item]) => {
       if (group && item.group !== group) return false
       if (!term) return true
       if (keys?.length) return keys.includes(id)
-      return words.every((word) => directoryTerms.get(id).includes(word))
+      return words.every((word) => directoryTerms[facet].get(id).includes(word))
     })
   }
-  return { search, directory, familyCounts }
+  return { search, directory, familyCounts, sourceCounts }
 }

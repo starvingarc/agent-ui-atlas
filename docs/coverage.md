@@ -2,9 +2,11 @@
 
 [Browse styles](https://starvingarc.github.io/agent-ui-atlas/?view=styles) · [中文风格目录](https://starvingarc.github.io/agent-ui-atlas/?view=styles&lang=zh) · [Compare a model selector](https://starvingarc.github.io/agent-ui-atlas/?view=styles&demo=model) · [组件来源](https://starvingarc.github.io/agent-ui-atlas/?component=model&linked=1&lang=zh)
 
-**87 styles in 9 groups.** Each of the 1,216 interface examples has a primary style, a lightness tag and at least one further layout, visual trait or component tag. 36 image and 18 motion studies have separate indexes. [See the complete index](catalog.md).
+**145 styles in 9 groups.** Each of the 1,355 interface examples has a primary style, a lightness tag and at least one further layout, visual trait or component tag. 36 image and 18 motion studies have separate indexes. [See the complete index](catalog.md).
 
-**9 组，87 种界面风格。** 1,216 个界面案例各有一个主风格、一个明暗标签，并至少补充一项布局、视觉特征或组件标签。36 个图像样本和 18 个动效样本单独编目。[查看完整目录](catalog.zh-CN.md)。
+**9 组，145 种界面风格。** 1,355 个界面案例各有一个主风格、一个明暗标签，并至少补充一项布局、视觉特征或组件标签。36 个图像样本和 18 个动效样本单独编目。[查看完整目录](catalog.zh-CN.md)。
+
+[Visual language field guide · 界面风格手册](visual-languages.md) · [Component index](https://starvingarc.github.io/agent-ui-atlas/?view=components) · [中文组件目录](https://starvingarc.github.io/agent-ui-atlas/?view=components&lang=zh)
 
 ## Choosing a term · 如何定名
 
@@ -28,25 +30,27 @@ In the [dark glass Bento search](https://starvingarc.github.io/agent-ui-atlas/?f
 
 **Compare before choosing.** The [comparison view](https://starvingarc.github.io/agent-ui-atlas/?view=styles&demo=approval) renders one local control across every style. Pairings are illustrative. [Source links for approval controls](https://starvingarc.github.io/agent-ui-atlas/?component=approval&linked=1) list only cases with a specific upstream reference. [AI Elements](https://ui.shadcn.com/docs/ai-elements), [Fluent 2](https://fluent2.microsoft.design/) and [Material 3](https://m3.material.io/) maintain their own documentation.
 
-在[组件对比](https://starvingarc.github.io/agent-ui-atlas/?view=styles&demo=approval&lang=zh)中，同一组件的内容和结构保持一致，便于观察风格如何改变字形、边缘、阴影和材质。87 × 87 种搭配是本站的视觉演绎。产品是否提供该组件及其行为，以[具体组件来源](https://starvingarc.github.io/agent-ui-atlas/?component=approval&linked=1&lang=zh)为准。
+The [component index](https://starvingarc.github.io/agent-ui-atlas/?view=components) groups 258 patterns by task in 11 sections. Choose a single language such as [Blueprint](https://starvingarc.github.io/agent-ui-atlas/?view=components&family=blueprint&group=workflow) to compare several patterns. Each source count includes only records with a direct mapping for that component.
+
+在[组件对比](https://starvingarc.github.io/agent-ui-atlas/?view=styles&demo=approval&lang=zh)中，同一组件的内容和结构保持一致，便于观察风格如何改变字形、边缘、阴影和材质。[组件目录](https://starvingarc.github.io/agent-ui-atlas/?view=components&lang=zh)按任务分成 11 组，也可以固定风格看多种组件，例如[工程蓝图下的工作流画布](https://starvingarc.github.io/agent-ui-atlas/?view=components&family=blueprint&group=workflow&lang=zh)。145 × 258 种搭配是本站的视觉演绎。产品是否提供该组件及其行为，以[具体组件来源](https://starvingarc.github.io/agent-ui-atlas/?component=approval&linked=1&lang=zh)为准。
 
 ## Source crosswalk · 来源对照
 
-**2026-12-22** · [Catalog sources and credits](updates/2026-12-22.md). This comparison checks four additional public indexes at pinned versions. The unit is a source ID. Repeated concepts, aliases and platform variants each keep their own row.
+**2026-12-27** · [Catalog sources and credits](updates/2026-12-27.md). This comparison checks four additional public indexes at pinned versions. The unit is a source ID. Repeated concepts, aliases and platform variants each keep their own row.
 
 | Outcome · 归类结果 | Rows · 条数 | Meaning · 含义 |
 |---|---:|---|
-| Mapped · 有对应入口 | 215 | A style, example, collection, layout, trait, tone, component or motion reference describes the concept. 可直接查看对应概念，同一概念可能有多个来源名称。 |
-| Related · 近似 | 42 | The link shares visual cues or a broader purpose. A mobile variant may link to the general style. 有相近的参考，未验证完整等价或平台适配。 |
-| Outside · 未归类 | 17 | Includes methods, accessibility goals, use cases and gaps such as Dynamic Island. 方法、无障碍目标、特定用途及未单列的界面模式，不计入已覆盖风格。 |
+| Mapped · 有对应入口 | 217 | A style, example, collection, layout, trait, tone, component or motion reference describes the concept. 可直接查看对应概念，同一概念可能有多个来源名称。 |
+| Related · 近似 | 41 | The link shares visual cues or a broader purpose. A mobile variant may link to the general style. 有相近的参考，未验证完整等价或平台适配。 |
+| Outside · 未归类 | 16 | Includes methods, accessibility goals, use cases and patterns outside the index. 方法、无障碍目标、特定用途及未单列的界面模式，不计入已覆盖风格。 |
 | Retired · 已弃用 | 9 | Marked deprecated in the source. 来源已弃用，保留记录方便复查。 |
 | **Total · 合计** | **283** | Public index rows across four snapshots. 四个来源的原始条目数，存在重叠。 |
 
 | Snapshot · 版本 | Rows · 总数 | Mapped · 对应 | Related · 近似 | Outside · 未归类 | Retired · 已弃用 |
 |---|---:|---:|---:|---:|---:|
 | [UI Styles Skill](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/catalog.json) | 79 | 74 | 3 | 2 | 0 |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/08bf7cb659675b8a5a7957904bc36315f0f798fe/src/ui-ux-pro-max/data/styles.csv) | 89 | 48 | 28 | 4 | 9 |
-| [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html) | 90 | 70 | 9 | 11 | 0 |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6232af2d96dd32274d7fbbac67c3ae3f3fffc71d/src/ui-ux-pro-max/data/styles.csv) | 89 | 49 | 27 | 4 | 9 |
+| [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html) | 90 | 71 | 9 | 10 | 0 |
 | [UI Promptly](https://github.com/dotHP-harshu/ui-promptly/tree/8fa8fe0418a7a7710c3b8e53cdeab1f006748718/designs) | 25 | 23 | 2 | 0 | 0 |
 
 ### UI Styles Skill
@@ -137,7 +141,7 @@ In the [dark glass Bento search](https://starvingarc.github.io/agent-ui-atlas/?f
 
 ### UI UX Pro Max
 
-[src/ui-ux-pro-max/data/styles.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/08bf7cb659675b8a5a7957904bc36315f0f798fe/src/ui-ux-pro-max/data/styles.csv) · 89 entries / 条
+[src/ui-ux-pro-max/data/styles.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6232af2d96dd32274d7fbbac67c3ae3f3fffc71d/src/ui-ux-pro-max/data/styles.csv) · 89 entries / 条
 
 | Source ID · 来源标识 | Classification · 归类 | Atlas entry · 图鉴入口 |
 |---|---|---|
@@ -169,7 +173,7 @@ In the [dark glass Bento search](https://starvingarc.github.io/agent-ui-atlas/?f
 | `trust-and-authority` | Retired · 已弃用 | — |
 | `storytelling-driven` | Retired · 已弃用 | — |
 | `data-dense-dashboard` | Example · 案例 | [Dense Data UI · 密集数据界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dense-data-ui) |
-| `heat-map-and-heatmap-style` | Related · 近似 | [Charts · 图表](https://starvingarc.github.io/agent-ui-atlas/?component=charts) |
+| `heat-map-and-heatmap-style` | Component · 组件 | [Heatmap · 热力图](https://starvingarc.github.io/agent-ui-atlas/?component=heatmap) |
 | `executive-dashboard` | Related · 近似 | [Dashboard · 仪表盘布局](https://starvingarc.github.io/agent-ui-atlas/?layout=data) |
 | `real-time-monitoring` | Related · 近似 | [Mission Control Telemetry · 任务控制遥测界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mission-control-telemetry) |
 | `drill-down-analytics` | Related · 近似 | [Dashboard · 仪表盘布局](https://starvingarc.github.io/agent-ui-atlas/?layout=data) |
@@ -302,7 +306,7 @@ In the [dark glass Bento search](https://starvingarc.github.io/agent-ui-atlas/?f
 | `fluent-ui` | Style · 风格 | [Fluent Design · 流畅设计](https://starvingarc.github.io/agent-ui-atlas/?family=fluent) |
 | `mobile-first` | Outside · 未归类 | — |
 | `app-like-design` | Outside · 未归类 | — |
-| `dynamic-island` | Outside · 未归类 | — |
+| `dynamic-island` | Component · 组件 | [Dynamic Island · 灵动岛](https://starvingarc.github.io/agent-ui-atlas/?component=island) |
 | `luxury-ui` | Style · 风格 | [Luxury Minimalism · 奢华极简主义](https://starvingarc.github.io/agent-ui-atlas/?family=luxury) |
 | `dark-luxury` | Example · 案例 | [TypeUI Refined · TypeUI 精细排版](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=typeui-refined) |
 | `ambient-design` | Trait · 特征 | [Ambient glow · 环境光晕](https://starvingarc.github.io/agent-ui-atlas/?trait=glow) |

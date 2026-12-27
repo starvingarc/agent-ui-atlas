@@ -55,6 +55,7 @@ Translucent surfaces, blurred backdrops and bright edges reveal depth.
 | [Glass Agent Dashboard](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glass-agent-panel) | Glass bento | Frosted panels on indigo, one wide run chart and narrow tool status tiles | Agent runs and connected tools | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/glassmorphism/style.md) |
 | [Glassmorphism Bento](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glassmorphism-bento) | The Linear Look | Dark bento grids, hairline borders, soft glow, frosted surfaces | AI SaaS, feature showcases and agent dashboards | [StyleKit showcase](https://www.stylekit.top/styles/glassmorphism/showcase) (Showcase) | [Huashu](https://github.com/alchaincyf/huashu-design/blob/master/references/design-styles.md) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/glassmorphism.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/glassmorphic-dark) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/glassmorphism) |
 | [Liquid Glass](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=liquid-glass) | Fluid translucent interface | Morphing glass, dynamic blur, iridescent edges and continuous geometry | Premium products, creative tools, immersive navigation and luxury commerce | [StyleKit showcase](https://www.stylekit.top/styles/liquid-glass/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/liquid-glass.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) |
+| [Live Activities and Dynamic Island](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=apple-live-activities) | ActivityKit | A time-bound status condenses into a compact ongoing indicator | Following a journey from the lock screen | Not yet listed | [Interaction guide](https://primer.style/product/components/button/) |
 | [macOS Vibrancy](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=macos-vibrancy) | Desktop translucent chrome | Frosted sidebars, layered windows, SF-like type and subtle separators | Desktop tools, settings, productivity and native-like web apps | [StyleKit showcase](https://www.stylekit.top/styles/macos-vibrancy/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/macos-vibrancy.ts) |
 | [Midnight Glass](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=midnight-glass) | Deep translucent night UI | Midnight navy, frosted layers and controlled blue-purple glow | AI consoles, finance and premium dashboards | Not yet listed | [Better Design](https://github.com/marvkr/better-design/tree/main/components/midnight-glass) |
 
@@ -66,9 +67,13 @@ Tonal surfaces, elevation and shape distinguish layers and states.
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [Flutter GenUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genui-flutter) | GenUI SDK | Structured data renders a surface of buttons, choices and date fields | Rendering a mobile form from an agent response | Not yet listed | [flutter/genui](https://github.com/flutter/genui) |
+| [Gemini × LangGraph quickstart](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genui-google) | Gemini research timeline | A visible activity timeline sits beside the assistant’s responses | Explaining a research run through observable steps | Not yet listed | [google-gemini/gemini-fullstack-langgraph-quickstart](https://github.com/google-gemini/gemini-fullstack-langgraph-quickstart) |
 | [Google Material Design 3](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=google-material-design-3) | Material You | Tonal color roles, expressive shapes, elevation and adaptive components | Android, cross-platform products and scalable design systems | [StyleKit showcase](https://www.stylekit.top/styles/material-design/showcase) (Showcase) | [Material Web](https://github.com/material-components/material-web) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/material-design.ts) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/material) |
+| [Ionic mobile components](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ionic-mobile) | Ionic Framework | Mobile list rows slide to reveal contextual actions | Handling inbox items with one hand | Not yet listed | [Component docs](https://ionicframework.com/docs/components) |
 | [Material 3 Expressive](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=material-expressive) | M3 Expressive, Material Design 3 Expressive | Tonal surfaces and varied rounded shapes group related controls | Mobile task lists and preference screens | Not yet listed | [Material Design](https://m3.material.io/blog/building-with-m3-expressive) |
 | [Material UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=material-ui) | MUI, Material-UI | Raised white surfaces, outlined fields and filled blue actions | Form-heavy React applications | Not yet listed | [Material UI components](https://mui.com/material-ui/all-components/) |
+| [Recharts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=recharts) | React SVG charts | Cumulative steps show how gains and losses change a total | Explaining a budget difference | [Waterfall chart example](https://recharts.github.io/en-US/examples/Waterfall/) (Showcase) | [Component docs](https://recharts.github.io/en-US/examples) |
 
 <a id="style-terminal"></a>
 
@@ -78,9 +83,12 @@ Monospaced rows, prompt markers and cursor blocks recall a command line.
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [bolt.diy](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bolt-diy) | Browser IDE | The terminal, patch view and connector permissions flank a project preview | Checking code generated inside a browser workspace | Not yet listed | [stackblitz-labs/bolt.diy](https://github.com/stackblitz-labs/bolt.diy) |
+| [Claude Code](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=claude-code) | Claude terminal | Compact commands and checkpoints frame a reversible coding session | Planning edits with explicit permission modes | Not yet listed | [Interaction guide](https://code.claude.com/docs/en/interactive-mode) |
 | [Codex CLI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=codex-cli) | Agent UI | Command history, diff summaries and execution approvals | Reviewing diffs and approving commands from the command line | [Project site](https://developers.openai.com/codex/cli/) (Live website) | [Codex CLI](https://github.com/openai/codex) |
 | [Developer Terminal](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=developer-terminal) | Authentic terminal session | phosphor-green monospace type, prompt prefixes, command-output pairs, tmux status bar | Developer portfolios, CLI products, API tools and technical documentation | [StyleKit showcase](https://www.stylekit.top/styles/developer-terminal/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/developer-terminal.ts) |
 | [Gemini CLI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gemini-cli) | Agent UI | A gradient wordmark and command output in the terminal | Conversational shell sessions with results next to each command | [Project site](https://geminicli.com/) (Live website) | [Gemini CLI](https://github.com/google-gemini/gemini-cli) |
+| [Gemini Live API console](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mesh-frontend) | Gemini live audio | A voice selector and event panel accompany a live session | Debugging voice turns and session events | Not yet listed | [google-gemini/live-api-web-console](https://github.com/google-gemini/live-api-web-console) |
 | [OpenCode TUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=opencode-tui) | Agent UI | Terminal-native file changes and command output | Inspecting file changes and command output in a terminal | [Project site](https://opencode.ai/) (Live website) | [OpenCode TUI](https://github.com/anomalyco/opencode) |
 | [Terminal Agent](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ink-terminal) | CLI agent | Green monospace text, a block cursor and a boxed tool approval prompt | Reviewing shell actions before execution | Not yet listed | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L1180) |
 
@@ -103,6 +111,7 @@ Floating planes, perspective and overlap establish a sense of distance.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [Immersive Exhibit UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=immersive-exhibit-ui) | Spatial cultural experience | Dark galleries, full-bleed artifacts and guided cinematic transitions | Museums, exhibitions and cultural storytelling | Not yet listed | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/immersive) |
+| [OpenAI computer-use sample](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=openai-cua) | CUA sample, Browser action | A screenshot pane shares space with activity and run summaries | Inspecting progress in a computer-use task | Not yet listed | [openai/openai-cua-sample-app](https://github.com/openai/openai-cua-sample-app) |
 | [Perspective Spatial UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perspective-spatial-ui) | Depth-led interface composition | Tilted planes, layered perspective and navigation through spatial depth | Product demos, portfolios and immersive tools | Not yet listed | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/perspective) |
 | [Spatial UI (visionOS)](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spatial-ui-visionos) | visionOS-inspired spatial glass | Translucent volumes, depth, gaze focus, soft scale and ambient light response | XR, immersive media, spatial dashboards and futuristic tools | Not yet listed | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) |
 
@@ -114,9 +123,16 @@ Paired light and dark shadows lift controls out of a matching surface.
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [Chatbox](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatbox) | Reasoning controls | A reasoning control shares the input strip with files and voice | Adjusting model effort without leaving a draft | Not yet listed | [Bin-Huang/chatbox](https://github.com/Bin-Huang/chatbox) |
+| [Cherry Studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cherry-studio) | Desktop assistant permissions | A pending-permission dialog groups requested capabilities into a checklist | Reviewing connector permissions one by one | Not yet listed | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) |
+| [HeroUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=heroui-react) | NextUI | Rounded date segments form a readable start and end pair | Picking a stay or reporting period | [Date range picker example](https://heroui.com/en/docs/react/components/date-range-picker) (Showcase) | [Component docs](https://heroui.com/en/docs/react/components) |
 | [High-End Soft UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=high-end-soft-ui) | Polished calm premium UI | Soft contrast, generous whitespace, premium type, restrained spring motion | Premium SaaS, portfolios and refined consumer products | [StyleKit showcase](https://www.stylekit.top/styles/soft-ui/showcase) (Showcase) | [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/soft-skill) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/soft-ui.ts) |
 | [Inset Dark UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=inset-dark-ui) | Recessed panel system | Inset surfaces, subtle inner shadows and tactile depth | Control panels, audio tools and dashboards | Not yet listed | [Better Design](https://github.com/marvkr/better-design/tree/main/components/inset-dark) |
+| [Lobe UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lobe-ui) | LobeHub chat controls | Editable messages share space with input, jump and thinking states | Refining a prompt within the existing thread | Not yet listed | [lobehub/lobe-ui](https://github.com/lobehub/lobe-ui) |
 | [Neumorphism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neumorphism) | Soft embossed UI | Monochrome pastel surfaces, dual shadows, convex controls and inset inputs | Wellness, smart-home controls and low-density utility apps | [StyleKit showcase](https://www.stylekit.top/styles/neumorphism/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/neumorphism.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Components](https://github.com/marvkr/better-design/tree/main/components/pillow-light) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/neumorphism) |
+| [NextChat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nextchat) | ChatGPT Next Web | A searchable conversation rail connects saved chats with artifacts | Finding a prior conversation by text | Not yet listed | [ChatGPTNextWeb/NextChat](https://github.com/ChatGPTNextWeb/NextChat) |
+| [Preline UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=preline) | Tailwind splitter | A visible grip divides resizable content panels | Balancing two adjacent work surfaces | [Resizable panels example](https://preline.co/docs/components/layout-splitter.html) (Showcase) | [Component docs](https://preline.co/docs/) |
+| [Web Awesome](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-awesome) | Web Awesome controls | A circular completion mark leaves space for the exact percentage | Monitoring a batch upload in a compact row | [Circular progress example](https://webawesome.com/docs/components/progress-ring/) (Showcase) | [Component docs](https://webawesome.com/docs/components/button/) |
 
 <a id="style-skeuo"></a>
 
@@ -144,6 +160,7 @@ Solid fills and clean edges convey hierarchy with little simulated depth.
 |---|---|---|---|---|---|
 | [21_21 DS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=21-21-ds) | Japanese brand reference, 2121designsight | pure white and cyan blue #0090df, orange accent #ff9900's "NEW" Badge, 600-weight headings with 400-weight body text, normal letter spacing, proportional alternate widths (palt) disabled, Circular language switcher | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/2121designsight/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/2121designsight/DESIGN.md) |
 | [45R](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=45r) | Japanese brand reference, 45r | distinctive details, Indigo #1c2940, A1 Gothic, Morisawa, Rail (Line) Color #e5e7e9, Rectangular + 6px rounded corners, Heritage, Blue, modern Japanese restraint | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/45r/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/45r/DESIGN.md) |
+| [A2A sample client](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=a2a-demo) | Agent discovery | Agent cards present capabilities beside the conversation | Choosing a remote agent by capability | Not yet listed | [a2aproject/a2a-samples](https://github.com/a2aproject/a2a-samples) |
 | [A2UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=a2ui) | Agent UI | Native form controls that display and update structured data | Trip planners with editable dates, destinations and choices | [Project site](https://a2ui.org/) (Live website) | [A2UI](https://github.com/a2ui-project/a2ui) |
 | [AG-UI Dojo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ag-ui-playground) | Agent UI | Agent events rendered as progress, tool calls and shared state | Tracking a running task and inspecting updates from its tools | Not yet listed | [AG-UI Dojo](https://github.com/ag-ui-protocol/ag-ui) |
 | [Agora Agent UI Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agora-agent) | Agent UI | Voice interaction with live transcription | Voice conversations with a live transcript for easy review | Not yet listed | [Agora Agent UI Kit](https://github.com/AgoraIO-Conversational-AI/agent-uikit) |
@@ -151,23 +168,30 @@ Solid fills and clean edges convey hierarchy with little simulated depth.
 | [Akita International University](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aiu) | University / Liberal Arts | Playfair Display, #0c8729 | Academic institutions | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aiu/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aiu/DESIGN.md) |
 | [ALSOK](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=alsok) | Corporate identity | root 10px, #1d50a2 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/alsok/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/alsok/DESIGN.md) |
 | [amana](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=amana) | Visual Communication / Agency | Custom Helvetica, #8d5ea5, Radius 11 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/amana/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/amana/DESIGN.md) |
+| [Amazon Bedrock Claude Chat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aws-chat) | Bedrock chat | Feedback dialogs connect a rating to a specific answer and its files | Collecting corrections in document assistants | Not yet listed | [aws-samples/bedrock-claude-chat](https://github.com/aws-samples/bedrock-claude-chat) |
 | [Aomori Museum of Art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aomori-museum) | Museum / Culture | Noto Sans JP, #91d2e5, Radius 0 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aomori-museum/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aomori-museum/DESIGN.md) |
 | [Asahi Shinkin Bank](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-shinkin) | Finance / Shinkin Bank | Noto Sans JP, #c21a00, Vertical type | Financial products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahi-shinkin/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahi-shinkin/DESIGN.md) |
 | [Ayura](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ayura) | Cosmetics / Skincare | Poppins, #f8f5f5, Radius 25px, Pill controls | Health services | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ayura/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ayura/DESIGN.md) |
 | [BASE FOOD](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=base-food) | Japanese brand reference, basefood | Warm yellow, D2C natural, pill-shaped CTA, Black surface section+white surface, Complete-nutrition food | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/basefood/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/basefood/DESIGN.md) |
 | [bitbank](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bitbank) | Crypto Exchange / Fintech | Lato + Noto Sans JP, #2eac91 | Financial products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bitbank/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bitbank/DESIGN.md) |
 | [bitFlyer](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bitflyer) | Crypto Exchange / Fintech | Noto Sans JP, #1980e5 | Financial products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bitflyer/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bitflyer/DESIGN.md) |
+| [Bootstrap](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bootstrap) | Offcanvas | An off-canvas navigation panel complements a responsive page grid | Collapsing navigation on small screens | [Drawer example](https://getbootstrap.com/docs/5.3/components/offcanvas) (Showcase) | [Component docs](https://getbootstrap.com/docs/5.3/components/buttons/) |
 | [CALPIS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=calpis) | Japanese brand reference, calpis | distinctive details, Istle blue, brand-specific details, White and blue, System font | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/calpis/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/calpis/DESIGN.md) |
 | [CAMK](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=camk) | Museum / Contemporary Art | Noto Sans JP, #5bb016 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/camk/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/camk/DESIGN.md) |
 | [Canva](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canva) | Friendly creative workspace | Bright gradients, rounded controls, approachable templates and visual-first hierarchy | Creative editors, template products and consumer design tools | Not yet listed | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/canva/DESIGN.md) |
 | [Chainlit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chainlit) | Agent UI | A conversation with a step history and a panel for generated files | Reviewing research steps alongside generated files and charts | [Project site](https://chainlit.io/) (Live website) | [Chainlit](https://github.com/Chainlit/chainlit) |
 | [Chakra UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chakra-ui) | Chakra | Teal state accents, rounded fields and clear spacing | Team tools and preference panels | Not yet listed | [Chakra UI components](https://chakra-ui.com/docs/components/concepts/overview) |
+| [Chart.js](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chart-js) | Canvas charts | Radial axes compare several metrics on the same scale | Screening a small set of normalized scores | [Radar chart example](https://www.chartjs.org/docs/latest/charts/radar.html) (Showcase) | [Component docs](https://www.chartjs.org/docs/latest/charts/line.html) |
 | [Chateraise](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chateraise) | Confectionery / E-Commerce | Pro W6, #551937, Radius 2px, Pill controls | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chateraise/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chateraise/DESIGN.md) |
+| [Chatscope Chat UI Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chat-elements) | React chat kit | Conversation rows and speech bubbles use a compact shared rhythm | Building person-to-person and support chat | Not yet listed | [chatscope/chat-ui-kit-react](https://github.com/chatscope/chat-ui-kit-react) |
 | [CHUGOKU MARINE PAINTS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chugoku-paint) | Corporate identity | Local Noto Sans JP, #004ea2 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chugoku-paint/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chugoku-paint/DESIGN.md) |
 | [CloudSign](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cloudsign) | e-Signature / SaaS | Noto Sans JP + Inter, #f42859, Radius 4px | Software products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cloudsign/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cloudsign/DESIGN.md) |
 | [CopilotKit Generative UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-generative-ui) | Agent UI | Weather cards, choices and forms embedded in a message | Chat replies with interactive cards such as a local forecast | Not yet listed | [CopilotKit Generative UI](https://github.com/CopilotKit/generative-ui) |
+| [Coze Studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coze-studio) | Coze agent builder | A model selector sits alongside chat input and message actions | Testing how model choices affect a bot response | Not yet listed | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) |
 | [DAIBIRU](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=daibiru) | Real Estate / Office Buildings | YakuHanJP + Noto Sans JP, #005fce | Architecture and real estate | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/daibiru/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/daibiru/DESIGN.md) |
 | [daisyUI Theme System](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=daisyui-theme-system) | daisyUI Theme System | Semantic CSS classes, Themeable controls, Adjustable color and radius | Themed applications, Rapid UI composition | [Try themes](https://daisyui.com/theme-generator/) (Interactive demo) | [Specification](https://daisyui.com/components/) |
+| [Deep Agents UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=langchain-deep) | LangChain Deep Agents | A task-and-files rail accompanies subagent indicators and approval prompts | Tracking delegated work and its files | Not yet listed | [langchain-ai/deep-agents-ui](https://github.com/langchain-ai/deep-agents-ui) |
+| [Deep Chat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=deepchat) | Web component chat | Small camera, microphone and file controls share a text-entry bar | Embedding a compact multimodal field | Not yet listed | [OvidijusParsiunas/deep-chat](https://github.com/OvidijusParsiunas/deep-chat) |
 | [dinii](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dinii) | SaaS / Restaurant POS | Noto Sans JP, #ff7500 | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dinii/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dinii/DESIGN.md) |
 | [Eikoh Seminar](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=eikoh) | Education / Cram School | root 18px, #b51114 | Academic institutions | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/eikoh/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/eikoh/DESIGN.md) |
 | [ElevenLabs UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=elevenlabs-ui) | Agent UI | A voice orb, waveform and session controls | Voice assistants with a single focal point for listening and speaking | Not yet listed | [ElevenLabs UI](https://github.com/elevenlabs/ui) |
@@ -177,6 +201,7 @@ Solid fills and clean edges convey hierarchy with little simulated depth.
 | [Good Design Award](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=good-design-award) | Japanese design-award editorial | Red G-mark, neutral galleries and evidence-led project presentation | Awards, portfolios and design archives | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/g-mark/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/g-mark/DESIGN.md) |
 | [Goose](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=goose) | Agent UI | Desktop task conversation with extension calls | Following a desktop task across multiple extensions | [Project site](https://block.github.io/goose/) (Live website) | [Goose](https://github.com/aaif-goose/goose) |
 | [GOV.UK](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gov-uk) | British public-service design | Black text, white space, strong blue links, explicit form states | Government services, public information and accessible transactions | Not yet listed | [GOV.UK Frontend](https://github.com/alphagov/govuk-frontend) |
+| [Gradio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gradio) | Gradio Chatbot | Model widgets, chat and media previews use a common block layout | Building an interactive model demo | Not yet listed | [gradio-app/gradio](https://github.com/gradio-app/gradio) |
 | [HAKUTEN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hakuten) | Experience Design / Agency | Be Vietnam Pro + Noto Sans JP, #9a2b2b | Creative portfolios | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hakuten/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hakuten/DESIGN.md) |
 | [Hands](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hands) | Japanese brand reference, hands | dark green, High Density Retail, Practical, System font, Flat buttons | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hands/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hands/DESIGN.md) |
 | [Higashi Honganji](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=higashihonganji) | Temple / Buddhism | YakuHanJP + Noto Sans JP, #c5aa5a, Vertical type | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/higashihonganji/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/higashihonganji/DESIGN.md) |
@@ -230,7 +255,9 @@ Solid fills and clean edges convey hierarchy with little simulated depth.
 | [NHS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nhs) | Public-service accessibility | High-legibility type, strong blue, explicit actions and reassuring hierarchy | Healthcare, public services and high-trust forms | Not yet listed | [NHS Frontend](https://github.com/nhsuk/nhsuk-frontend) |
 | [NIHON KOGAKUIN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neec) | Education / Vocational College | LINE Seed JP, #d22502 | Academic institutions | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/neec/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/neec/DESIGN.md) |
 | [NIMS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nims) | Research Institute | Noto Sans JP, #15274c | Academic institutions | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nims/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nims/DESIGN.md) |
+| [NLUX](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nlux) | Natural language UX | Conversation starters and persona labels frame a streamed answer | Guiding a first question with a choice of starters | Not yet listed | [nlkitai/nlux](https://github.com/nlkitai/nlux) |
 | [Nomura Research Institute](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nri) | IT Consulting / Think Tank | Noto Sans JP, #00196e, Radius 12px | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nri/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nri/DESIGN.md) |
+| [Nuxt UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nuxt-ui) | Vue command palette | A search-first command palette groups destinations and actions | Finding commands in a Vue dashboard | [Command palette example](https://ui.nuxt.com/docs/components/command-palette) (Showcase) | [Component docs](https://ui.nuxt.com/docs/components) |
 | [OGAWA DENKI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ogawa-denki) | Electrical Equipment / Trading | Noto Sans JP Variable, #004ea2 | Industrial catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ogawa-denki/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ogawa-denki/DESIGN.md) |
 | [Oji Holdings](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ojiholdings) | Manufacturing / Paper & Pulp | Noto Sans JP, #005bac | Industrial catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ojiholdings/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ojiholdings/DESIGN.md) |
 | [Okinawa Churaumi Aquarium](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=churaumi) | Aquarium / Public Facility | Web, #032574 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/churaumi/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/churaumi/DESIGN.md) |
@@ -250,10 +277,12 @@ Solid fills and clean edges convey hierarchy with little simulated depth.
 | [SETAGAYA ART MUSEUM](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=setagayaartmuseum) | Museum / Art | YakuHanJP + Noto Sans CJK JP, #3e4eb8 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/setagayaartmuseum/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/setagayaartmuseum/DESIGN.md) |
 | [Shibaura Institute of Technology](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shibaura-it) | University / Engineering | Noto Sans JP, #134e3b, Vertical type | Academic institutions | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/shibaura-it/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/shibaura-it/DESIGN.md) |
 | [Shizuoka Prefectural Museum of Art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spmoa) | Museum / Public | FOT-UD, #455788 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/spmoa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/spmoa/DESIGN.md) |
+| [Shoelace](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shoelace) | Web components | A compact scan target pairs with an equivalent text action | Sharing a destination across devices | [QR code example](https://shoelace.style/components/qr-code) (Showcase) | [Component docs](https://shoelace.style/components/button) |
 | [siroca](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=siroca) | Home Appliance | Noto Sans JP self-host, #11ade6 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/siroca/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/siroca/DESIGN.md) |
 | [SMBC](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smbc) | Finance / Bank | Noto Sans JP, #017a4f | Financial products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/smbc/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/smbc/DESIGN.md) |
 | [STANLEY ELECTRIC](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stanley) | Corporate identity | Noto Sans JP, #ff5611 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/stanley/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/stanley/DESIGN.md) |
 | [STORES](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stores) | Japanese brand reference, stores | Warm neutrals, Vividblue, Mint Accent, ShoraiSansStdN, SaaS Trustworthy Character | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/stores/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/stores/DESIGN.md) |
+| [Streamlit chat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=streamlit-app) | Streamlit chat elements | Chat messages sit beside data widgets and response ratings | Adding a feedback loop to an analysis app | Not yet listed | [Component docs](https://docs.streamlit.io/develop/api-reference) |
 | [Studio Ghibli](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=studio-ghibli) | Japanese brand reference, ghibli | Classic, Warmth, Handmade, Calm, Dignified | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ghibli/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ghibli/DESIGN.md) |
 | [Sumitomo Metal Mining](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smm) | Corporate identity | root 3, #2569a3, Radius 900px | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/smm/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/smm/DESIGN.md) |
 | [SUZURI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=suzuri) | E-Commerce / Marketplace | Noto Sans JP, #067bbf, Radius 8px | Product catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/suzuri/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/suzuri/DESIGN.md) |
@@ -296,6 +325,7 @@ Mostly flat surfaces with subtle shadows and shallow depth cues.
 |---|---|---|---|---|---|
 | [Adobe Spectrum 2](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spectrum-two) | Spectrum 2, S2 | Adaptive gray panels, compact fields and semantic color accents | Creative tools and media settings | Not yet listed | [Adobe Spectrum](https://spectrum.adobe.com/) |
 | [Flat 2.0](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=flat-two) | semi-flat | Light elevation separates a white settings panel from a colored canvas | Preferences and onboarding | Not yet listed | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L674) |
+| [Hankyu Bus](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hankyubus) | Regional transit | Rounded type, a pale sky blue ground and crisp offset button shadows | Timetable search and bus service announcements | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hankyubus/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hankyubus/DESIGN.md) |
 | [Mantine](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mantine) | Mantine Core | Soft gray dividers, compact controls and saturated blue selections | Admin screens and project tools | Not yet listed | [Mantine components](https://mantine.dev/core/button/) |
 | [Radix Themes](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=radix-themes) | Radix UI Themes | Tonal surfaces, violet focus rings and compact type scales | Settings dialogs and compact control panels | Not yet listed | [Radix Themes components](https://www.radix-ui.com/themes/docs/components/button) |
 | [TypeUI Premium](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=typeui-premium) | Premium | Inter · #3b82f6, #8b5cf6 | Web interfaces and landing pages | Not yet listed | [TypeUI DESIGN.md](https://github.com/bergside/awesome-design-skills/tree/main/skills/premium/DESIGN.md) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/premium) |
@@ -308,8 +338,10 @@ Layered work surfaces, soft elevation and restrained color accents frame control
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [ChatKit advanced samples](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatkit-examples) | OpenAI ChatKit sample apps | Conversation panels stay paired with customer context or a news desk | Grounding replies in the adjacent workspace | Not yet listed | [openai/openai-chatkit-advanced-samples](https://github.com/openai/openai-chatkit-advanced-samples) |
 | [Fluent 2 Assistant](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fluent-copilot) | fluent 2, copilot | A soft acrylic panel, a compact toolbar and a floating assistant input | Workspace assistants and office tools | Not yet listed | [Microsoft Fluent 2](https://fluent2.microsoft.design/) |
 | [Microsoft Fluent](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=microsoft-fluent) | Fluent 2 design system | Layered neutral surfaces, restrained color, soft depth and familiar controls | Enterprise productivity, collaboration and Microsoft-like applications | [StyleKit showcase](https://www.stylekit.top/styles/fluent-design/showcase) (Showcase) | [Fluent UI](https://github.com/microsoft/fluentui) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/fluent-design.ts) · [Fluent 2 React components](https://fluent2.microsoft.design/components/web/react/) |
+| [Visual Studio Code agent sessions](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vs-code-chat) | VS Code Chat | Session titles and state indicators share a narrow editor rail | Returning to an unfinished coding task | Not yet listed | [Interaction guide](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions) |
 
 <a id="style-industrial"></a>
 
@@ -320,7 +352,9 @@ Instrument markings, hardware controls and precise material joints.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [amadana](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=amadana) | Japanese brand reference, amadana | Industrial, Gallery curation, Dark mode, Red Accent, Single font | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/amadana/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/amadana/DESIGN.md) |
+| [ComfyUI frontend](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=comfyui) | Comfy workflow agent | A docked assistant exposes skills and run approvals next to an image workflow | Reviewing an image workflow before a run | Not yet listed | [Comfy-Org/ComfyUI_frontend](https://github.com/Comfy-Org/ComfyUI_frontend) |
 | [Dieter Rams Functional Minimalism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dieter-rams-functional-minimalism) | Ten-principles product restraint | Neutral grids, honest materials and every detail serving function | Hardware, utilities and long-lived product interfaces | Not yet listed | [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
+| [FlowGram.AI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=flowgram) | Workflow editor | A miniature viewport and zoom controls keep large node sets navigable | Orienting users in a workflow canvas | Not yet listed | [bytedance/flowgram.ai](https://github.com/bytedance/flowgram.ai) |
 | [Industrial Brutalist UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=industrial-brutalist-ui) | Hard mechanical Swiss UI | Sharp contrast, Swiss type, exposed structure, experimental alignment | Experimental tools, technical brands and culture sites | Not yet listed | [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/brutalist-skill) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/monochrome-industrial) |
 | [Nothing-inspired Dot Matrix](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dot-matrix) | Nothing design | Dot matrices, monochrome panels and red instrument markings | Hardware controls and audio settings | Not yet listed | [Nothing Design Skill](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/nothing-design/SKILL.md) |
 
@@ -353,15 +387,18 @@ Systematic spacing, restrained identity colors and consistent type scales.
 | [ANDPAD](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=andpad) | SaaS / Construction Management | TypeSquare, #ef3340 | Architecture and real estate | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/andpad/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/andpad/DESIGN.md) |
 | [Ant Design](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ant-design) | Enterprise Chinese design language | Crisp blue accents, dense forms, structured enterprise components | Admin systems, enterprise SaaS and data-heavy business apps | Not yet listed | [Ant Design](https://github.com/ant-design/ant-design) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/ant) |
 | [Ant Design X](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ant-design-x) | Agent UI | Chat bubbles with avatars, a prompt input and a step-by-step progress display | Support conversations that show progress while the assistant checks sources | [Project site](https://ant-design-x.antgroup.com/components/bubble) (Live website) | [Ant Design X](https://github.com/ant-design/x) |
+| [AnythingLLM](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=anythingllm) | Workspace chat | Clarification prompts, file cards and citations stay inside the message stream | Asking a follow-up before running a tool | Not yet listed | [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) |
 | [Asahi Beer](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-beer) | Japanese brand reference, asahibeer | distinctive details, Approachable, Corporate, Clean, Promotional | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahibeer/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahibeer/DESIGN.md) |
 | [Asahi Kasei](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-kasei) | Chemical / Corporate | unicode-range, #005bac | Industrial catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahi-kasei/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahi-kasei/DESIGN.md) |
 | [Asahi Soft Drinks](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahiinryo) | Beverage / Corporate | Noto Sans CJK JP, #052d85 | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahiinryo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahiinryo/DESIGN.md) |
 | [ASKUL](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=askul) | Japanese brand reference, askul | Practical, Efficient, High Density, Trustworthy character, Business | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/askul/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/askul/DESIGN.md) |
 | [Astellas Pharma](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=astellas) | Pharmaceutical / Corporate | Noto Sans JP, #d91e49 | Health services | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/astellas/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/astellas/DESIGN.md) |
+| [Atlassian Design System](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=atlassian) | Design spotlight | An anchored spotlight introduces one action per step | Onboarding new members to a work tracker | Not yet listed | [Component docs](https://atlassian.design/components/) |
 | [AWS Cloudscape](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aws-cloudscape) | Cloud operations design system | Structured navigation, dense resource tables and calm blue-gray hierarchy | Cloud consoles, infrastructure tools and enterprise operations | Not yet listed | [AWS Cloudscape](https://github.com/cloudscape-design/components) |
 | [BANDAI NAMCO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bandai-namco) | Japanese brand reference, bandainamco | Dark Canvas, Content-first, High density of portal, Platform badge, Sharp edges | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bandainamco/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bandainamco/DESIGN.md) |
 | [Benesse](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=benesse) | Japanese brand reference, benesse | Warm gray, Corporate blue, Editorial large heading, Koburina Gothic neat shaped face, Trustworthy character of education and life business | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/benesse/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/benesse/DESIGN.md) |
 | [Brother](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=brother) | Japanese brand reference, brother | Deep navy, Corporate trust, Yu Gothic, Structured information, Sharp rectangular UI, Approachable at-your-side character | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/brother/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/brother/DESIGN.md) |
+| [Browser Use WebUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=browser-use-ui) | Browser agent | Browser and agent settings sit beside a live task surface | Configuring an automated browser session | Not yet listed | [browser-use/web-ui](https://github.com/browser-use/web-ui) |
 | [Calbee](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=calbee) | Japanese brand reference, calbee | Energetic, Approachable, Karby red, Warm or beige, Food Corporation | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/calbee/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/calbee/DESIGN.md) |
 | [Canon](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canon) | Japanese brand reference, canon | Canon Red, Noto Sans JP throughout, pill-shaped buttons, Modern corporate, Premium | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/canon/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/canon/DESIGN.md) |
 | [Canonical Vanilla](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canonical-vanilla) | Ubuntu product design language | Aubergine accents, warm neutrals, precise grids and documentation clarity | Open-source products, cloud platforms and technical sites | Not yet listed | [Vanilla Framework](https://github.com/canonical/vanilla-framework) |
@@ -381,6 +418,7 @@ Systematic spacing, restrained identity colors and consistent type scales.
 | [Databricks](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=databricks) | Data and AI platform | DM Sans, #eb1600, #ffffff, #ff3621 | Business analytics | [Design sample](https://getdesign.md/design-md/databricks/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/databricks/DESIGN.md) |
 | [DNP](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dnp) | Printing / Corporate | YakuHanJP + Noto Sans JP, #1432aa, Radius 0 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dnp/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dnp/DESIGN.md) |
 | [Elastic EUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=elastic-eui) | Search and observability system | Information-dense panels, semantic color and precise analytical controls | Search, security, observability and analytics products | Not yet listed | [Elastic EUI](https://github.com/elastic/eui) |
+| [Element Plus controls](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=element-plus-controls) | Vue admin tools | Parallel list columns narrow large option sets step by step | Selecting locations and nested categories | [Cascading selector example](https://element-plus.org/en-US/component/cascader) (Showcase) | [Component docs](https://element-plus.org/en-US/component/overview.html) |
 | [Element Plus X](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=element-plus-x) | Agent UI | Vue conversation bubbles and input actions | Customer service chats with inline order updates | Not yet listed | [Element Plus X](https://github.com/element-plus-x/Element-Plus-X) |
 | [ENEOS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=eneos) | Japanese brand reference, eneos | Trust, Dependable, Corporate, Orderly, Energy | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/eneos/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/eneos/DESIGN.md) |
 | [Epson](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=epson) | Japanese brand reference, epson | Dependable, Clean, Structured information, Corporate, Technology | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/epson/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/epson/DESIGN.md) |
@@ -459,6 +497,7 @@ Systematic spacing, restrained identity colors and consistent type scales.
 | [Pasco Shikishima](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pasconet) | Food / Bakery | Noto Sans JP, #008f43 | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/pasconet/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/pasconet/DESIGN.md) |
 | [Preferred Networks](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=preferred-networks) | AI / Deep Tech | Noto Sans JP, #1a4aff | Software products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/preferred-networks/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/preferred-networks/DESIGN.md) |
 | [RAKUS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rakus) | SaaS / Corporate | Noto Sans JP, #f08300, Radius 5px | Software products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/rakus/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/rakus/DESIGN.md) |
+| [React Suite](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rsuite) | RSuite | A checklist and a summary of chosen values share one selector | Managing membership in a large list | [Multi-select example](https://rsuitejs.com/components/check-picker/) (Showcase) | [Component docs](https://rsuitejs.com/components/overview/) |
 | [Recruit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=recruit) | Japanese brand reference, recruit | Corporate blue, Editorial, Tazugane Gothic × Graphik Web, Japanese-European font contrast, Whitespace Rhythm | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/recruit/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/recruit/DESIGN.md) |
 | [Red Hat PatternFly](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=red-hat-patternfly) | Enterprise open-source system | Structured navigation, robust data views and accessible red accents | Enterprise platforms, infrastructure and administration | Not yet listed | [PatternFly](https://github.com/patternfly/patternfly) |
 | [Renesas](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=renesas) | Semiconductor / Corporate | DM Sans, #2a289d, Radius 4 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/renesas/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/renesas/DESIGN.md) |
@@ -522,16 +561,20 @@ Tight spacing, precise rules and monospaced technical labels.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [1win](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=1win) | Crypto casino and sportsbook | Inter, #00b24b, #0075ff, #ffffff | Digital services | [Design sample](https://getdesign.md/design-md/1win/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/1win/DESIGN.md) |
+| [AG Charts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ag-charts) | Financial charts | Candles and compact legends share a precise numerical scale | Financial and operational chart layouts | Not yet listed | [Component docs](https://www.ag-grid.com/charts/javascript/quick-start/) |
 | [and wander](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=and-wander) | Japanese brand reference, andwander | Dark mode by default, Minimal, High-fashion outdoor, Latin-first typography, Small base type size, Typography-driven | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/andwander/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/andwander/DESIGN.md) |
 | [Audio-Technica](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=audio-technica) | Japanese brand reference, audio-technica | Sharp, Technical, Premium, Minimal, Precise | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/audio-technica/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/audio-technica/DESIGN.md) |
 | [Basecamp](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=basecamp) | Project management | Graphik, #2377d2, #ffffff, #ffdc74 | Productivity | [Design sample](https://getdesign.md/design-md/basecamp/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/basecamp/DESIGN.md) |
 | [Beam-Bordered Dark UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=beam-bordered-dark-ui) | Animated beam-frame system | Near-black panels, traveling border light and precise glow | AI products, dashboards and feature showcases | Not yet listed | [Better Design](https://github.com/marvkr/better-design/tree/main/components/beam-lib) · [Components (archive)](https://github.com/marvkr/better-design/tree/175e7ba49bcf83857abc32933686b5aa3abb197e/components/beam-custom) |
+| [big-AGI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=big-agi) | Multimodel composer | Voice and attachment actions cluster around a compact prompt field | Comparing multimodal input arrangements | Not yet listed | [enricoros/big-AGI](https://github.com/enricoros/big-AGI) |
 | [BMW M](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bmw-m) | Motorsport performance | Motorsport contrast, M-color accents, technical precision | Performance products and sports technology | [Design sample](https://getdesign.md/design-md/bmw-m/preview.html) (Showcase) | [BMW M DESIGN.md](https://getdesign.md/bmw-m/design-md) |
+| [Bolt.new starter](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bolt-stack) | StackBlitz Bolt | Artifacts sit between a conversation and a live code preview | Following a generated project from prompt to preview | Not yet listed | [stackblitz/bolt.new](https://github.com/stackblitz/bolt.new) |
 | [Bugatti](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bugatti) | Cinema-black hyper-luxury | Cinema black, monochrome restraint, monumental display type | Luxury launches and high-end product showcases | [Design sample](https://getdesign.md/design-md/bugatti/preview.html) (Showcase) | [Bugatti DESIGN.md](https://getdesign.md/bugatti/design-md) |
 | [Catppuccin](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=catppuccin) | Soothing pastel code theme | Warm dark bases, lavender-blue accents and balanced pastel semantics | Developer tools, terminals, editors and calm dark dashboards | Not yet listed | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | [CircleCI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=circleci) | CI/CD platform | Space Grotesk, #f4f6f9, #00db75, #005700 | Developer tools | [Design sample](https://getdesign.md/design-md/circleci/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/circleci/DESIGN.md) |
 | [ClickHouse](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=clickhouse) | Yellow technical documentation | Yellow accents, technical layouts, documentation-first hierarchy | Databases, analytics and technical docs | [Design sample](https://getdesign.md/design-md/clickhouse/preview.html) (Showcase) | [ClickHouse DESIGN.md](https://getdesign.md/clickhouse/design-md) |
 | [Cline](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cline) | Agent UI | Coding tasks with explicit tool approvals | Approving tool actions one at a time during a coding task | [Project site](https://cline.bot/) (Live website) | [Cline](https://github.com/cline/cline) |
+| [CloudCLI / Claude Code UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=claude-code-ui) | Claude Code WebUI | A web chat places revision history beside skills and browser activity | Following coding sessions across devices | Not yet listed | [siteboon/claudecodeui](https://github.com/siteboon/claudecodeui) |
 | [Cohere](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cohere) | Vibrant enterprise AI | Vibrant gradients, geometric forms, data-rich dashboards | Enterprise AI platforms and analytics | [Design sample](https://getdesign.md/design-md/cohere/preview.html) (Showcase) | [Cohere DESIGN.md](https://getdesign.md/cohere/design-md) |
 | [Composio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=composio) | Colorful integration dark UI | Modern dark surfaces with colorful integration icons | Integration catalogs and agent tool platforms | [Design sample](https://getdesign.md/design-md/composio/preview.html) (Showcase) | [Composio DESIGN.md](https://getdesign.md/composio/design-md) |
 | [Continue](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=continue-dev) | Agent UI | Inline suggestions and file context in the editor | Editing code with suggestions tied to the current file | [Project site](https://www.continue.dev/) (Live website) | [Continue](https://github.com/continuedev/continue) |
@@ -546,9 +589,11 @@ Tight spacing, precise rules and monospaced technical labels.
 | [FUJIPAN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fujipan) | Food / Bakery | Web, #e42a39 | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/fujipan/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/fujipan/DESIGN.md) |
 | [GitLab](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gitlab) | DevSecOps platform | GitLab Sans, #18171d, #fcfbfc, #7759c2 | Developer tools | [Design sample](https://getdesign.md/design-md/gitlab/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/gitlab/DESIGN.md) |
 | [Goldwin](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=goldwin) | Japanese brand reference, goldwin | Outdoor, Technical, Dual-font system, proportional alternate widths (palt) applied globally, Light weight 300, Dark charcoal | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/goldwin/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/goldwin/DESIGN.md) |
+| [Google ADK Web](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=google-adk) | Agent Development Kit | Trace charts, event tabs and tool confirmations surround a test chat | Diagnosing a tool call in its parent run | Not yet listed | [google/adk-web](https://github.com/google/adk-web) |
 | [Gruvbox](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gruvbox) | Retro warm terminal palette | Dark brown base, muted orange, olive green and low-glare contrast | Terminals, editors, developer tools and retro technical dashboards | Not yet listed | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | [HashiCorp](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hashicorp) | Enterprise infrastructure monochrome | Clean black and white, modular infrastructure diagrams | DevOps, infrastructure and enterprise platforms | [Design sample](https://getdesign.md/design-md/hashicorp/preview.html) (Showcase) | [HashiCorp DESIGN.md](https://getdesign.md/hashicorp/design-md) |
 | [Hugging Face](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hugging-face) | Friendly open ML community | Warm yellow, emoji-like character cues and practical model cards | AI communities, model hubs and developer education | [Design sample](https://getdesign.md/design-md/huggingface/preview.html) (Showcase) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/huggingface/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/huggingface/DESIGN.md) |
+| [HumanLayer session manager](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-human) | Riptide UI | A session table makes pending approvals and follow-up input visible | Supervising several sessions in parallel | Not yet listed | [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) |
 | [Ishinomaki Laboratory](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ishinomaki-laboratory) | Japanese brand reference, ishinomaki-lab | Monospace (etc.), General Grotesque Mono, Square corners with zero radius, Pure white #FFF, Black #000, Gray #8D8C8A, Hairline rules #f1f1f1, Dark #151515, #F3EFE8, Plywood, DIY, Made in Local, distinctive details | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ishinomaki-lab/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ishinomaki-lab/DESIGN.md) |
 | [KAPITAL](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kapital) | Japanese brand reference, kapital | Dark Brown, Kameron serif, Courier New Monospace, Border CTA, distinctive details, Craft, Vintage, Fork Loa | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kapital/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kapital/DESIGN.md) |
 | [KEYENCE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=keyence) | Japanese brand reference, keyence | Technical, brand-specific details, High-performance, Red Accent, B2B Professional | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/keyence/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/keyence/DESIGN.md) |
@@ -557,6 +602,7 @@ Tight spacing, precise rules and monospaced technical labels.
 | [Linear](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=linear) | Precise purple product minimalism | Ultra-minimal dark surfaces, fine dividers, restrained purple | Issue tracking, agent consoles and productivity SaaS | [StyleKit showcase](https://www.stylekit.top/styles/linear-style/showcase) (Showcase) · [Open example](https://linear.app/) (Live website) · [Design sample](https://getdesign.md/design-md/linear.app/preview.html) (Showcase) | [Linear DESIGN.md](https://getdesign.md/linear.app/design-md) · [StyleSeed skin](https://github.com/bitjaru/styleseed/blob/main/skins/linear/skin.json) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/linear) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/linear-style.ts) · [Components](https://github.com/marvkr/better-design/tree/main/components/linear-quality) |
 | [Lovable](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lovable) | Friendly gradient builder | Playful gradients, approachable copy, friendly developer polish | AI builders and beginner-friendly developer tools | [Design sample](https://getdesign.md/design-md/lovable/preview.html) (Showcase) | [Lovable DESIGN.md](https://getdesign.md/lovable/design-md) |
 | [Lumen Dark UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lumen-dark-ui) | Luminous dark product UI | Black layers, focused white light and cool ambient glow | Premium AI, finance and media tools | Not yet listed | [Better Design](https://github.com/marvkr/better-design/tree/main/components/lumen-dark) |
+| [MCP Inspector](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mcp-inspector) | Model Context Protocol tools | Resource and prompt panels share a history of tool calls | Checking a server’s exposed prompts and tools | Not yet listed | [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector) |
 | [MiniMax](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=minimax) | Bold neon AI dark | Bold dark interface with vivid neon accents | AI model platforms and futuristic product launches | [Design sample](https://getdesign.md/design-md/minimax/preview.html) (Showcase) | [MiniMax DESIGN.md](https://getdesign.md/minimax/design-md) |
 | [Mintlify](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mintlify) | Green reading-optimized docs | Clean documentation surfaces, green accents, strong navigation | Documentation, API references and knowledge bases | [Design sample](https://getdesign.md/design-md/mintlify/preview.html) (Showcase) | [Mintlify DESIGN.md](https://getdesign.md/mintlify/design-md) |
 | [Mitsui Fudosan](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mitsui-fudosan) | Japanese brand reference, mitsui-fudosan | Authoritative, Refined, Premium, Typography, Sharp | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mitsui-fudosan/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mitsui-fudosan/DESIGN.md) |
@@ -567,6 +613,7 @@ Tight spacing, precise rules and monospaced technical labels.
 | [Nuxt](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nuxt) | Vue framework | Outfit, #00dc82, #171717, #75edae | Developer tools | [Design sample](https://getdesign.md/design-md/nuxt/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/nuxt/DESIGN.md) |
 | [NVIDIA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nvidia) | Green-black technical power | Green-black energy, technical diagrams, high-performance tone | AI hardware, compute and technical launches | [Design sample](https://getdesign.md/design-md/nvidia/preview.html) (Showcase) | [NVIDIA DESIGN.md](https://getdesign.md/nvidia/design-md) |
 | [Ollama](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ollama) | Monochrome local terminal | Terminal-first monochrome simplicity and generous plain space | Local AI tools, CLIs and model catalogs | [Design sample](https://getdesign.md/design-md/ollama/preview.html) (Showcase) | [Ollama DESIGN.md](https://getdesign.md/ollama/design-md) |
+| [Open Lovable](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-lovable) | Firecrawl site builder | Code application progress stays alongside the sidebar prompt | Giving feedback during a site build | Not yet listed | [firecrawl/open-lovable](https://github.com/firecrawl/open-lovable) |
 | [OpenCode](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=opencode) | Developer-centric dark coding UI | Dark coding surfaces, terminal cues, compact technical hierarchy | Coding agents, IDEs and developer consoles | [Design sample](https://getdesign.md/design-md/opencode.ai/preview.html) (Showcase) | [OpenCode DESIGN.md](https://getdesign.md/opencode.ai/design-md) |
 | [OpenHands](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=openhands) | Agent UI | A coding conversation beside terminal and file views | Reviewing code changes alongside terminal output and project files | [Project site](https://openhands.dev/) (Live website) | [OpenHands](https://github.com/OpenHands/OpenHands) |
 | [Palantir](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=palantir) | Data and defense software | Alliance No.2, #1e2124, #1e1f2b, #2b5945 | Business analytics | [Design sample](https://getdesign.md/design-md/palantir/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/palantir/DESIGN.md) |
@@ -604,6 +651,7 @@ Tight spacing, precise rules and monospaced technical labels.
 | [XIAS Atlas Dashboard](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=xias-atlas-dashboard) | XIAS Atlas Dashboard | Dominant revenue metric, Varied chart forms, Light and dark tokens | Analytics consoles, Business dashboards | [Try dashboard](https://plugin87.github.io/ux-ui-agent-skills/showcase/) (Interactive demo) | [Specification](https://github.com/plugin87/ux-ui-agent-skills/tree/main/examples/showcase) |
 | [XIAS Meridian Terminal](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=xias-meridian-terminal) | XIAS Meridian Terminal | Dense market panels, Compact charts, Structured data hierarchy | Dense monitoring screens, Trading UI references | [Try terminal](https://plugin87.github.io/ux-ui-agent-skills/terminal/) (Interactive demo) | [Specification](https://github.com/plugin87/ux-ui-agent-skills) |
 | [Yamaha](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=yamaha) | Crafted sound and mobility | Black-white precision, rich product imagery and technical heritage | Music, instruments, mobility and engineered products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/yamaha/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/yamaha/DESIGN.md) |
+| [Zed Agent Panel](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=zed-agent) | Zed AI | A compact agent thread and composer sit beside the code editor | Keeping the prompt and source file visible together | Not yet listed | [Interaction guide](https://zed.dev/docs/ai/agent-panel) |
 
 <a id="style-outline"></a>
 
@@ -613,7 +661,40 @@ Thin contours carry the structure in place of filled shapes.
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [Base UI primitives](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=base-ui-primitives) | Base UI React | A search field, focus state and option list form a single choice unit | Styling a keyboard-friendly picker | [Combobox example](https://base-ui.com/react/components/combobox) (Showcase) | [Component docs](https://base-ui.com/react/components) |
+| [GOV.UK Design System](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=govuk) | GOV.UK forms | Field labels and plain-language errors stay next to the inputs they explain | Helping people recover from incomplete forms | [Error recovery example](https://design-system.service.gov.uk/components/error-message/) (Showcase) | [Component docs](https://design-system.service.gov.uk/components/) |
 | [Outline UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=outline-interface) | outline style | Consistent strokes, open fields and a crisp outlined action | Form builders and wireframes | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/outlineStyle/style.md) |
+| [Radix Primitives](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=radix-primitives) | Radix UI primitives | A menu aligns contextual commands, submenus and keyboard shortcuts | Offering secondary actions on a selected object | [Context menu example](https://www.radix-ui.com/primitives/docs/components/context-menu) (Showcase) | [Component docs](https://www.radix-ui.com/primitives/docs/overview/introduction) |
+
+<a id="style-metro"></a>
+
+### [Metro design language](https://starvingarc.github.io/agent-ui-atlas/?family=metro)
+
+Flat rectangular tiles carry large labels and very little chrome.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Metro design language](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=metro-interface) | Modern UI, Windows Phone, Live Tiles | Flat rectangular tiles carry large labels and very little chrome | Touch launchers and service directories | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#metro) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Metro_(design_language)) |
+
+<a id="style-aqua"></a>
+
+### [Aqua interface](https://starvingarc.github.io/agent-ui-atlas/?family=aqua)
+
+Translucent blue controls sit on finely striped, luminous panels.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Aqua interface](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aqua-interface) | Aqua UI, Mac OS X Aqua | Translucent blue controls sit on finely striped, luminous panels | Media tools and desktop preferences | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#aqua) · [Apple · Visual context](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/) |
+
+<a id="style-operator"></a>
+
+### [Industrial HMI](https://starvingarc.github.io/agent-ui-atlas/?family=operator)
+
+Dark instrument panels align readings with units, thresholds and status signals.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Industrial HMI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=operator-interface) | SCADA, HMI, industrial control panel | Dark instrument panels align readings with units, thresholds and status signals | Operations displays and process simulations | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#operator) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Industrial_control_system) |
 
 <a id="group-modern"></a>
 
@@ -632,6 +713,7 @@ Asymmetric grids, flush-left sans serif type and strong alignment.
 | [Swiss International Style](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-international-style) | Grid-led modernist typography | Strict grid, sans-serif type, asymmetric balance and objective hierarchy | Corporate sites, documentation, portfolios and information design | [StyleKit showcase](https://www.stylekit.top/styles/swiss-style/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/swiss-style.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
 | [Swiss Poster](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-poster) | International-style poster UI | Strict grid, asymmetric type and high-impact geometric color | Events, culture and typographic landing pages | [StyleKit showcase](https://www.stylekit.top/styles/swiss-poster/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/swiss-poster.ts) |
 | [Transit Wayfinding](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=transit-wayfinding) | Transit Wayfinding | Bold route colors, letter codes and platform arrows connect the interchange diagram to the arrivals board so riders can find their destination and next turn at a glance. | Visual identity | [StyleKit showcase](https://www.stylekit.top/styles/transit-wayfinding/showcase) (Showcase) | [StyleKit](https://www.stylekit.top/api/styles/transit-wayfinding) |
+| [Tremor](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=tremor) | Dashboard blocks | A small trend line sits beside the latest value and time window | Scanning metrics across a dashboard | [Sparkline example](https://www.tremor.so/docs/visualizations/spark-chart) (Showcase) | [Component docs](https://www.tremor.so/docs/visualizations/area-chart) |
 
 <a id="style-bauhaus"></a>
 
@@ -659,6 +741,7 @@ Few focal points, generous space and a restrained palette.
 | [Afternoon Tea](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=afternoon-tea) | Japanese brand reference, afternoontea | Deep green, Dosis geometric, Wide letter-spacing 1.12px, Warmth, Lifestyle, Feminine, Sharp-corner CTA | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/afternoontea/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/afternoontea/DESIGN.md) |
 | [Agentic Conversational UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agentic-conversational-ui) | Action-aware agent workspace | Conversation, tool states, approvals and structured result cards | AI agents, copilots and workflow assistants | Not yet listed | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/agentic) |
 | [Agents Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agents-kit) | Agent UI | A voice control paired with a text input | Assistants that let people switch between speaking and typing | Not yet listed | [Agents Kit](https://github.com/agents-ui/agents-kit) |
+| [Agno Agent UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agent-chat-agno) | Agno chat | A session rail anchors a multimodal conversation with an entity selector | Switching agents across saved sessions | Not yet listed | [agno-agi/agent-ui](https://github.com/agno-agi/agent-ui) |
 | [AI Elements](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ai-elements) | Agent UI, Vercel AI Elements, shadcn/ui AI Elements | A research conversation with expandable steps and source citations | Research chats where readers can check the sources behind an answer | [AI Elements on shadcn/ui](https://ui.shadcn.com/docs/ai-elements) (Showcase) · [Project site](https://elements.ai-sdk.dev/) (Live website) | [shadcn/ui AI Elements](https://ui.shadcn.com/docs/ai-elements) · [AI Elements](https://github.com/vercel/ai-elements) |
 | [Aichi Prefectural Museum of Art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=apmoa) | Museum / Art | Noto Sans JP, #009fe8, Radius 0 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/apmoa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/apmoa/DESIGN.md) |
 | [airCloset](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=air-closet) | Fashion Subscription / D2C | Inter, #bf0c0c, Radius 144px | Fashion and beauty | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/air-closet/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/air-closet/DESIGN.md) |
@@ -689,14 +772,17 @@ Few focal points, generous space and a restrained palette.
 | [Character.AI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=character) | AI companion chat | atHauss, #202024, #fafafa, #131316 | Character chats with alternate replies and distinct speaker voices | [Design sample](https://getdesign.md/design-md/character/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/character/DESIGN.md) |
 | [Chase](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chase) | Consumer banking | Open Sans, #0060f0, #002f6c, #0a4386 | Business analytics | [Design sample](https://getdesign.md/design-md/chase/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/chase/DESIGN.md) |
 | [Chatbot UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatbot-ui) | Agent UI | A compact chat workspace with conversation history | Reopening past chats and organizing an ongoing conversation | Not yet listed | [Chatbot UI](https://github.com/mckaywrigley/chatbot-ui) |
+| [ChatKit starter app](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatkit-starter) | OpenAI ChatKit starter | A short welcome state leads into a single focused thread | Embedding an assistant in a new product | Not yet listed | [openai/openai-chatkit-starter-app](https://github.com/openai/openai-chatkit-starter-app) |
 | [Chatwork](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatwork) | Japanese brand reference, chatwork | Warm neutrals, Brand red, brand-specific details, For small businesses, Dark navy footer | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chatwork/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chatwork/DESIGN.md) |
 | [CHOYA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=choya) | Japanese brand reference, choya | Mincho serif, Traditional, Green, Multicolor category, Ghost buttons | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/choya/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/choya/DESIGN.md) |
 | [Cinematic Video Hero](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cinematic-video-hero) | Full-bleed video landing UI | Edge-to-edge footage, sparse overlay type and dramatic pacing | Film, travel, products and campaign launches | [StyleKit showcase](https://www.stylekit.top/styles/cinematic-video-hero/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cinematic-video-hero.ts) |
 | [CITIZEN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=citizen) | Japanese brand reference, citizen | Product, Dark navy, Modernsans-serif, Precise, Beauty, Global proportional alternate widths (palt) | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/citizen/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/citizen/DESIGN.md) |
+| [Codex workspace](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=codex-workspace) | Codex app | Code review, artifacts and browser results have dedicated surfaces | Checking an agent’s changes before accepting them | Not yet listed | [Interaction guide](https://developers.openai.com/codex/code-review) |
 | [COHINA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cohina) | Japanese brand reference, cohina | Warm cream, Optima heading, Earth tones, Wide tracking, Feminine, D2C fashion | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cohina/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cohina/DESIGN.md) |
 | [CondeHouse](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=condehouse) | Japanese brand reference, condehouse | Neat, Serene, Natural, Editorial, Craft | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/condehouse/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/condehouse/DESIGN.md) |
 | [connpass](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=connpass) | Japanese brand reference, connpass | Practical, Simple, Information density, Orange, For Engineers | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/connpass/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/connpass/DESIGN.md) |
 | [CopilotKit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=copilotkit) | Agent UI | A side panel that connects the conversation to actions in the app | An in-app assistant that works with the document on screen | [Project site](https://www.copilotkit.ai/) (Live website) | [CopilotKit](https://github.com/CopilotKit/CopilotKit) |
+| [coss ui](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coss-ui) | Base UI styled components | Paired stepper controls surround a directly editable value | Adjusting quantities by key or pointer | [Number input example](https://coss.com/ui/docs/components/number-field) (Showcase) | [Component docs](https://coss.com/ui/docs) |
 | [Cybozu](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cybozu) | Japanese brand reference, cybozu | Honest, Teamwork, Readable, Spacious, Trustworthy character | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cybozu/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cybozu/DESIGN.md) |
 | [Cygames](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cygames) | Japanese brand reference, cygames | Monochrome, distinctive details, Bold, Gaming, Content-first | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cygames/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cygames/DESIGN.md) |
 | [D-BROS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=d-bros) | Japanese brand reference, d-bros | Inter × Yu Gothic, Magenta accent, Weight 300 Unified, Tailwind CSS, Designers | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/d-bros/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/d-bros/DESIGN.md) |
@@ -735,6 +821,7 @@ Few focal points, generous space and a restrained palette.
 | [Hamamatsu Science Museum](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mirai-ra) | Museum / Science | Morisawa Fonts Web, #189ec7 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mirai-ra/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mirai-ra/DESIGN.md) |
 | [HARIO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hario) | Japanese brand reference, hario | Medium gray, Jost geometric sans, Restrained, Clean, Category Badge, brand-specific details, Translucent clarity, Precise | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hario/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hario/DESIGN.md) |
 | [HASAMI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hasami) | Japanese brand reference, hasami-porcelain | Monochrome, Architectural, Condensed, Serene, Product-first | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hasami-porcelain/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hasami-porcelain/DESIGN.md) |
+| [Headless UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=headless-ui) | Tailwind Labs | An option list distinguishes selection from keyboard focus | Designing keyboard navigation in a custom list | Not yet listed | [Component docs](https://headlessui.com/) |
 | [Hender Scheme](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hender-scheme) | Japanese brand reference, henderscheme | Ultralight, Futura Mono font, Pure white, Monochrome, Weight 100, Handcrafted, distinctive details | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/henderscheme/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/henderscheme/DESIGN.md) |
 | [Hida Sangyo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hida-sangyo) | Japanese brand reference, hida | Serene, Natural unfinished wood, Neat, Whitespace, Artisan-led | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hida/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hida/DESIGN.md) |
 | [Hitachi](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hitachi) | Japanese brand reference, hitachi | Authoritative, distinctive details, Clean, Structured, Global | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hitachi/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hitachi/DESIGN.md) |
@@ -743,6 +830,7 @@ Few focal points, generous space and a restrained palette.
 | [Horizontal Gallery](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=horizontal-gallery) | Horizontal Gallery | Horizontal image rail, Generous white space, Small numbered captions | Photography portfolios, Art collections | [Preview](https://www.stylekit.top/styles/horizontal-gallery/showcase) (Showcase) | [Specification](https://www.stylekit.top/api/styles/horizontal-gallery) |
 | [HOSOO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hosoo) | Japanese brand reference, hosoo | Serene, Dignified, Austere, brand-specific details, Whitespace | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hosoo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hosoo/DESIGN.md) |
 | [HOTEL THE MITSUI KYOTO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mitsui-kyoto) | Hotel / Hospitality | Morisawa Fonts Web, #ff4d4d, Radius 3px | Travel and hospitality | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mitsui-kyoto/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mitsui-kyoto/DESIGN.md) |
+| [Hugging Face Chat UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=huggingchat) | HuggingChat | Reply alternatives, stop controls and artifact panels extend a chat thread | Navigating alternate answers without losing a branch | Not yet listed | [huggingface/chat-ui](https://github.com/huggingface/chat-ui) |
 | [HUMAN MADE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=human-made) | Japanese brand reference, humanmade | Streetwear, POP Culture, Vintage, SharpCTA, Colorful, Avenir Next, Weight 400 | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/humanmade/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/humanmade/DESIGN.md) |
 | [HYKE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hyke) | Japanese brand reference, hyke | Minimal, Monochrome, Gallery, Architectural, Restrained | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hyke/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hyke/DESIGN.md) |
 | [Immersive Photo UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=immersive-photo-ui) | Photography-led navigation | Full-screen images, restrained chrome and visual sequence over panels | Travel, fashion, portfolios and visual journalism | [StyleKit showcase](https://www.stylekit.top/styles/immersive-photo/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/immersive-photo.ts) |
@@ -777,12 +865,15 @@ Few focal points, generous space and a restrained palette.
 | [KUREHA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kureha) | Chemicals / Materials Manufacturer | root 10px, #00787e | Industrial catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kureha/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kureha/DESIGN.md) |
 | [Kyodo Printing](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kyodoprinting) | Printing / Corporate | Noto Sans JP, #f494ac | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kyodoprinting/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kyodoprinting/DESIGN.md) |
 | [Landscape Products](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=landscape-products) | Japanese brand reference, landscape-products | Gallery, Image Forward, Black Stage, distinctive details, Neutral grotesque sans-serif | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/landscape-products/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/landscape-products/DESIGN.md) |
+| [LangGraph Agent Inbox](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=langchain-inbox) | Agent Inbox | Paused runs form a queue with context and an input area | Handling several requests for human decisions | Not yet listed | [langchain-ai/agent-inbox](https://github.com/langchain-ai/agent-inbox) |
 | [LAWSON](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lawson) | Japanese brand reference, lawson | Approachable, Clean, Rounded forms, Blue, Practical | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lawson/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lawson/DESIGN.md) |
 | [LEMNOS](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lemnos) | Japanese brand reference, lemnos | Serene, Monochrome, Whitespace, Product gallery, Dual-font system, Designers Clock | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lemnos/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lemnos/DESIGN.md) |
+| [LibreChat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=librechat) | Tool grants | An authorization prompt groups MCP access and tool grants | Requesting a limited set of tools for a conversation | Not yet listed | [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) |
 | [Light Marketplace](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=light-marketplace) | Flat utilitarian commerce | light canvas, flat listing cards, charcoal buttons, zero shadows, photo-first hierarchy | Marketplaces, listings, resale and straightforward commerce | Not yet listed | [Components](https://github.com/marvkr/better-design/tree/main/components/light-marketplace) |
 | [LINE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=line) | Friendly messaging ecosystem | LINE green, rounded characters and clear conversational patterns | Messaging, social utilities and consumer services | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/line/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/line/DESIGN.md) |
 | [LION](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lion) | Consumer Goods / Corporate | Noto + Noto Sans JP, #007a46, Radius 50 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lion/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lion/DESIGN.md) |
 | [LIXIL](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lixil) | Japanese brand reference, lixil | Warm cream, LIXIL Orange, Sharp edges CTA, Hiragino Kaku Gothic, Housing equipment, Trust | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lixil/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lixil/DESIGN.md) |
+| [LlamaIndex Chat UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=llamaindex-chat) | RAG widgets | Sources, custom widgets and editable artifacts appear as message parts | Combining a sourced answer and a structured next action | Not yet listed | [run-llama/chat-ui](https://github.com/run-llama/chat-ui) |
 | [LobeHub](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lobehub) | Agent UI | A multi-agent workspace with agent avatars and topical threads | Coordinating specialist assistants across multiple topics | [Project site](https://lobehub.com/) (Live website) | [LobeHub](https://github.com/lobehub/lobehub) |
 | [LOGISTEED](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=logisteed) | Logistics / Corporate | Noto Sans JP, #1a5fe8, Radius 80px | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/logisteed/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/logisteed/DESIGN.md) |
 | [LOTTE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lotte) | Japanese brand reference, lotte | Red, bilingual headings, Bold heavy, Compact line-height, Warm neutral | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lotte/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lotte/DESIGN.md) |
@@ -856,6 +947,7 @@ Few focal points, generous space and a restrained palette.
 | [Seiko](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=seiko) | Japanese brand reference, seiko | distinctive details, Refined, Sharp, Trust, Clean | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/seiko/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/seiko/DESIGN.md) |
 | [Sekisui House](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sekisui-house) | Japanese brand reference, sekisuihouse | Serene, Refined, Monochrome, Yu Gothic Pr6N, Dignified of residential brand | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sekisuihouse/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sekisuihouse/DESIGN.md) |
 | [Sghr](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sghr) | Japanese brand reference, sghr | Translucent clarity, Bluegray, Handcrafted, Gallery-style, distinctive details | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sghr/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sghr/DESIGN.md) |
+| [shadcn/studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shadcn-studio) | shadcn studio variants | Individual code slots keep digits and the current position clear | Styling segmented verification fields | [One-time code input example](https://shadcnstudio.com/docs/components/input-otp) (Showcase) | [Component docs](https://shadcnstudio.com/docs/components/accordion) |
 | [shadcn/ui System](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shadcn-ui-system) | shadcn/ui System | Semantic color tokens, Consistent controls, Configurable presets | Product interfaces, Dashboards | [Try presets](https://ui.shadcn.com/create) (Interactive demo) · [tweakcn theme editor](https://tweakcn.com/editor/theme) (Interactive demo) | [Specification](https://ui.shadcn.com/docs) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/shadcn) |
 | [SHARP](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sharp) | Japanese brand reference, sharp | Clean&light, Noto Sans JP alone, brand-specific details, Photography, Nature Technology | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sharp/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sharp/DESIGN.md) |
 | [Shimano](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shimano) | Japanese brand reference, shimano | Dependable, Precise, Industrial, Clean, Trust | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/shimano/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/shimano/DESIGN.md) |
@@ -941,6 +1033,7 @@ Generous intervals, delicate rules and quiet, sparse compositions.
 |---|---|---|---|---|---|
 | [Aman Tokyo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aman-tokyo) | Japanese brand reference, aman-tokyo | Serene, Warm Minimal, Understated Luxury, Japanese quietness, no bold type | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aman-tokyo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aman-tokyo/DESIGN.md) |
 | [Azmaya](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=azmaya) | Japanese brand reference, azmaya | Serene, Neat, Mincho serif, Monochrome, Whitespace | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/azmaya/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/azmaya/DESIGN.md) |
+| [Hida Takayama tourism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hidatakayama) | Hida travel | Mincho headings on shaded photography with vermilion area coding | Destination storytelling and geographic browsing | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hidatakayama/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hidatakayama/DESIGN.md) |
 | [HIGASHIYA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=higashiya) | Japanese brand reference, higashiya | Serene, Whitespace, Gallery, distinctive details, Aesthetics of subtraction | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/higashiya/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/higashiya/DESIGN.md) |
 | [Hoshino Resorts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hoshino-resorts) | Refined destination storytelling | Atmospheric photography, Japanese calm and itinerary-led editorial | Travel, hospitality and premium experiences | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hoshinoresorts/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hoshinoresorts/DESIGN.md) |
 | [IKEUCHI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ikeuchi) | Japanese brand reference, ikeuchi | Organic, Earth tones, Gidole geometric sans-serif, Three-font system, pill-shaped CTA, Minimal, Towels | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ikeuchi/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ikeuchi/DESIGN.md) |
@@ -949,12 +1042,15 @@ Generous intervals, delicate rules and quiet, sparse compositions.
 | [Kama-Asa](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kama-asa) | Japanese brand reference, kamaasa | Honest, Warm, Handcrafted, Calm, Neat | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kamaasa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kamaasa/DESIGN.md) |
 | [Kayanoya](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kayanoya) | Japanese brand reference, kayanoya | Photographyhero section, distinctive details, Seasonal style, brand-specific details with #1c130a, Kaya #5b5d22, English, Wide letter spacing(0.3〜0.5em), No rounded corners, proportional alternate widths (palt) disabled | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kayanoya/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kayanoya/DESIGN.md) |
 | [Kenya Hara White Gallery](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kenya-hara-white-gallery) | Aesop-style Japanese whitespace | Near-white canvas, delicate dividers, restrained type, content-provided color | Curated commerce, architecture and design portfolios | Not yet listed | [Huashu](https://github.com/alchaincyf/huashu-design/blob/master/references/design-styles.md) · [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
+| [Khoj](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=research-khoj) | Personal search | File excerpts share a workspace with agents and model choices | Choosing local context for a question | Not yet listed | [khoj-ai/khoj](https://github.com/khoj-ai/khoj) |
+| [Kinosaki Onsen](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kinosaki-spa) | Hot spring guide | Vertical Mincho headings and deep navy accents over large photographs | Hot spring stays and regional guides | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kinosaki-spa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kinosaki-spa/DESIGN.md) |
 | [MARUGAME SEIMEN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=marugame) | Restaurant / Food | TypeSquare, #c81432, Radius 6px | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/marugame/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/marugame/DESIGN.md) |
 | [MUJI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=muji) | Anonymous natural minimalism | Kraft neutrals, honest product photography and restrained typography | Retail, home, lifestyle and calm service design | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/muji/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/muji/DESIGN.md) |
 | [Nakagawa Masashichi](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nakagawa-masashichi) | Japanese brand reference, nakagawa | Neat, brand-specific details, Craft, Yu Gothic, Mincho serif, Nara heritage, Long-lasting design | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nakagawa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nakagawa/DESIGN.md) |
 | [NDC](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ndc) | Japanese brand reference, ndc | Editorial, Variable font, Three-language support, Mincho and sans-serif pairing, Meticulous precision, Design-studio confidence | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ndc/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ndc/DESIGN.md) |
 | [nendo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nendo) | Conceptual object minimalism | White space, playful conceptual twists and object-focused photography | Design studios, objects and conceptual portfolios | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nendo/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nendo/DESIGN.md) |
 | [NINBEN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ninben) | Katsuobushi / Food Manufacturing | ProN, #e7190a, Vertical type | Food and drink | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ninben/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ninben/DESIGN.md) |
+| [Obsidian Copilot](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=obsidian-copilot) | Vault chat | A compact find bar and history popover keep search close to the note | Locating earlier replies while taking notes | Not yet listed | [logancyang/obsidian-copilot](https://github.com/logancyang/obsidian-copilot) |
 | [POSTALCO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=postalco) | Japanese brand reference, postalco | Leather products, distinctive details, -white, Jost, brand-specific details, Rectangular close to rounded corners 3px, Restrained twill, Store & Archive | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/postalco/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/postalco/DESIGN.md) |
 | [Tokyo Saryo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=tokyo-saryo) | Japanese brand reference, tokyosaryo | Cream #f3f0e0, Kusuda gold #b3873d, Cardo serif, Japanese typesans-serif, Rounded corners0, Serene, Minimal, Editorial | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/tokyosaryo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/tokyosaryo/DESIGN.md) |
 | [Toraya](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=toraya) | Wagashi heritage minimalism | Seasonal color, refined Japanese type and quiet craft photography | Heritage brands, food and cultural storytelling | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/toraya/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/toraya/DESIGN.md) |
@@ -1090,6 +1186,46 @@ Repeated contours, oblique type and radiating lines suggest speed.
 |---|---|---|---|---|---|
 | [Futurist Poster](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=futurist-poster) | Italian futurism | Angled letters and converging rays mark the rhythm of a race | Exhibitions and sports schedules | Not yet listed | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L1142) |
 
+<a id="style-stijl"></a>
+
+### [De Stijl](https://starvingarc.github.io/agent-ui-atlas/?family=stijl)
+
+Black orthogonal rules divide white space into unequal fields of primary color.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [De Stijl](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stijl-interface) | Neoplasticism, Mondrian | Black orthogonal rules divide white space into unequal fields of primary color | Modular indexes and spatial dashboards | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stijl) · [MoMA · Visual context](https://www.moma.org/collection/terms/de-stijl) |
+
+<a id="style-suprematism"></a>
+
+### [Suprematism](https://starvingarc.github.io/agent-ui-atlas/?family=suprematism)
+
+Weightless bars, discs and squares float at different angles in open space.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Suprematism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=suprematism-interface) | Malevich, nonobjective geometry | Weightless bars, discs and squares float at different angles in open space | Cultural posters and launch pages | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#suprematism) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Suprematism) |
+
+<a id="style-isotype"></a>
+
+### [Isotype pictograms](https://starvingarc.github.io/agent-ui-atlas/?family=isotype)
+
+Rows of equal-sized pictograms turn quantities into countable units.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Isotype pictograms](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=isotype-interface) | ISOTYPE, Otto Neurath, pictorial statistics | Rows of equal-sized pictograms turn quantities into countable units | Public statistics and educational diagrams | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#isotype) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Isotype_(picture_language)) |
+
+<a id="style-concrete"></a>
+
+### [Concrete art](https://starvingarc.github.io/agent-ui-atlas/?family=concrete)
+
+Measured intervals and exact planes form an independent geometric order.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Concrete art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=concrete-interface) | Art concret, Concretism | Measured intervals and exact planes form an independent geometric order | System catalogs and design tokens | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#concrete) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Concrete_art) |
+
 <a id="group-print"></a>
 
 ## Typography & print
@@ -1144,6 +1280,7 @@ Headlines, text columns and images follow a publication rhythm.
 | [GENKOSHA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genkosha) | Publishing / Photo & Video Books | dm-sans + dnp-shuei-gothic-kin-std, #19448e | Publishing and media | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/genkosha/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/genkosha/DESIGN.md) |
 | [Ghost](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ghost) | Open-source publishing | Inter, #15171a, #ffffff, #d1ff19 | Media and portfolios | [Design sample](https://getdesign.md/design-md/ghost/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ghost/DESIGN.md) |
 | [good design company](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=good-design-company) | Japanese brand reference, good-design-company | Monochrome, Pure white #fff, light gray #f5f5f5, Mincho serif(century-old-style-std), Ghost Buttons, Generous whitespace, Editorial, Serene, proportional alternate widths (palt) disabled | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/good-design-company/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/good-design-company/DESIGN.md) |
+| [GPT Researcher](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gpt-researcher) | Research report | A research screen pairs sources with an explicit human feedback step | Checking citations before sending a research brief | Not yet listed | [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) |
 | [graf](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graf) | Japanese brand reference, graf | Minimal, ART GALLERY, Weight, Whitespace, Mono mono+chacoal, Artists, Editorial | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graf/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graf/DESIGN.md) |
 | [Graphpaper](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graphpaper) | Japanese brand reference, graphpaper | Helvetica, brand-specific details, Square corners with zero radius, Pure white #fff, Near black #212121, Hairline rules #f1f1f1, Slate blue #8191a4, ) #ab8c52, Upper case label, Editorial | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graphpaper/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graphpaper/DESIGN.md) |
 | [GREEN SPOON](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=green-spoon) | Japanese brand reference, greenspoon | Warm Ivory, Natural Green, Editorial Food, Lifestyle Luxury, Handcrafted Feel | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/greenspoon/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/greenspoon/DESIGN.md) |
@@ -1157,10 +1294,13 @@ Headlines, text columns and images follow a publication rhythm.
 | [K5](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=k5) | Japanese brand reference, k5 | White surface, Photography, Weight, Yu Gothic, K5type, proportional alternate widths (palt), distinctive details, Editorial, Deepblue | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/k5/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/k5/DESIGN.md) |
 | [Kami Paper Editorial](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kami-paper-editorial) | Tactile paper publication | Fibrous texture, ink-like type, folded layers and crafted spacing | Publishing, culture, craft and contemplative products | Not yet listed | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/kami/DESIGN.md) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/paper) |
 | [KASHIYAMA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kashiyama) | Japanese brand reference, kashiyama | Premium minimalism, Dark charcoal, Muted colors, Large-format photography, Tailoring | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kashiyama/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kashiyama/DESIGN.md) |
+| [Kawashima Selkon](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kawashimaselkon) | Textile editorial | Square muted fields and a pairing of Garamond and Mincho | Presenting textiles and interior collections | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kawashimaselkon/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kawashimaselkon/DESIGN.md) |
 | [KOBUNSHA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kobunsha) | Publishing / Magazines | Noto Sans JP, #292929, Radius 1440px | Publishing and media | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kobunsha/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kobunsha/DESIGN.md) |
 | [KUON](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kuon) | Japanese brand reference, kuon | Craftsmanship, Traditional, Serif / first, Editorial, Navyaccent, Sharp edges, Quiet Luxury | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kuon/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kuon/DESIGN.md) |
 | [Kurashi no Techo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kurashi-no-techo) | Japanese brand reference, kurashi-no-techo | Mincho serif, distinctive details, Color, Handcrafted, Spacious | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kurashi-no-techo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kurashi-no-techo/DESIGN.md) |
 | [KYOBUNKWAN](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kyobunkwan) | Bookstore / Publishing | Shippori Mincho B1, #dcd3b7, Vertical type | Product catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kyobunkwan/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kyobunkwan/DESIGN.md) |
+| [LangChain Open Canvas](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-artifacts) | Open Canvas | A persistent output canvas separates source editing from the conversation | Iterating on a generated document or code file | Not yet listed | [langchain-ai/open-canvas](https://github.com/langchain-ai/open-canvas) |
+| [Local Deep Research](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=local-deep-research) | Local research history | Search activity, report history and library metrics form separate views | Revisiting long research tasks and their evidence | Not yet listed | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) |
 | [Loftwork](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=loftwork) | Japanese brand reference, loftwork | Creative, Editorial, Bold, Yellow, Intellectual | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/loftwork/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/loftwork/DESIGN.md) |
 | [LUMINE](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lumine) | Japanese brand reference, lumine | Monochrome, Editorial, Refined, Serene, Fashion | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lumine/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lumine/DESIGN.md) |
 | [Magazine Grid](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=magazine-grid) | Magazine Grid | Multi-column grid layout inspired by print magazines, creating rich visual hierarchy through varied content block sizes. Ideal for news, blogs, and content aggregation. | Page composition | [StyleKit showcase](https://www.stylekit.top/styles/magazine-grid/showcase) (Showcase) | [StyleKit](https://www.stylekit.top/api/styles/magazine-grid) |
@@ -1185,6 +1325,7 @@ Headlines, text columns and images follow a publication rhythm.
 | [OSAJI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=osaji) | Japanese brand reference, osaji | Skin Care, dark green, Noto Sans JP, Zen Old Mincho, Rectangular CTA with zero radius, distinctive details, Ethical | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/osaji/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/osaji/DESIGN.md) |
 | [Oura](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=oura) | Smart ring wellness brand | Editorial New, #2a72de, #ffffff, #4a4741 | Product showcases | [Design sample](https://getdesign.md/design-md/oura/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/oura/DESIGN.md) |
 | [Pen Online](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pen-online) | Japanese brand reference, penonline | Monochrome, brand-specific details, proportional alternate widths (palt) applied throughout, Pure white, S line-only buttons | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/penonline/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/penonline/DESIGN.md) |
+| [Perplexica](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perplexica) | AI search UI | Text sources and media results sit beside answer rewriting | Refining an answer while retaining source context | Not yet listed | [ItzCrazyKns/Perplexica](https://github.com/ItzCrazyKns/Perplexica) |
 | [Perplexity](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perplexity) | Citation-first answer interface | Paper-like neutrals, concise sources and search-centered conversational layout | Research agents, answer engines and evidence products | [Design sample](https://getdesign.md/design-md/perplexity/preview.html) (Showcase) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/perplexity/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/perplexity/DESIGN.md) |
 | [Pinterest](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pinterest) | Image-first masonry discovery | Masonry grids, image-led cards, red action accents | Inspiration libraries, visual search and media collections | [Design sample](https://getdesign.md/design-md/pinterest/preview.html) (Showcase) | [Pinterest DESIGN.md](https://getdesign.md/pinterest/design-md) |
 | [PlayStation](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=playstation) | Cyan interactive game retail | Layered dark-light channels, cyan hover signals, game imagery | Game stores, entertainment platforms and launch pages | [Design sample](https://getdesign.md/design-md/playstation/preview.html) (Showcase) | [PlayStation DESIGN.md](https://getdesign.md/playstation/design-md) |
@@ -1259,7 +1400,6 @@ Serifs, measured proportions and a traditional reading rhythm.
 | [Clé de Peau](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cle-de-peau) | Japanese brand reference, cledepeau | Luxury, Lightweight(300), Warm cream, Dark navy, Restrained | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cledepeau/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cledepeau/DESIGN.md) |
 | [COCOMEISTER](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cocomeister) | Leather Goods / E-Commerce | Noto Serif JP, #a5843a, Radius 0 | Product catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cocomeister/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cocomeister/DESIGN.md) |
 | [COEDO](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coedo) | Japanese brand reference, coedo | Serif, Craft, Heritage, Gold accent, Zero corner radius | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/coedo/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/coedo/DESIGN.md) |
-| [Cyanotype Atlas](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-atlas) | Cyanotype Atlas | Pale impressions of seaweed and ferns on Prussian blue paper, indexed by italic botanical names, plate numbers and finely ruled captions. | Visual identity | [StyleKit showcase](https://www.stylekit.top/styles/cyanotype-atlas/showcase) (Showcase) | [StyleKit](https://www.stylekit.top/api/styles/cyanotype-atlas) |
 | [Dandelion](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dandelion) | Japanese brand reference, dandelionchocolate | Mincho serif, Warm cream, Gold CTA, pill-shaped buttons, Weight 400 throughout, Dark charcoal, Crafted character | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dandelionchocolate/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dandelionchocolate/DESIGN.md) |
 | [DEAN&DELUCA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dean-and-deluca) | Japanese brand reference, deandeluca | Pure white background, Black foundation, Serif headings, Yu Gothicbody text, brand-specific details, Round CTA, Warm brown, Bilingual labels, Food Photography | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/deandeluca/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/deandeluca/DESIGN.md) |
 | [DECORTÉ](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=decorte) | Japanese brand reference, decorte | Luxury, Minimal, Monochrome, Architectural, Serene | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/decorte/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/decorte/DESIGN.md) |
@@ -1298,6 +1438,7 @@ Serifs, measured proportions and a traditional reading rhythm.
 | [NIPPONIA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nipponia) | Regional Revitalization / Historic Architecture | YakuHanMP + Noto Serif JP, #8a001a, Vertical type | Architecture and real estate | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nipponia/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nipponia/DESIGN.md) |
 | [Nomura Securities](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nomura) | Securities / Corporate | Noto Serif JP 400, #ca2420, Radius 0 | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nomura/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nomura/DESIGN.md) |
 | [OKURA ART CHINA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=okura-touen) | Porcelain / Tableware | Noto Serif JP 400, #24315a | Corporate identity | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/okura-touen/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/okura-touen/DESIGN.md) |
+| [Open Notebook](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-notebook) | Research notebook | A sources column and a session pane flank a cited conversation | Tracing an answer to a notebook source | Not yet listed | [lfnovo/open-notebook](https://github.com/lfnovo/open-notebook) |
 | [PRESS BUTTER SAND](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=press-butter-sand) | Japanese brand reference, buttersand | brand-specific details, Japanese-Western fusion, Orangered, Mincho serif, Cinematic, distinctive details | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/buttersand/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/buttersand/DESIGN.md) |
 | [Rhizomatiks](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rhizomatiks) | Creative Studio / Art & Technology | Noto Serif JP + Libre Baskerville, #c4c4c4 | Galleries and cultural programs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/rhizomatiks/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/rhizomatiks/DESIGN.md) |
 | [ROYCE'](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=royce) | Japanese brand reference, royce | Elegant, Classical, Navy, brand-specific details, Gifts | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/royce/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/royce/DESIGN.md) |
@@ -1380,7 +1521,91 @@ Construction lines, dimensions and technical notes sit on a ruled field.
 
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
+| [AutoGen Studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=autogen-studio) | AgentFlow | An agent graph visualizes messages moving between team members | Inspecting handoffs in multi-agent conversations | Not yet listed | [microsoft/autogen](https://github.com/microsoft/autogen) |
 | [Blueprint](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=blueprint) | Technical drafting interface | Cyan lines, measurement marks, grid paper and schematic annotation | Engineering, architecture, infrastructure and explainers | [StyleKit showcase](https://www.stylekit.top/styles/blueprint/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/blueprint.ts) |
+| [RAGFlow](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ragflow) | Retrieval workflow | Retrieval and loop nodes lead through labeled conditional branches | Building a document workflow with fallbacks | Not yet listed | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) |
+| [React Flow](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=react-flow) | XYFlow | Ports and directed curves mark dependencies across a canvas | Designing a node-based workflow editor | Not yet listed | [Component docs](https://reactflow.dev/api-reference/components) |
+
+<a id="style-letterpress"></a>
+
+### [Letterpress](https://starvingarc.github.io/agent-ui-atlas/?family=letterpress)
+
+Dark ink settles into warm paper with a shallow impressed edge.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Letterpress](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=letterpress-interface) | Debossed print, letterpress printing | Dark ink settles into warm paper with a shallow impressed edge | Invitations and stationery editors | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#letterpress) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Letterpress_printing) |
+
+<a id="style-cyanotype"></a>
+
+### [Cyanotype](https://starvingarc.github.io/agent-ui-atlas/?family=cyanotype)
+
+Pale botanical silhouettes emerge from a dense Prussian-blue ground.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Cyanotype](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-interface) | Sun print, Prussian blue print | Pale botanical silhouettes emerge from a dense Prussian-blue ground | Specimen catalogs and nature archives | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cyanotype) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Cyanotype) |
+| [Cyanotype Atlas](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-atlas) | Cyanotype Atlas | Pale impressions of seaweed and ferns on Prussian blue paper, indexed by italic botanical names, plate numbers and finely ruled captions. | Visual identity | [StyleKit showcase](https://www.stylekit.top/styles/cyanotype-atlas/showcase) (Showcase) | [StyleKit](https://www.stylekit.top/api/styles/cyanotype-atlas) |
+
+<a id="style-halftone"></a>
+
+### [Halftone](https://starvingarc.github.io/agent-ui-atlas/?family=halftone)
+
+Regular dots at changing densities simulate continuous printed tone.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Halftone](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=halftone-interface) | Ben-Day dots, halftone dots | Regular dots at changing densities simulate continuous printed tone | Music reviews and printed promotions | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#halftone) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Halftone) |
+
+<a id="style-screenprint"></a>
+
+### [Screen printing](https://starvingarc.github.io/agent-ui-atlas/?family=screenprint)
+
+Broad opaque ink layers overlap in a tight palette with slight registration shifts.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Screen printing](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=screenprint-interface) | Serigraphy, silkscreen | Broad opaque ink layers overlap in a tight palette with slight registration shifts | Festival notices and limited editions | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#screenprint) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Screen_printing) |
+
+<a id="style-zine"></a>
+
+### [Punk zine](https://starvingarc.github.io/agent-ui-atlas/?family=zine)
+
+Ripped margins, photocopied black and cut-out type interrupt the grid.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Punk zine](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=zine-interface) | Fanzine, punk flyer, DIY zine | Ripped margins, photocopied black and cut-out type interrupt the grid | Independent publishing and gig listings | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#zine) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Punk_zine) |
+
+<a id="style-swiss-wave"></a>
+
+### [New Wave typography](https://starvingarc.github.io/agent-ui-atlas/?family=swiss-wave)
+
+Shifted baselines and stretched spacing break a precise typographic grid.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [New Wave typography](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-wave-interface) | Swiss Punk, Wolfgang Weingart, Swiss New Wave | Shifted baselines and stretched spacing break a precise typographic grid | Experimental magazines and design programs | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#swiss-wave) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/New_Wave_(design)) |
+
+<a id="style-stencil"></a>
+
+### [Stencil graphics](https://starvingarc.github.io/agent-ui-atlas/?family=stencil)
+
+Stencil bridges, strong numerals and sparse registration marks suggest marked equipment.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Stencil graphics](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stencil-interface) | Pochoir, stencil lettering | Stencil bridges, strong numerals and sparse registration marks suggest marked equipment | Inventory and field equipment | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stencil) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Stencil) |
+
+<a id="style-linocut"></a>
+
+### [Linocut](https://starvingarc.github.io/agent-ui-atlas/?family=linocut)
+
+Heavy ink masses and directional gouges carve highlights out of the page.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Linocut](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=linocut-interface) | Lino print, relief cut | Heavy ink masses and directional gouges carve highlights out of the page | Literary journals and workshop programs | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#linocut) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Linocut) |
 
 <a id="group-decorative"></a>
 
@@ -1472,6 +1697,146 @@ Carved outlines and flat color layers recall printed woodcuts.
 |---|---|---|---|---|---|
 | [Song Dynasty Book Design](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=song-edition) | song-edition | A double-line border encloses vertical columns and a central fold | Classical texts and digital archives | Not yet listed | [Huashu](https://github.com/alchaincyf/huashu-design/blob/6ac2c1cd578d84efe7064cafaaf8b99e152785d8/references/design-styles.md#L704) |
 | [Ukiyo-e Digital](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ukiyo-e-digital) | Japanese woodblock-inspired UI | Flat indigo, vermilion, wave lines, paper texture and outlined scenes | Culture, travel, storytelling and artistic commerce | [StyleKit showcase](https://www.stylekit.top/styles/ukiyo-e-digital/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/ukiyo-e-digital.ts) |
+
+<a id="style-arts-crafts"></a>
+
+### [Arts and Crafts](https://starvingarc.github.io/agent-ui-atlas/?family=arts-crafts)
+
+Leaf repeats and a restrained earth palette frame bookish typography.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Arts and Crafts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=arts-crafts-interface) | Arts & Crafts, Morris pattern | Leaf repeats and a restrained earth palette frame bookish typography | Craft markets and garden calendars | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#arts-crafts) · [V&A · Visual context](https://www.vam.ac.uk/articles/arts-and-crafts-an-introduction) |
+
+<a id="style-rococo"></a>
+
+### [Rococo](https://starvingarc.github.io/agent-ui-atlas/?family=rococo)
+
+Asymmetric shell scrolls and fine gold edges sit on pastel grounds.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Rococo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rococo-interface) | Rocaille, Louis XV style | Asymmetric shell scrolls and fine gold edges sit on pastel grounds | Exhibition invitations and personal profiles | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#rococo) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Rococo) |
+
+<a id="style-baroque"></a>
+
+### [Baroque](https://starvingarc.github.io/agent-ui-atlas/?family=baroque)
+
+Gilded contours and theatrical pools of light draw attention toward a focal point.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Baroque](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=baroque-interface) | Barocco, dramatic ornament | Gilded contours and theatrical pools of light draw attention toward a focal point | Opera programs and ceremony pages | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#baroque) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Baroque) |
+
+<a id="style-stained"></a>
+
+### [Stained glass](https://starvingarc.github.io/agent-ui-atlas/?family=stained)
+
+Jewel-tone panes are separated by thick, dark leading.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Stained glass](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stained-interface) | Leadlight, cathedral glass | Jewel-tone panes are separated by thick, dark leading | Cultural routes and gallery navigation | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stained) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Stained_glass) |
+
+<a id="style-mosaic"></a>
+
+### [Mosaic](https://starvingarc.github.io/agent-ui-atlas/?family=mosaic)
+
+Small colored tiles form larger fields with visible grout between units.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Mosaic](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mosaic-interface) | Tesserae, tile mosaic | Small colored tiles form larger fields with visible grout between units | Heritage maps and pattern collections | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#mosaic) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Mosaic) |
+
+<a id="style-cloisonne"></a>
+
+### [Cloisonné enamel](https://starvingarc.github.io/agent-ui-atlas/?family=cloisonne)
+
+Fine metal boundaries contain rich, glassy enamel colors.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Cloisonné enamel](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cloisonne-interface) | Cloisonne | Fine metal boundaries contain rich, glassy enamel colors | Collectible catalogs and audio guides | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cloisonne) · [The Met · Visual context](https://www.metmuseum.org/essays/chinese-cloisonne) |
+
+<a id="style-batik"></a>
+
+### [Batik](https://starvingarc.github.io/agent-ui-atlas/?family=batik)
+
+Repeated medallions and fine resist lines interrupt broad areas of dyed cloth.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Batik](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=batik-interface) | Wax resist | Repeated medallions and fine resist lines interrupt broad areas of dyed cloth | Textile selections and artisan stores | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#batik) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Batik) |
+
+<a id="style-streamline"></a>
+
+### [Streamline Moderne](https://starvingarc.github.io/agent-ui-atlas/?family=streamline)
+
+Rounded ends and parallel horizontal speed lines suggest movement.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Streamline Moderne](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=streamline-interface) | Streamline modern, Art Moderne | Rounded ends and parallel horizontal speed lines suggest movement | Transport kiosks and audio consoles | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#streamline) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Streamline_Moderne) |
+
+<a id="style-illuminated"></a>
+
+### [Illuminated manuscript](https://starvingarc.github.io/agent-ui-atlas/?family=illuminated)
+
+Gold fillets, colored initials and manuscript margins frame long-form reading.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Illuminated manuscript](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=illuminated-interface) | Manuscript illumination, gilded initials | Gold fillets, colored initials and manuscript margins frame long-form reading | Digitized manuscripts and literary indexes | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#illuminated) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Illuminated_manuscript) |
+
+<a id="style-ikat"></a>
+
+### [Ikat](https://starvingarc.github.io/agent-ui-atlas/?family=ikat)
+
+Feathered bands follow the direction of a woven pattern.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Ikat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ikat-interface) | Resist-dyed yarn | Feathered bands follow the direction of a woven pattern | Swatch books and home collections | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#ikat) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Ikat) |
+
+<a id="style-azulejo"></a>
+
+### [Azulejo tilework](https://starvingarc.github.io/agent-ui-atlas/?family=azulejo)
+
+Square tiles repeat cobalt rosettes and diagonal details across a glazed grid.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Azulejo tilework](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=azulejo-interface) | Portuguese tiles, Azulejos | Square tiles repeat cobalt rosettes and diagonal details across a glazed grid | Architecture guides and event calendars | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#azulejo) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Azulejo) |
+
+<a id="style-porcelain"></a>
+
+### [Blue-and-white porcelain](https://starvingarc.github.io/agent-ui-atlas/?family=porcelain)
+
+Cobalt line painting wraps a luminous white surface in thin concentric borders.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Blue-and-white porcelain](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=porcelain-interface) | Underglaze blue | Cobalt line painting wraps a luminous white surface in thin concentric borders | Object labels and collection records | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#porcelain) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Blue_and_white_pottery) |
+
+<a id="style-sashiko"></a>
+
+### [Sashiko stitching](https://starvingarc.github.io/agent-ui-atlas/?family=sashiko)
+
+Short pale running stitches draw even geometric repeats on indigo cloth.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Sashiko stitching](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sashiko-interface) | Running stitch | Short pale running stitches draw even geometric repeats on indigo cloth | Pattern libraries and craft instructions | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#sashiko) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Sashiko) |
+
+<a id="style-shibori"></a>
+
+### [Shibori](https://starvingarc.github.io/agent-ui-atlas/?family=shibori)
+
+Bound and folded cloth creates soft indigo rings with pale irregular centers.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Shibori](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shibori-interface) | Tie dye, Shibori dyeing | Bound and folded cloth creates soft indigo rings with pale irregular centers | Fabric galleries and creative prompts | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#shibori) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Shibori) |
 
 <a id="group-expressive"></a>
 
@@ -1627,6 +1992,67 @@ Channel splits, tearing and signal noise mimic digital errors.
 | [Broadcast Glitch](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=broadcast-glitch) | Broadcast Glitch | CRT darkness, Channel offsets, Stepped signal distortion | Music and event sites, Experimental media | [Preview](https://www.stylekit.top/styles/broadcast-glitch/showcase) (Showcase) | [Specification](https://www.stylekit.top/api/styles/broadcast-glitch) |
 | [Glitch Art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glitch-art) | Digital error aesthetic | RGB splits, displaced layers, noise, scanlines and broken transitions | Music, games, tech culture and experimental portfolios | [StyleKit showcase](https://www.stylekit.top/styles/glitch-art/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/glitch-art.ts) |
 
+<a id="style-dada"></a>
+
+### [Dada](https://starvingarc.github.io/agent-ui-atlas/?family=dada)
+
+Found print fragments and displaced type make a deliberate visual discontinuity.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Dada](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dada-interface) | Dadaism, dada collage | Found print fragments and displaced type make a deliberate visual discontinuity | Art essays and exhibition catalogs | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#dada) · [MoMA · Visual context](https://www.moma.org/collection/terms/dada) |
+
+<a id="style-fauve"></a>
+
+### [Fauvism](https://starvingarc.github.io/agent-ui-atlas/?family=fauve)
+
+Unmixed, non-naturalistic colors define forms with assertive strokes.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Fauvism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fauve-interface) | Fauve, les Fauves | Unmixed, non-naturalistic colors define forms with assertive strokes | Painting galleries and visual storytelling | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#fauve) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Fauvism) |
+
+<a id="style-psychedelic"></a>
+
+### [Psychedelic art](https://starvingarc.github.io/agent-ui-atlas/?family=psychedelic)
+
+Rippling bands of saturated complementary color curl around a focal shape.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Psychedelic art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=psychedelic-interface) | Psychedelia, psych poster | Rippling bands of saturated complementary color curl around a focal shape | Festival displays and voice experiences | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#psychedelic) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Psychedelic_art) |
+
+<a id="style-graffiti"></a>
+
+### [Graffiti lettering](https://starvingarc.github.io/agent-ui-atlas/?family=graffiti)
+
+Sweeping spray strokes, marker outlines and offset shadows give letters physical weight.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Graffiti lettering](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-interface) | Street graffiti, spray lettering | Sweeping spray strokes, marker outlines and offset shadows give letters physical weight | Street culture and community tagging | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#graffiti) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Graffiti) |
+| [Graffiti Street](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-street) | Urban spray-paint interface | Spray texture, marker lettering, concrete gray and fluorescent tags | Streetwear, music, events and youth communities | [StyleKit showcase](https://www.stylekit.top/styles/graffiti-street/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/graffiti-street.ts) |
+
+<a id="style-field"></a>
+
+### [Color Field painting](https://starvingarc.github.io/agent-ui-atlas/?family=field)
+
+Large soft-edged color planes set the rhythm with very little line work.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Color Field painting](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=field-interface) | Colour field, Color field | Large soft-edged color planes set the rhythm with very little line work | Exhibition pages and ambient notices | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#field) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Color_field) |
+
+<a id="style-deconstruct"></a>
+
+### [Deconstructivism](https://starvingarc.github.io/agent-ui-atlas/?family=deconstruct)
+
+Angular cuts and displaced planes reveal several conflicting axes.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Deconstructivism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=deconstruct-interface) | Deconstruction design, fragmented architecture | Angular cuts and displaced planes reveal several conflicting axes | Experimental portfolios and split workspaces | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#deconstruct) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Deconstructivism) |
+
 <a id="group-illustration"></a>
 
 ## Illustration & modeling
@@ -1641,7 +2067,6 @@ Drawn scenes and narrative vignettes carry the hierarchy.
 |---|---|---|---|---|---|
 | [Autify](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=autify) | SaaS / Software Testing | Noto Sans JP, #00b398, Radius 4px | Software products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/autify/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/autify/DESIGN.md) |
 | [Cottagecore](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cottagecore) | Handmade pastoral interface | Cream paper, botanical details, gentle serif type and rustic textures | Lifestyle, food, craft, journaling and cozy commerce | [StyleKit showcase](https://www.stylekit.top/styles/cottagecore/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cottagecore.ts) |
-| [Graffiti Street](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-street) | Urban spray-paint interface | Spray texture, marker lettering, concrete gray and fluorescent tags | Streetwear, music, events and youth communities | [StyleKit showcase](https://www.stylekit.top/styles/graffiti-street/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/graffiti-street.ts) |
 | [MIMIGURI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mimiguri) | Consulting / Organization Design | Tazugane Gothic, #dd0000, Radius 50px, Pill controls | Creative portfolios | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mimiguri/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mimiguri/DESIGN.md) |
 | [Minna no Ginko](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=minna-no-ginko) | Digital Bank / Finance | Hiragino Sans, #eeff00 | Financial products | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/minna-no-ginko/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/minna-no-ginko/DESIGN.md) |
 | [NIPPON SHOKUBAI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nippon-shokubai) | Chemicals | Noto Sans JP, #009961 | Industrial catalogs | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nippon-shokubai/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nippon-shokubai/DESIGN.md) |
@@ -1684,7 +2109,6 @@ Stylized characters, expressive eyes and flat cel shadows.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [AIRI Anime AI Companion](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=airi-anime-ai-companion) | Cyber waifu / virtual-character UI | Anime avatar focus, soft cyber lighting, immersive companion controls | AI companions, VTubers and character-first agents | Not yet listed | [AIRI](https://github.com/moeru-ai/airi) |
-| [Cel-Shaded UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-shaded-ui) | Graphic toon shading | Hard shadow bands, outlined forms and saturated dimensional color | Games, character products and playful interfaces | [StyleKit showcase](https://www.stylekit.top/styles/cel-shading/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cel-shading.ts) |
 | [Cyber Anime](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyber-anime) | Neon character-first anime UI | Anime portraits, cyan-magenta light, holographic panels and futuristic overlays | AI companions, games, fan tools and character products | [StyleKit showcase](https://www.stylekit.top/styles/cyber-anime/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cyber-anime.ts) |
 | [Ghibli-inspired](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ghibli-inspired) | Hand-painted cozy fantasy UI | Watercolor scenery, warm natural light, whimsical detail and gentle storybook type | Storytelling, travel, cozy games and companion experiences | [StyleKit showcase](https://www.stylekit.top/styles/ghibli-style/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/ghibli-style.ts) |
 | [JRPG](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=jrpg) | Fantasy command-menu UI | Ornate frames, character portraits, crystal accents and layered status panels | Role-playing tools, party dashboards and narrative games | [StyleKit showcase](https://www.stylekit.top/styles/jrpg/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/jrpg.ts) |
@@ -1727,6 +2151,7 @@ Bouncy silhouettes and friendly shapes create a playful rhythm.
 | [graniph](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graniph) | Japanese brand reference, graniph | Colorful, Pop, Artful, Casual, Approachable | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graniph/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graniph/DESIGN.md) |
 | [Intercom](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=intercom) | Friendly conversational SaaS | Friendly blue palette, rounded conversational patterns | Messaging, support and conversational products | [Design sample](https://getdesign.md/design-md/intercom/preview.html) (Showcase) | [Intercom DESIGN.md](https://getdesign.md/intercom/design-md) |
 | [Jobright](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=jobright) | AI job-hunting platform | Titillium Web, #00f0a0, #000000, #ffffff | Productivity | [Design sample](https://getdesign.md/design-md/jobright/preview.html) (Showcase) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/jobright/DESIGN.md) |
+| [KATARIBA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=katariba) | Education nonprofit | Angled photo panels, green headings and coral calls to action | Educational campaigns and volunteer recruitment | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/katariba/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/katariba/DESIGN.md) |
 | [Loom](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=loom) | Friendly asynchronous video | Soft purple, generous rounded cards and human-centered recording flows | Video collaboration, async work and creator tools | [Design sample](https://getdesign.md/design-md/loom/preview.html) (Showcase) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/loom/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/loom/DESIGN.md) |
 | [LUSH](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lush) | Japanese brand reference, lush | distinctive details, Playful, Immersive, Dark, Colorful | Japanese-market interfaces, brand references, faithful UI recreation | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lush/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lush/DESIGN.md) |
 | [Mercari](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mercari) | Accessible resale marketplace | Bright red, friendly cards and photo-first listing flows | Marketplaces, resale and consumer commerce | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mercari/preview.html) (Showcase) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mercari/DESIGN.md) |
@@ -1796,6 +2221,87 @@ Broken strokes and patches of light suggest form without hard outlines.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [Impressionist Oil UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=impressionist-oil-ui) | Painterly canvas interface | visible brush texture, warm canvas, dappled light, layered paint-like depth | Artist portfolios, exhibitions, culture and expressive storytelling | [StyleKit showcase](https://www.stylekit.top/styles/impressionist-oil/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/impressionist-oil.ts) |
+
+<a id="style-watercolor"></a>
+
+### [Watercolor wash](https://starvingarc.github.io/agent-ui-atlas/?family=watercolor)
+
+Translucent washes pool at irregular edges and let light paper show through.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Watercolor wash](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=watercolor-interface) | Watercolour, aquarelle | Translucent washes pool at irregular edges and let light paper show through | Travel journals and seasonal booking | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#watercolor) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Watercolor_painting) |
+
+<a id="style-pointillism"></a>
+
+### [Pointillism](https://starvingarc.github.io/agent-ui-atlas/?family=pointillism)
+
+Small touches of distinct colors optically blend across adjacent patches.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Pointillism](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pointillism-interface) | Divisionist dots, pointillist | Small touches of distinct colors optically blend across adjacent patches | Art collections and seasonal reports | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#pointillism) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Pointillism) |
+
+<a id="style-low-poly"></a>
+
+### [Low-poly modeling](https://starvingarc.github.io/agent-ui-atlas/?family=low-poly)
+
+Triangular facets with flat shading reveal changes of plane.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Low-poly modeling](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=low-poly-interface) | Low poly, polygonal art | Triangular facets with flat shading reveal changes of plane | Terrain viewers and geographic dashboards | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#low-poly) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Low_poly) |
+
+<a id="style-voxel"></a>
+
+### [Voxel art](https://starvingarc.github.io/agent-ui-atlas/?family=voxel)
+
+Cubic units with stepped contours construct depth on a three-dimensional grid.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Voxel art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=voxel-interface) | Voxel graphics, 3D pixel art | Cubic units with stepped contours construct depth on a three-dimensional grid | Block editors and construction tools | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#voxel) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Voxel) |
+
+<a id="style-cel"></a>
+
+### [Cel shading](https://starvingarc.github.io/agent-ui-atlas/?family=cel)
+
+Hard shadow boundaries and deliberate outlines flatten three-dimensional volume.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Cel shading](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-interface) | Toon shading, cel-shaded | Hard shadow boundaries and deliberate outlines flatten three-dimensional volume | Character tools and illustrated interfaces | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cel) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Cel_shading) |
+| [Cel-Shaded UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-shaded-ui) | Graphic toon shading | Hard shadow bands, outlined forms and saturated dimensional color | Games, character products and playful interfaces | [StyleKit showcase](https://www.stylekit.top/styles/cel-shading/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cel-shading.ts) |
+
+<a id="style-line-art"></a>
+
+### [Line art](https://starvingarc.github.io/agent-ui-atlas/?family=line-art)
+
+Continuous outlines describe shape against an unfilled ground.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Line art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=line-art-interface) | Contour drawing | Continuous outlines describe shape against an unfilled ground | Sketchbooks and lightweight editors | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#line-art) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Line_art) |
+
+<a id="style-hatch"></a>
+
+### [Cross-hatching](https://starvingarc.github.io/agent-ui-atlas/?family=hatch)
+
+Intersecting families of fine strokes build engraved tonal depth.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Cross-hatching](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hatch-interface) | Hatching, hatched illustration | Intersecting families of fine strokes build engraved tonal depth | Scientific notes and illustrated essays | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#hatch) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Hatching) |
+
+<a id="style-scratchboard"></a>
+
+### [Scratchboard](https://starvingarc.github.io/agent-ui-atlas/?family=scratchboard)
+
+Bright etched strokes emerge from a dense black ink ground.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Scratchboard](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=scratchboard-interface) | Scraperboard | Bright etched strokes emerge from a dense black ink ground | Natural history and process stories | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#scratchboard) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Scratchboard) |
 
 <a id="group-retro"></a>
 
@@ -1897,6 +2403,66 @@ Scan lines, color bleed and tape noise mimic analog video.
 |---|---|---|---|---|---|
 | [VHS Aesthetic](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vhs-aesthetic) | Analog video error UI | Tracking noise, timestamp overlays, faded color and horizontal distortion | Film, music, retro media and horror experiences | [StyleKit showcase](https://www.stylekit.top/styles/vhs-aesthetic/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/vhs-aesthetic.ts) |
 
+<a id="style-ascii"></a>
+
+### [ASCII art](https://starvingarc.github.io/agent-ui-atlas/?family=ascii)
+
+A grid of fixed-width characters carries images as well as words.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [ASCII art](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ascii-interface) | Textmode, ASCII graphics | A grid of fixed-width characters carries images as well as words | Command-line utilities and debug logs | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#ascii) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/ASCII_art) |
+
+<a id="style-web-one"></a>
+
+### [Early personal web](https://starvingarc.github.io/agent-ui-atlas/?family=web-one)
+
+Underlined blue links, beveled dividers and small tiled backgrounds recall early homepages.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Early personal web](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-one-interface) | Web 1.0, GeoCities, HTML nostalgia | Underlined blue links, beveled dividers and small tiled backgrounds recall early homepages | Personal indexes and nostalgic directories | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#web-one) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/GeoCities) |
+
+<a id="style-vector"></a>
+
+### [Vector display](https://starvingarc.github.io/agent-ui-atlas/?family=vector)
+
+Bright narrow paths glow on a near-black, unfilled screen.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Vector display](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vector-interface) | Vector monitor, vector arcade | Bright narrow paths glow on a near-black, unfilled screen | Network viewers and instrument displays | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#vector) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Vector_monitor) |
+
+<a id="style-lcd"></a>
+
+### [Segment LCD](https://starvingarc.github.io/agent-ui-atlas/?family=lcd)
+
+Segmented numerals and faint unlit cells sit on tinted reflective glass.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Segment LCD](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lcd-interface) | Seven-segment, 7 segment, LCD display | Segmented numerals and faint unlit cells sit on tinted reflective glass | Timers, calculators and device panels | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#lcd) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Seven-segment_display) |
+
+<a id="style-web-two"></a>
+
+### [Web 2.0 gloss](https://starvingarc.github.io/agent-ui-atlas/?family=web-two)
+
+Glossy gradient buttons, rounded panels and badges lift actions off white pages.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Web 2.0 gloss](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-two-interface) | Glossy Web 2.0, glossy buttons | Glossy gradient buttons, rounded panels and badges lift actions off white pages | Community portals and signup pages | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#web-two) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Web_2.0) |
+
+<a id="style-pixel-matrix"></a>
+
+### [Dot-matrix display](https://starvingarc.github.io/agent-ui-atlas/?family=pixel-matrix)
+
+A repeated grid of luminous cells resolves into blocky marks and readouts.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Dot-matrix display](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pixel-matrix-interface) | LED matrix, dot matrix | A repeated grid of luminous cells resolves into blocky marks and readouts | Transit signs and signal meters | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#pixel-matrix) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Dot-matrix_display) |
+
 <a id="group-future"></a>
 
 ## Futurism & science fiction
@@ -1981,6 +2547,26 @@ Iridescent highlights shift across reflective translucent surfaces.
 | [Holographic](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=holographic) | Iridescent future surface | Prismatic gradients, translucent layers, spectral highlights and soft glow | Fashion, music, premium launches and speculative interfaces | [StyleKit showcase](https://www.stylekit.top/styles/holographic/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/holographic.ts) |
 | [Metal FX Chromatic](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=metal-fx-chromatic) | Iridescent metal interface | Chromatic reflections, polished bevels and spectral highlights | Music, fashion and futuristic launches | Not yet listed | [Better Design](https://github.com/marvkr/better-design/tree/main/components/metal-fx-chromatic) |
 
+<a id="style-diesel"></a>
+
+### [Dieselpunk](https://starvingarc.github.io/agent-ui-atlas/?family=diesel)
+
+Riveted chassis, dark metal and brass dials combine machinery with speculative controls.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Dieselpunk](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=diesel-interface) | Diesel punk | Riveted chassis, dark metal and brass dials combine machinery with speculative controls | Machine simulations and vehicle displays | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#diesel) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Dieselpunk) |
+
+<a id="style-atomic"></a>
+
+### [Atomic Age design](https://starvingarc.github.io/agent-ui-atlas/?family=atomic)
+
+Orbital ellipses, starbursts and tapered forms suggest optimistic space travel.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Atomic Age design](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=atomic-interface) | Atomic modern, Googie | Orbital ellipses, starbursts and tapered forms suggest optimistic space travel | Science exhibits and playful dashboards | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#atomic) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Atomic_Age_(design)) |
+
 <a id="group-atmosphere"></a>
 
 ## Light & atmosphere
@@ -1994,6 +2580,8 @@ Liquid silhouettes, continuous curves and soft blending suggest flow.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [Fluid Matter](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fluid-matter) | liquid design | Viscous overlapping droplets surround a pulsing sound meter | Voice tools and audio visualizers | Not yet listed | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L908) |
+| [Osaka Aquarium Kaiyukan](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kaiyukan) | Aquarium guide | Deep ocean gradients and oversized asymmetric corner radii | Aquarium visits and exhibit guides | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kaiyukan/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kaiyukan/DESIGN.md) |
+| [Pipecat Voice UI Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pipecat-ui) | Voice UI kit | An overlay transcript sits above device, mute and sharing controls | Combining a live call with readable text | Not yet listed | [pipecat-ai/voice-ui-kit](https://github.com/pipecat-ai/voice-ui-kit) |
 
 <a id="style-cinema"></a>
 
@@ -2047,6 +2635,7 @@ Broad transitions between colors give flat fields depth.
 | [HALEKULANI OKINAWA](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=halekulani-okinawa) | Hotel & Resort | Web, #5ea4bf | Travel and hospitality | [UI specimen](https://kzhrknt.github.io/awesome-design-md-jp/design-md/halekulani-okinawa/preview.html) (Showcase) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/halekulani-okinawa/DESIGN.md) |
 | [Mesh Gradient](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mesh-gradient) | gradient mesh | Multiple color anchors blend across the canvas behind a pale input | Creative assistants and product onboarding | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/gradients/style.md) |
 | [Modern Gradient](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=modern-gradient) | Contemporary soft-gradient product UI | Smooth color fields, clean cards, friendly type and polished depth | SaaS, mobile products, onboarding and modern brand sites | [StyleKit showcase](https://www.stylekit.top/styles/modern-gradient/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/modern-gradient.ts) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/gradient) |
+| [nivo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nivo) | React data visualization | Ribbons connect categories along a shared circular boundary | Comparing flows between groups | [Chord diagram example](https://nivo.rocks/chord/) (Showcase) | [Component docs](https://nivo.rocks/components/) |
 | [Renault](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=renault) | Aurora-gradient zero-radius | Vivid aurora gradients, sharp zero-radius controls, bold type | Automotive and expressive product campaigns | [Design sample](https://getdesign.md/design-md/renault/preview.html) (Showcase) | [Renault DESIGN.md](https://getdesign.md/renault/design-md) |
 | [Roku](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=roku) | Ten-foot streaming interface | Large focus states, horizontal media rails and remote-first navigation | TV apps, media browsing and living-room experiences | Not yet listed | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/roku) |
 | [Shader Gradient](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shader-gradient) | Realtime fluid color field | GPU gradients, luminous noise and smoothly evolving organic color | AI launches, music and expressive hero sections | [StyleKit showcase](https://www.stylekit.top/styles/shader-gradient/showcase) (Showcase) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/shader-gradient.ts) |
@@ -2064,6 +2653,8 @@ Overlapping blurred light blooms create soft luminous fields.
 | [Atmospheric Haze](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smoke-ui) | smoke effect | Soft overlapping wisps trace the edge of a voice indicator | Audio tools and voice sessions | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/smoke/style.md) |
 | [Aurora Glass](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aurora-glass) | aurora glass | Violet and mint light blooms underneath a frosted composer | Chat assistants and creative tools | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/auroraGlass/style.md) |
 | [Aurora UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aurora-ui) | Luminous mesh-gradient UI | Flowing cyan-magenta gradients, atmospheric depth and slow color morphing | SaaS heroes, music, lifestyle and premium creative products | [StyleKit showcase](https://www.stylekit.top/styles/neon-gradient/showcase) (Showcase) | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/neon-gradient.ts) |
+| [LiveKit Agent Starter](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agents-starter) | LiveKit voice starter | An audio visualization shares the stage with the transcript and compact call controls | Prototyping a voice assistant with visible turn changes | Not yet listed | [livekit-examples/agent-starter-react](https://github.com/livekit-examples/agent-starter-react) |
+| [OpenAI Realtime Agents](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=voice-agent-openai) | Realtime handoffs | Guardrail indicators punctuate the transcript while events remain inspectable | Explaining an interrupted voice turn | Not yet listed | [openai/openai-realtime-agents](https://github.com/openai/openai-realtime-agents) |
 
 <a id="style-liminal"></a>
 
@@ -2074,6 +2665,76 @@ Empty passageways and repeated structures create uneasy stillness.
 | Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
 |---|---|---|---|---|---|
 | [Liminal Space](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=liminal-space) | liminal space | Repeating doorways recede into a dim vanishing point | Exhibition entrances and narrative sites | Not yet listed | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/liminalSpace/style.md) |
+
+<a id="style-infrared"></a>
+
+### [False-color infrared](https://starvingarc.github.io/agent-ui-atlas/?family=infrared)
+
+Rose foliage and cool cyan shadows invert a familiar landscape palette.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [False-color infrared](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=infrared-interface) | Aerochrome, infrared photo | Rose foliage and cool cyan shadows invert a familiar landscape palette | Photography tools and landscape archives | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#infrared) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Infrared_photography) |
+
+<a id="style-chiaroscuro"></a>
+
+### [Chiaroscuro](https://starvingarc.github.io/agent-ui-atlas/?family=chiaroscuro)
+
+Directional light models a small subject against broad, deep shadow.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Chiaroscuro](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chiaroscuro-interface) | Tenebrism, light and shade | Directional light models a small subject against broad, deep shadow | Museum narratives and dramatic reading | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#chiaroscuro) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Chiaroscuro) |
+
+<a id="style-high-key"></a>
+
+### [High-key lighting](https://starvingarc.github.io/agent-ui-atlas/?family=high-key)
+
+Pale illuminated surfaces and soft shadows keep most of the frame near white.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [High-key lighting](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=high-key-interface) | High key, bright studio | Pale illuminated surfaces and soft shadows keep most of the frame near white | Studio collections and bright reading apps | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#high-key) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/High-key_lighting) |
+
+<a id="style-marbling"></a>
+
+### [Paper marbling](https://starvingarc.github.io/agent-ui-atlas/?family=marbling)
+
+Thin swirling veins fold several colors into an irregular sheet.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Paper marbling](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=marbling-interface) | Ebru, Suminagashi | Thin swirling veins fold several colors into an irregular sheet | Book covers and audio collections | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#marbling) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Paper_marbling) |
+
+<a id="style-photogram"></a>
+
+### [Photogram](https://starvingarc.github.io/agent-ui-atlas/?family=photogram)
+
+Soft negative silhouettes record the outlines of objects against a dark field.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Photogram](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=photogram-interface) | Rayograph, camera-less photography | Soft negative silhouettes record the outlines of objects against a dark field | Photography exhibitions and artist profiles | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#photogram) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Photogram) |
+
+<a id="style-aerography"></a>
+
+### [Airbrush illustration](https://starvingarc.github.io/agent-ui-atlas/?family=aerography)
+
+Sprayed highlights and diffuse shadows give soft color fields a rounded volume.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Airbrush illustration](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aerography-interface) | Aerography, airbrushed | Sprayed highlights and diffuse shadows give soft color fields a rounded volume | Personalization and creative utilities | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#aerography) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Airbrush) |
+
+<a id="style-neon-sign"></a>
+
+### [Neon signage](https://starvingarc.github.io/agent-ui-atlas/?family=neon-sign)
+
+Bright hot cores and layered halos outline tube-like signs on dark walls.
+
+| Example | Alias | Visual cues | Best for | Preview / Try | Agent resources |
+|---|---|---|---|---|---|
+| [Neon signage](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neon-sign-interface) | Neon tube, neon light | Bright hot cores and layered halos outline tube-like signs on dark walls | Nightlife guides and live audio | Not yet listed | [Interface guide](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#neon-sign) · [Wikipedia · Visual context](https://en.wikipedia.org/wiki/Neon_sign) |
 
 <a id="image-layers"></a>
 

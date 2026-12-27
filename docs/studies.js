@@ -39,6 +39,479 @@ const ink = '#141414',
   paper = '#f6f3eb',
   white = '#fff'
 export const studies = {
+  // These short, bilingual scenes illustrate a task in context. Individual
+  // controls can still be isolated with the component picker.
+  'codex-workspace': (t) =>
+    background('#fafaf9') +
+    rect(0, 0, 270, 500, '#f0f0ee') +
+    text(31, 56, t('Review changes', '审查更改'), 26, ink, 690) +
+    text(31, 104, t('2 files changed', '2 个文件有改动'), 19, '#737373') +
+    rect(16, 132, 238, 54, white, 13) +
+    text(35, 166, 'App.tsx', 21, ink, 570, mono) +
+    text(35, 228, 'theme.css', 21, '#585a58', 500, mono) +
+    line('M270 0V500M270 89H900', '#e0e1de', 2) +
+    text(307, 55, 'src / App.tsx', 23, ink, 600, mono) +
+    text(756, 55, '+2', 22, '#12854a', 630, mono) +
+    text(812, 55, '−1', 22, '#ac4247', 630, mono) +
+    rect(291, 162, 589, 49, '#fce7e8', 5) +
+    rect(291, 214, 589, 102, '#e1f5e8', 5) +
+    [
+      '  function Menu() {',
+      '−   const open = true',
+      '+   const [open, setOpen] =',
+      '+     useState(false)',
+      '  }',
+    ]
+      .map(
+        (s, i) =>
+          text(309, 145 + i * 52, String(12 + i), 19, '#8b8d8d', 450, mono) +
+          text(
+            363,
+            145 + i * 52,
+            s,
+            23,
+            i === 1 ? '#95292f' : i === 2 || i === 3 ? '#0e6635' : ink,
+            500,
+            mono,
+            'xml:space="preserve"',
+          ),
+      )
+      .join('') +
+    disk(44, 436, 12, '#217962') +
+    line('M38 436l5 5 8-10', white, 2.5) +
+    text(67, 444, t('Tests passed', '测试通过'), 21, '#217962', 610) +
+    line('M270 390H900', '#e0e1de') +
+    text(532, 450, t('Undo', '撤销'), 22, ink) +
+    pill(644, 407, 217, 65, t('Keep changes', '保留更改'), ink, white, 23, 18),
+  'agents-starter': (t) =>
+    gradient('sky', ['#e9f1fc', '#eeeaff', '#ffe6dc'], 80) +
+    background('url(#sky)') +
+    glow('veil', 448, 164, 348, '#fcffff') +
+    text(37, 53, t('Voice session', '语音会话'), 24, '#242339', 650) +
+    disk(758, 45, 8, '#345ae4') +
+    text(781, 53, '01:24', 22, '#333051', 530, mono) +
+    gradient('ball', ['#6959ef', '#1d4be7', '#39c8fc', '#f9ffd3', '#ff908b'], 67) +
+    disk(450, 169, 116, 'url(#ball)') +
+    glow('light', 412, 119, 112, '#fff') +
+    times(21, (i) => {
+      const off = i * 6
+      return path(
+        'M' +
+          (346 + off / 2) +
+          ' ' +
+          (176 + off * 0.7) +
+          ' Q468 ' +
+          (28 + off * 2) +
+          ' ' +
+          (561 - off * 0.36) +
+          ' ' +
+          (140 + off),
+        'none',
+        stroke('#ffffff6b', 1.8),
+      )
+    }) +
+    center(
+      450,
+      334,
+      t('“Can you read the next paragraph?”', '“能帮我读一下下一段吗？”'),
+      28,
+      '#24233f',
+      580,
+    ) +
+    rect(262, 376, 376, 90, '#ffffffce', 45, stroke(white, 2)) +
+    disk(313, 421, 33, '#e0e3fc') +
+    rect(307, 401, 12, 25, '#343669', 6) +
+    line('M301 414v5a12 12 0 0 0 24 0v-5M313 431v9m-9 0h18', '#343669', 3) +
+    wave(367, 421, 21, '#675ad1', 8) +
+    disk(586, 421, 33, '#dd3c50') +
+    path('M567 428v-9q20-17 38 0v9h-10l-3-7h-12l-3 7Z', white),
+  ragflow: (t) => {
+    const node = (x, y, w, step, title, subtitle) =>
+      rect(x, y, w, 127, '#133765', 12, stroke('#99c9ff', 2)) +
+      rect(x + 17, y + 18, 33, 33, '#9acaff', 6) +
+      center(x + 33, y + 42, step, 19, '#0a2245', 660, mono) +
+      text(x + 61, y + 43, title, 22, white, 630) +
+      line('M' + x + ' ' + (y + 68) + 'h' + w, '#42689a', 1.5) +
+      text(x + 17, y + 105, subtitle, 19, '#c2d9f5', 480, mono)
+    return (
+      background('#0b2447') +
+      '<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.45" fill="#406180"/></pattern></defs>' +
+      background('url(#grid)') +
+      text(33, 56, t('Knowledge retrieval', '知识检索'), 27, white, 650) +
+      pill(726, 22, 140, 48, t('▷   Run', '▷   运行'), '#c6f8dd', '#0b3342', 21, 11) +
+      line(
+        'M246 274H327M554 274C609 274 599 167 653 167M554 274C609 274 599 382 653 382',
+        '#9acfff',
+        4,
+      ) +
+      node(29, 211, 216, '1', t('Retrieve', '检索'), 'terms → 8') +
+      node(324, 211, 226, '2', t('Branch', '条件分支'), 'score ≥ 0.7') +
+      node(651, 103, 219, '3', t('Answer', '回答'), 'top_k = 3') +
+      node(651, 318, 219, '4', t('Retry', '重试'), 'n = 1 / 2') +
+      text(552, 179, t('Yes', '是'), 22, '#abfbd8', 600) +
+      text(557, 385, t('No', '否'), 22, '#ffbdac', 600) +
+      [
+        [245, 274],
+        [324, 274],
+        [550, 274],
+        [651, 167],
+        [651, 382],
+      ]
+        .map(([x, y]) => disk(x, y, 8, '#b2dfff', stroke('#0b2447', 3)))
+        .join('') +
+      text(35, 463, '−     100%     +', 21, white, 520, mono)
+    )
+  },
+  'gpt-researcher': (t) =>
+    background('#f7f3e9') +
+    text(41, 54, t('RESEARCH BRIEF', '研究简报'), 19, ink, 650, sans, 'letter-spacing="3"') +
+    text(716, 54, '04    /    08', 20, ink, 500, mono) +
+    line('M40 75H860', ink, 2) +
+    text(38, 148, t('Butterflies in the city', '城市里的蝴蝶'), 57, '#24382b', 500, serif) +
+    text(
+      42,
+      197,
+      t('Which plants attract butterflies in cities?', '哪些植物会吸引城市里的蝴蝶？'),
+      25,
+      ink,
+      450,
+      serif,
+    ) +
+    art('field-guide-infographic', 42, 225, 336, 222) +
+    text(416, 248, t('Selected sources', '已选来源'), 24, '#28462c', 680) +
+    [t('Field observations', '实地观察笔记'), t('Plant survey', '城市植物调查')]
+      .map(
+        (title, i) =>
+          line('M416 ' + (268 + 61 * i) + 'H855', '#bbb7a7', 1.5) +
+          text(417, 307 + 61 * i, '0' + (i + 1), 18, '#716d60', 480, mono) +
+          text(469, 307 + 61 * i, title, 23, ink, 520, serif) +
+          text(824, 305 + 61 * i, '↗', 24, ink),
+      )
+      .join('') +
+    pill(416, 396, 234, 57, t('Review outline', '审阅提纲'), '#244a36', white, 21, 6) +
+    text(684, 432, t('Edit scope', '调整范围'), 21, ink, 500),
+  'claude-code': (t) =>
+    background('#191916') +
+    text(36, 54, '✳', 39, '#f79062', 690) +
+    text(92, 54, t('Coding session', '编程会话'), 27, '#ffe2c9', 620, mono) +
+    text(667, 53, '~/studio', 22, '#bab6a7', 480, mono) +
+    line('M35 83H863', '#524c46', 2) +
+    text(36, 134, '❯ /rewind', 28, '#e9e3d7', 520, mono) +
+    text(37, 194, t('Choose a checkpoint', '选择一个检查点'), 27, '#e59c79', 590, mono) +
+    rect(33, 215, 831, 58, '#47342a', 6) +
+    [
+      t('Before editing the sidebar', '修改侧栏之前'),
+      t('Updated navigation styles', '更新导航样式'),
+      t('Current state', '当前状态'),
+    ]
+      .map(
+        (s, i) =>
+          text(
+            52,
+            253 + i * 58,
+            i === 0 ? '❯  10:12' : i === 1 ? '   10:18' : '   10:24',
+            22,
+            i === 0 ? '#ffb68c' : '#b7b6ab',
+            480,
+            mono,
+            'xml:space="preserve"',
+          ) + text(213, 253 + i * 58, s, 23, i === 0 ? '#ffe9d8' : '#dcd9cc', 510, mono),
+      )
+      .join('') +
+    line('M35 405H863', '#524c46', 2) +
+    text(
+      38,
+      457,
+      t('↑ ↓ Select      ↵ Continue      Esc Cancel', '↑ ↓ 选择      ↵ 继续      Esc 取消'),
+      21,
+      '#d6cbc0',
+      460,
+      mono,
+      'xml:space="preserve"',
+    ),
+  'browser-use-ui': (t) =>
+    background('#f3f5f9') +
+    rect(0, 0, 304, 500, white) +
+    text(31, 59, t('Browser task', '浏览器任务'), 28, '#101727', 660) +
+    pill(31, 86, 155, 41, t('●   Running', '●   执行中'), '#e8f3ff', '#125ec0', 18, 13) +
+    line('M53 184V325', '#c9d2de', 3) +
+    [t('Open catalog', '打开目录'), t('Find studios', '查找工作室'), t('Read details', '查看详情')]
+      .map(
+        (s, i) =>
+          disk(53, 182 + i * 72, 17, i === 2 ? '#156cdf' : '#e2f3e9') +
+          (i === 2
+            ? disk(53, 326, 6, white)
+            : line('M46 ' + (182 + i * 72) + 'l5 5 10-11', '#19824a', 3)) +
+          text(85, 190 + i * 72, s, 22, '#202c42', 530),
+      )
+      .join('') +
+    pill(31, 405, 240, 58, t('Ⅱ    Pause agent', 'Ⅱ    暂停智能体'), '#182138', white, 21, 13) +
+    rect(334, 43, 536, 410, white, 15, stroke('#d4dae3', 2)) +
+    disk(361, 71, 5, '#9ba5b1') +
+    disk(379, 71, 5, '#9ba5b1') +
+    disk(397, 71, 5, '#9ba5b1') +
+    rect(431, 57, 406, 30, '#edf0f4', 15) +
+    center(626, 79, 'studio.example', 17, '#586376', 460, mono) +
+    art('architecture-and-interior-visualization', 352, 105, 501, 230) +
+    text(357, 387, t('Garden studio', '花园工作室'), 33, ink, 500, serif) +
+    text(357, 421, t('Architecture     /     Kyoto', '建筑     /     京都'), 18, '#656565') +
+    rect(745, 360, 107, 57, '#ddecff', 9, stroke('#246bf0', 3)) +
+    center(798, 396, t('View', '查看'), 21, '#1355d1', 650) +
+    path('M814 396l9 34 7-10 10 12 6-5-10-12 11-4Z', '#1255d1', stroke(white, 2)),
+  'google-adk': (t) =>
+    background('#151923') +
+    text(37, 53, t('Execution trace', '执行追踪'), 27, '#f6f8ff', 650) +
+    text(627, 51, t('5 spans', '5 个追踪段'), 20, '#adb8d3', 450, mono) +
+    text(778, 51, '1.8s', 23, '#99c1ff', 630, mono) +
+    line('M32 81H865', '#444c5c', 2) +
+    times(
+      4,
+      (i) =>
+        text(320 + i * 150, 125, ['0 ms', '500', '1000', '1500'][i], 18, '#a8b3ca', 500, mono) +
+        line('M' + (320 + i * 150) + ' 141v242', '#31384a', 1.7),
+    ) +
+    ['agent.run', 'plan', 'search', 'rank', 'respond']
+      .map(
+        (s, i) =>
+          text(i ? 74 : 37, 176 + i * 49, s, 21, '#ebf1fe', 530, mono) +
+          rect(
+            320 + [0, 8, 101, 318, 375][i],
+            155 + i * 49,
+            [540, 90, 213, 55, 165][i],
+            23,
+            ['#86a6fa', '#b89df5', '#4fe2bb', '#f8bd68', '#b699ff'][i],
+            6,
+          ),
+      )
+      .join('') +
+    line('M46 200v165m0-147h15m-15 49h15m-15 49h15m-15 49h15', '#778297', 2) +
+    rect(31, 405, 832, 66, '#223934', 10) +
+    disk(59, 437, 8, '#4fe2bb') +
+    text(83, 446, 'search', 23, '#96f5db', 600, mono) +
+    text(228, 445, t('3 results', '3 个结果'), 21, '#cbecdf') +
+    text(722, 445, '710 ms', 21, '#cbe5dc', 500, mono),
+  'genui-flutter': (t) =>
+    background('#ece5fa') +
+    rect(150, 24, 600, 452, '#fffbff', 35) +
+    pill(
+      379,
+      48,
+      337,
+      51,
+      t('Plan a museum visit', '帮我预约参观博物馆'),
+      '#eadfff',
+      '#382452',
+      21,
+    ) +
+    text(188, 152, t('Choose your visit', '选择参观时间'), 32, '#241f34', 660) +
+    text(188, 197, t('Friday, 6 June', '6 月 6 日，星期五'), 21, '#524867', 480) +
+    ['10:00', '13:30', '16:00']
+      .map((s, i) =>
+        pill(
+          186 + i * 181,
+          222,
+          163,
+          57,
+          (i === 1 ? '✓  ' : '') + s,
+          i === 1 ? '#6944ad' : '#eee8f7',
+          i === 1 ? white : '#3d315b',
+          22,
+          17,
+        ),
+      )
+      .join('') +
+    text(188, 341, t('Visitors', '参观人数'), 23, '#352944', 560) +
+    pill(520, 305, 51, 51, '−', '#e5dbf4', '#563586', 24) +
+    center(615, 341, '2', 25, '#352944', 620) +
+    pill(657, 305, 51, 51, '+', '#e5dbf4', '#563586', 24) +
+    pill(186, 385, 525, 59, t('Check availability', '查询余票'), '#6341a3', white, 22),
+  'langchain-inbox': (t) =>
+    background('#fafafb') +
+    text(34, 55, t('Review inbox', '待审核收件箱'), 30, ink, 680) +
+    pill(741, 23, 125, 45, t('3 open', '3 项待办'), '#e5ecfe', '#164da7', 20, 11) +
+    line('M0 84H900M329 84V500', '#dfdfe1', 1.8) +
+    [t('Send draft', '发送草稿'), t('Edit a file', '编辑文件'), t('Book a room', '预订会议室')]
+      .map(
+        (label, i) =>
+          rect(20, 108 + 120 * i, 288, 102, i === 0 ? '#e6edfc' : '#fff', 15) +
+          disk(45, 142 + i * 120, 6, i === 0 ? '#215ad6' : '#d39728') +
+          text(62, 150 + 120 * i, label, 24, ink, 610) +
+          text(62, 184 + 120 * i, 'run  0' + (8 - i), 19, '#656671', 500, mono),
+      )
+      .join('') +
+    text(364, 146, t('Send the draft?', '确认发送草稿？'), 32, ink, 690) +
+    text(364, 191, t('This action needs your approval.', '此操作需要你授权。'), 21, '#52575b') +
+    rect(364, 225, 494, 124, white, 14, stroke('#d7d7dc', 2)) +
+    text(385, 267, t('To    team@example.org', '收件人    team@example.org'), 21, '#4a4a51') +
+    text(385, 314, t('Subject    Updated schedule', '主题    更新后的日程'), 22, ink, 540) +
+    text(373, 434, t('Reject', '拒绝'), 23, '#ad2c3d', 590) +
+    text(546, 434, t('Edit', '修改'), 23, ink, 580) +
+    pill(659, 393, 198, 64, t('Approve', '批准'), ink, white, 23, 15),
+  'open-artifacts': (t) =>
+    background('#eaeae7') +
+    rect(339, 24, 536, 454, white, 14) +
+    text(31, 68, t('Writing assistant', '写作助手'), 27, ink, 660) +
+    rect(45, 110, 267, 56, '#d7d9ef', 21) +
+    center(178, 146, t('Shorten the intro.', '精简一下导语。'), 22, '#26293e') +
+    text(31, 218, t('Here is a shorter draft.', '这是精简后的版本。'), 21, ink) +
+    text(31, 253, t('I kept the last line.', '我保留了最后一句。'), 21, ink) +
+    rect(26, 355, 287, 99, white, 20) +
+    text(48, 397, t('Ask for an edit…', '输入修改建议…'), 21, '#747474') +
+    disk(275, 422, 22, ink) +
+    center(275, 430, '↑', 24, white, 650) +
+    text(373, 67, t('Document', '文稿'), 20, ink, 600) +
+    text(706, 67, '‹    2 / 3    ›', 19, '#656565', 540, mono, 'xml:space="preserve"') +
+    line('M339 88H875', '#e6e6e3', 2) +
+    text(382, 153, t('An open window', '一扇敞开的窗'), 46, '#20211d', 500, serif) +
+    rect(381, 182, 428, 36, '#ffeca8', 3) +
+    text(
+      385,
+      208,
+      t('The last of the rain had passed.', '最后一阵雨已经过去了。'),
+      25,
+      ink,
+      490,
+      serif,
+    ) +
+    text(
+      385,
+      253,
+      t('Above the roofs, the sky cleared.', '屋顶上方，天空渐渐放晴。'),
+      25,
+      ink,
+      490,
+      serif,
+    ) +
+    art('ink-chinese-style', 385, 287, 447, 152),
+  'voice-agent-openai': (t) =>
+    background('#15132d') +
+    glow('rose', 650, 36, 403, '#66318a') +
+    glow('wave', 210, 477, 387, '#102797') +
+    text(39, 58, t('Live transcript', '实时转写'), 28, white, 640) +
+    wave(710, 45, 17, '#efc9ff', 8) +
+    line('M40 91H857', '#ffffff48', 2) +
+    text(41, 145, '00:12', 20, '#c2bdde', 540, mono) +
+    text(166, 145, t('I need to change a booking.', '我需要修改一笔预约。'), 25, white) +
+    text(41, 209, '00:13', 20, '#c2bdde', 540, mono) +
+    text(
+      166,
+      209,
+      t('I’ll transfer you to reservations.', '我为你转接到预约服务。'),
+      25,
+      '#d4e3ff',
+    ) +
+    rect(161, 252, 695, 117, '#ffffff12', 21, stroke('#ffffff55', 2)) +
+    text(186, 293, t('Handoff', '智能体交接'), 21, '#c6c3e6', 560) +
+    text(186, 339, t('Reception   →   Reservations', '接待助手   →   预约助手'), 26, white, 600) +
+    disk(802, 310, 23, '#91f0d7') +
+    line('M790 311l8 8 16-18', '#15132d', 4) +
+    pill(161, 405, 229, 60, t('View events', '查看事件'), '#ffffff21', white, 21) +
+    pill(674, 405, 183, 60, t('End call', '结束通话'), '#fdb0c4', '#411521', 21),
+  'mcp-inspector': (t) =>
+    background('#12171d') +
+    rect(0, 0, 900, 77, '#1b212a') +
+    [t('Tools', '工具'), t('Resources', '资源'), t('Prompts', '提示词')]
+      .map((s, i) => text([34, 152, 310][i], 48, s, 22, i === 2 ? '#77c4f6' : '#b8beca', 610))
+      .join('') +
+    line('M301 75H412', '#77c4f6', 4) +
+    disk(712, 40, 7, '#56e6bc') +
+    text(730, 48, t('Connected', '已连接'), 21, '#9fefda') +
+    text(35, 132, 'summarize', 29, white, 580, mono) +
+    text(37, 184, t('Document', '文档'), 20, '#b4bccc') +
+    rect(35, 202, 405, 124, '#0b0f14', 10, stroke('#617489', 2)) +
+    text(53, 244, 'field-notes.md', 22, '#81dade', 500, mono) +
+    text(53, 286, t('Focus on key decisions.', '重点梳理关键决策。'), 20, '#e5ebf7', 460, mono) +
+    pill(35, 370, 224, 63, t('Get prompt', '获取提示词'), '#94cdff', '#101522', 23, 10) +
+    line('M478 77V500', '#3a414e', 2) +
+    text(511, 131, t('Request history', '请求历史'), 24, white, 630) +
+    ['prompts/get', 'prompts/list', 'tools/list']
+      .map(
+        (s, i) =>
+          line('M510 ' + (162 + i * 93) + 'H863', '#37404e', 2) +
+          disk(524, 194 + i * 93, 6, '#62d5a8') +
+          text(543, 201 + i * 93, s, 21, '#e6f0ff', 520, mono) +
+          text(544, 230 + i * 93, [42, 19, 18][i] + ' ms', 18, '#a3afbf', 460, mono),
+      )
+      .join(''),
+  comfyui: (t) =>
+    background('#212325') +
+    '<defs><pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0h22" fill="none" stroke="#34383b" stroke-width="2"/></pattern></defs>' +
+    rect(0, 0, 565, 500, 'url(#mesh)') +
+    line('M186 128C258 128 196 236 292 236', '#f2ba73', 5) +
+    line('M186 357C272 357 218 267 292 267', '#a58ce5', 5) +
+    [t('Prompt', '提示词'), t('Model', '模型')]
+      .map(
+        (s, i) =>
+          rect(24, 73 + 229 * i, 167, 113, '#3a3e43', 9, stroke('#686e77', 2)) +
+          text(42, 112 + i * 229, s, 22, white, 600) +
+          text(
+            42,
+            154 + i * 229,
+            i ? 'Studio V2' : t('Low poly', '低多边形'),
+            19,
+            '#d2d7df',
+            470,
+            mono,
+          ) +
+          disk(191, 128 + i * 229, 8, i ? '#a58ce5' : '#f2ba73'),
+      )
+      .join('') +
+    rect(276, 105, 263, 280, '#383c41', 9, stroke('#69717b', 2)) +
+    text(296, 145, t('Preview', '预览'), 23, white, 580) +
+    art('low-poly-illustration', 292, 170, 231, 199) +
+    disk(276, 236, 8, '#f2ba73') +
+    disk(276, 267, 8, '#a58ce5') +
+    rect(566, 0, 334, 500, '#17191c') +
+    text(594, 57, t('Assistant', '工作流助手'), 26, white, 670) +
+    rect(594, 96, 279, 64, '#282c32', 10) +
+    text(613, 136, t('Image tools     ⌄', '图像工具     ⌄'), 22, '#e2e5f3', 560) +
+    text(594, 234, t('Run this workflow?', '运行这个工作流？'), 24, white, 610) +
+    text(594, 276, t('1 image  ·  1024 × 1024', '1 张图  ·  1024 × 1024'), 20, '#b3b9c5') +
+    pill(594, 325, 278, 64, t('▷  Run once', '▷  运行一次'), '#f6c16b', '#171b24', 23, 10) +
+    center(733, 442, t('Cancel', '取消'), 21, '#d4d4d5'),
+  'open-notebook': (t) =>
+    background('#fcf9f1') +
+    text(32, 61, t('Garden notebook', '花园笔记'), 37, '#28362a', 520, serif) +
+    text(719, 56, t('3 sources', '3 份资料'), 22, '#4c5a3c', 530) +
+    line('M31 88H868M258 88V472M688 88V472', '#c8c6b6', 2) +
+    text(31, 141, t('Sources', '资料来源'), 23, '#343a2c', 650) +
+    [t('Field guide', '田野指南'), t('Plant list', '植物名录'), t('Journal', '观察日志')]
+      .map(
+        (s, i) =>
+          rect(32, 177 + 62 * i, 26, 26, '#516441', 5) +
+          line('M38 ' + (189 + 62 * i) + 'l6 6 9-12', white, 3) +
+          text(75, 199 + 62 * i, s, 21, '#34382b', 520, serif),
+      )
+      .join('') +
+    text(
+      288,
+      142,
+      t('Which plants bloom first?', '哪些植物最早开花？'),
+      27,
+      '#2c3329',
+      640,
+      serif,
+    ) +
+    text(
+      288,
+      210,
+      t('In this garden, crocuses open', '在这座花园里，番红花'),
+      23,
+      '#3f4b35',
+      460,
+      serif,
+    ) +
+    text(288, 246, t('before the tulips.', '比郁金香更早开放。'), 23, '#3f4b35', 460, serif) +
+    pill(290, 275, 96, 42, t('[1]  p. 8', '[1]  第 8 页'), '#e0ead6', '#2b4919', 17, 8) +
+    pill(398, 275, 103, 42, t('[3]  p. 12', '[3]  第 12 页'), '#e0ead6', '#2b4919', 17, 8) +
+    rect(284, 380, 375, 74, white, 17, stroke('#d6d3c5', 2)) +
+    text(303, 426, t('Ask a question…', '接着问…'), 21, '#656754') +
+    disk(621, 417, 24, '#405131') +
+    center(621, 425, '↑', 23, white, 600) +
+    text(714, 142, t('Sessions', '会话'), 22, '#34382b', 640) +
+    rect(706, 167, 169, 56, '#e9e4d5', 10) +
+    text(721, 202, t('Spring', '春季花期'), 21, '#2d3227', 530, serif) +
+    text(721, 262, t('Pollinators', '授粉昆虫'), 21, '#535143', 510, serif),
   'kenya-hara-white-gallery': () =>
     background('#fdfdfb') +
     text(46, 56, '余 白', 28, '#292924', 460, serif) +
@@ -842,12 +1315,12 @@ export const studies = {
     pill(546, 374, 165, 58, 'Invite', '#6e56cf', white, 23, 10),
 }
 
-export function drawStudy(id, detail) {
+export function drawStudy(id, detail, lang = 'en') {
   const scene = studies[id]
   if (!scene) return ''
   // A preview can also be open in a dialog. Keep SVG references local.
   const prefix = (detail ? 'detail-' : 'card-') + id + '-'
-  const body = scene()
+  const body = scene((en, zh) => (lang === 'zh' ? zh : en))
     .replaceAll('id="', 'id="' + prefix)
     .replaceAll('url(#', 'url(#' + prefix)
   return `<svg viewBox="0 0 900 500" class="scene" width="900" height="500">${body}</svg>`

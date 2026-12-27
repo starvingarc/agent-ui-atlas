@@ -172,16 +172,86 @@ test('recognized phrases convert to tags losslessly, preserving the difference b
   assert.deepEqual(sorted('留白'), sorted('', 'trait=space'))
 })
 
+test('agent scenes keep their role in both languages and can show their linked controls', () => {
+  const samples = {
+    'agents-starter': 'orb',
+    'browser-use-ui': 'browser',
+    'claude-code': 'checkpoint',
+    'codex-workspace': 'review',
+    comfyui: 'skill',
+    'genui-flutter': 'generated',
+    'google-adk': 'trace',
+    'gpt-researcher': 'sources',
+    'langchain-inbox': 'inbox',
+    'mcp-inspector': 'prompt-editor',
+    'open-artifacts': 'artifacts',
+    'open-notebook': 'citations',
+    ragflow: 'conditions',
+    'voice-agent-openai': 'handoff',
+  }
+  for (const [id, control] of Object.entries(samples)) {
+    const entry = byId.get(id)
+    assert.ok(entry.agent_ui && entry.component_links[control], id)
+    const zh = specimen(entry, true, '', 'zh')
+    const en = specimen(entry, true, '', 'en')
+    assert.match(zh, /class="scene"/)
+    assert.match(zh, /[\u3400-\u9fff]/)
+    assert.doesNotMatch(en, /[\u3400-\u9fff]/)
+    assert.ok(specimen(entry, true, control).includes('data-pattern="' + control + '"'), control)
+  }
+})
+
+test('geometry and scrolling can be filtered independently', () => {
+  assert.ok(ids('HStack').includes('metro-interface'))
+  assert.ok(!ids('横向滚动').includes('metro-interface'))
+  assert.ok(ids('横向滚动').includes('horizontal-gallery'))
+  assert.ok(ids('直角').includes('stijl-interface'))
+  assert.ok(!ids('硬边投影').includes('stijl-interface'))
+  assert.ok(ids('硬边投影').includes('concrete-interface'))
+})
+
 test('each component can narrow results to records with its own upstream link', () => {
   for (const id of Object.keys(catalog.components)) {
     const { matches, counts } = lookup.search('', filters('component=' + id), '', true)
     const expected = catalog.styles.filter((a) => a.component_links?.[id])
     assert.ok(expected.length, id)
+    assert.equal(lookup.sourceCounts[id], expected.length, id)
     assert.equal(counts.component[id], expected.length, id)
     assert.deepEqual(matches.map((a) => a.id).sort(), expected.map((a) => a.id).sort(), id)
   }
   const { matches } = lookup.search('', filters('component=model,workflow'), '', true)
-  assert.deepEqual(matches.map((a) => a.id).sort(), ['ai-elements', 'shadcn-io-ai'])
+  const expected = catalog.styles.filter(
+    (a) => a.component_links?.model || a.component_links?.workflow,
+  )
+  const found = matches.map((a) => a.id)
+  for (const id of ['ai-elements', 'shadcn-io-ai', 'chatkit', 'flowise'])
+    assert.ok(found.includes(id), id)
+  assert.deepEqual(found.sort(), expected.map((a) => a.id).sort())
+})
+
+test('component groups partition the index and bilingual aliases find their own study', () => {
+  const all = Object.keys(catalog.components)
+  const group = (q, key = '') => lookup.directory(q, key, 'component').map(([id]) => id)
+  assert.deepEqual(group(''), all)
+  const grouped = Object.keys(catalog.component_groups).flatMap((g) => group('', g))
+  assert.deepEqual(grouped.sort(), [...all].sort())
+  for (const [id, item] of Object.entries(catalog.components)) {
+    for (const q of [item.en, item.zh, ...item.aliases]) {
+      assert.ok(group(q, item.group).includes(id), q + ' → ' + id)
+    }
+    assert.ok(byId.has(catalog.families[item.family].example), id)
+  }
+  for (const [q, id] of [
+    ['思考链', 'chain'],
+    ['tool call', 'tools'],
+    ['flow node', 'node'],
+    ['MCP', 'connector'],
+    ['分裂按钮', 'split-button'],
+    ['动态岛', 'island'],
+  ])
+    assert.ok(group(q).includes(id), q)
+  assert.deepEqual(group('分裂按钮', 'charts'), [])
+  assert.deepEqual(sorted('深色终端'), sorted('', 'tone=dark&family=terminal'))
 })
 
 test('component studies cover both locales and all styles with local illustrations', () => {
@@ -196,8 +266,10 @@ test('component studies cover both locales and all styles with local illustratio
         assert.ok(html.includes('data-family="' + key + '"'), key)
         assert.match(html, /class="control\b/)
         assert.doesNotMatch(html, /undefined|NaN|<(?:button|select|input|textarea|a)\b/, control)
-        assert.ok(!unique.has(html), control)
-        unique.add(html)
+        assert.ok(html.includes('data-pattern="' + control + '"'), control)
+        const visual = html.replace(/data-pattern="[^"]+"/g, '')
+        assert.ok(!unique.has(visual), control)
+        unique.add(visual)
       }
     }
   }
@@ -216,12 +288,14 @@ test('the published crosswalk accounts for each source ID and points to live cat
   const sections = notes.split(/^### /m).slice(1)
   assert.equal(sections.length, 4)
   let total = 0
+  const totals = { Mapped: 0, Related: 0, Outside: 0, Retired: 0 }
   for (const section of sections) {
     const rows = [...section.matchAll(/^\| \x60([^\x60]+)\x60 \| (\w+) · [^|]+ \| (.+) \|$/gm)]
     const expected = Number(section.match(/(\d+) entries/)[1])
     assert.equal(rows.length, expected)
     assert.equal(new Set(rows.map((r) => r[1])).size, expected)
     for (const [, id, kind, links] of rows) {
+      totals[Object.hasOwn(totals, kind) ? kind : 'Mapped']++
       if (['Retired', 'Outside'].includes(kind)) {
         assert.equal(links, '—')
         continue
@@ -244,4 +318,8 @@ test('the published crosswalk accounts for each source ID and points to live cat
     total += rows.length
   }
   assert.equal(total, 283)
+  for (const [key, count] of Object.entries(totals)) {
+    const summary = notes.split('\n').find((line) => line.startsWith('| ' + key + ' ·'))
+    assert.equal(Number(summary.split('|')[2].trim()), count, key)
+  }
 })

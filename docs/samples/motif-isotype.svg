@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none">
+<defs><g id="person" fill="currentColor">
+<circle cx="11" cy="6" r="5"/>
+<path d="M2 23v-8q0-3 4-3h10q4 0 4 3v12h-4V17h-1v22h-3V27h-2v12H6V17H5v10H2Z"/>
+</g></defs>
+<use href="#person" color="#c34120" x="0" y="0"/>
+<use href="#person" color="#c34120" x="30" y="0"/>
+<use href="#person" color="#c34120" x="60" y="0"/>
+<use href="#person" color="#c34120" x="90" y="0"/>
+<use href="#person" color="#175369" x="0" y="46"/>
+<use href="#person" color="#175369" x="30" y="46"/>
+<use href="#person" color="#175369" x="60" y="46"/>
+<use href="#person" color="#175369" x="90" y="46"/>
+</svg>

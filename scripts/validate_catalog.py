@@ -15,10 +15,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_COUNTS = {
-    "brand": 899,
-    "general": 246,
+    "brand": 905,
+    "general": 304,
     "game_ip_scene": 24,
-    "reference": 47,
+    "reference": 122,
     "image_layer": 36,
     "motion_layer": 18,
 }
@@ -28,6 +28,7 @@ RESOURCE_TYPES = {
     "component_library",
     "prompt_library",
     "reference_implementation",
+    "visual_reference",
     "background_theme",
     "image_resource",
     "motion_resource",
@@ -282,21 +283,31 @@ def validate_gallery(errors: list[str], catalog: dict) -> None:
                 used = any(key in a.get(group, []) for a in styles.values())
             if not ID_RE.fullmatch(key) or not used:
                 fail(errors, f"invalid or unused {group}: {key}")
-            if group == "components" and label.get("group") not in catalog.get("component_groups", {}):
-                fail(errors, f"{key}: missing component group")
+            if group == "components":
+                if label.get("group") not in catalog.get("component_groups", {}):
+                    fail(errors, f"{key}: missing component group")
+                if label.get("family") not in catalog.get("families", {}):
+                    fail(errors, f"{key}: invalid component example style")
+                if not any(key in s.get("component_links", {}) for s in styles.values()):
+                    fail(errors, f"{key}: missing component source")
             if group == "traits" and label.get("group") not in catalog.get("trait_groups", {}):
                 fail(errors, f"{key}: missing trait group")
             if group not in groups:
                 aliases = label.get("aliases")
                 if not isinstance(aliases, list) or not aliases or not all(isinstance(v, str) and v.strip() for v in aliases):
                     fail(errors, f"{key}: invalid aliases")
-            if group == "families":
-                if label.get("group") not in catalog.get("style_groups", {}):
-                    fail(errors, f"{key}: missing style group")
+            if group in ("families", "components"):
                 definition = label.get("definition", {})
                 validate_display_language(errors, f"{key} definition", definition)
                 if not isinstance(definition, dict) or not all(definition.get(lang) for lang in ("en", "zh")):
                     fail(errors, f"{key}: empty definition")
+            if group == "families":
+                if label.get("group") not in catalog.get("style_groups", {}):
+                    fail(errors, f"{key}: missing style group")
+                guidance = label.get("guidance", {})
+                validate_display_language(errors, f"{key} guidance", guidance)
+                if not isinstance(guidance, dict) or not all(guidance.get(lang) for lang in ("en", "zh")):
+                    fail(errors, f"{key}: empty guidance")
                 example = styles.get(label.get("example"), {})
                 if example.get("families", [])[:1] != [key]:
                     fail(errors, f"{key}: example must have this primary family")
@@ -324,11 +335,13 @@ def validate_gallery(errors: list[str], catalog: dict) -> None:
             if component not in style.get("components", []) or not (anchor or valid_https(href)):
                 fail(errors, f"{key}: invalid component target {component}")
         sample = style.get("sample", {})
-        modes = {"asset", "layout", "motion"} & sample.keys()
+        modes = {"asset", "layout", "motion", "component"} & sample.keys()
         if len(modes) != 1 or not re.fullmatch(r"#[0-9a-fA-F]{6}", sample.get("accent", "")):
             fail(errors, f"{key}: invalid visual sample")
         if "layout" in sample and sample["layout"] not in SAMPLE_LAYOUTS:
             fail(errors, f"{key}: unknown layout")
+        if "component" in sample and sample["component"] not in style.get("components", []):
+            fail(errors, f"{key}: example must include its sample component")
         if (style["category"] == "motion_layer") != ("motion" in modes) or sample.get("motion", key) != key:
             fail(errors, f"{key}: motion sample mismatch")
         if "asset" in sample:
@@ -482,8 +495,8 @@ def main() -> int:
                 fail(errors, f"quick pick {group.get('id')} references unknown style {style_id}")
 
     jp_urls = {url for url in all_urls if "kzhrknt/awesome-design-md-jp" in url and "/design-md/" in url}
-    if len(jp_urls) != 735:
-        fail(errors, f"expected 735 Japanese DESIGN.md URLs, found {len(jp_urls)}")
+    if len(jp_urls) != 741:
+        fail(errors, f"expected 741 Japanese DESIGN.md URLs, found {len(jp_urls)}")
     design_md_urls = {
         url
         for url in all_urls

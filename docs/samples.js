@@ -1,6 +1,11 @@
-import { drawStudy } from './studies.js?v=4'
-import { pattern } from './patterns.js?v=4'
-import { escapeHTML, imageSample } from './markup.js?v=5'
+// WebKit remembers a failed module URL for the document's lifetime. Pass
+// the version and retry token to each dependency, including nested imports.
+const version = new URL(import.meta.url).search
+const [{ drawStudy }, { pattern }, { escapeHTML, imageSample }] = await Promise.all([
+  import('./studies.js' + version),
+  import('./patterns.js' + version),
+  import('./markup.js' + version),
+])
 
 const covers = {
   '3d-hyperreal-ui': 0,
@@ -251,10 +256,8 @@ const motionNames = {
 // It is a comparison study, separate from the linked component libraries.
 function componentStudy(a, mode, lang) {
   const t = (en, zh) => (lang === 'zh' ? zh : en)
-  const title = escapeHTML(a.name[lang])
-  const bar = `<div class="sample-head"><b>${title}</b><span>•••</span></div>`
   let body
-  if (mode === 'composer' || mode === 'chat') {
+  if (mode === 'chat') {
     body = `<div class="prompt-box">
      <div class="sample-title">${t('What can I help with?', '今天想做点什么？')}</div>
      <div class="control"><div>${t('Ask anything…', '输入问题…')}</div>
@@ -272,17 +275,17 @@ function componentStudy(a, mode, lang) {
      <div>${t('Your team will see the new version.', '团队成员将看到新版本。')}</div>
      <div class="sample-row"><span>${t('Cancel', '取消')}</span><b class="cta">${t('Save project', '保存项目')}</b></div></div>`
   } else body = pattern(mode, t)
-  return `<div class="demo-ui" data-family="${a.families[0]}" data-tone="${a.tone}" style="--swatch:${a.sample.accent}">${bar}${body}</div>`
+  return `<div class="demo-ui" data-family="${a.families[0]}" data-pattern="${mode}" data-tone="${a.tone}" style="--swatch:${a.sample.accent}">${body}</div>`
 }
 
 export function specimen(a, detail = false, example = '', lang = 'en') {
-  const { asset, motion } = a.sample
+  const { asset, motion, component } = a.sample
   let inner
-  if (example) inner = componentStudy(a, example, lang)
+  if (example || component) inner = componentStudy(a, example || component, lang)
   else if (asset) {
     inner = imageSample(asset, detail)
   } else if (motion) {
     inner = `<div class="movement ${motion}"><b>${motionNames[motion]}</b></div>`
-  } else inner = drawStudy(a.id, detail) || study(a)
+  } else inner = drawStudy(a.id, detail, lang) || study(a)
   return `<div class="frame" aria-hidden="true">${inner}</div>`
 }

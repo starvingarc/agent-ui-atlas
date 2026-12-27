@@ -4,7 +4,9 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.render_readmes import featured_catalog, load_catalog, render, render_home, render_index, site_url
+from scripts.render_readmes import (
+    featured_catalog, load_catalog, render, render_guides, render_home, render_index, site_url,
+)
 from scripts.validate_catalog import validate_gallery
 
 
@@ -29,6 +31,9 @@ class TestGallery(unittest.TestCase):
         self.assertEqual(data["deck"], self.catalog["deck"])
         for key in data["deck"]:
             self.assertEqual(by_id[key], full[key])
+            family = by_id[key]["families"][0]
+            self.assertEqual(data["families"][family]["guidance"],
+                             self.catalog["families"][family]["guidance"])
         for key, item in full.items():
             if item["category"].endswith("_layer"):
                 for field in ("category", "name", "visual_cues", "resources"):
@@ -69,6 +74,38 @@ class TestGallery(unittest.TestCase):
         for fragment in ("families", "component target", "asset"):
             self.assertTrue(any(fragment in e for e in errors))
 
+    def test_component_studies_need_a_matching_tag_and_bilingual_instructions(self):
+        fixture = copy.deepcopy(self.catalog)
+        example = next(a for a in fixture["styles"] if "component" in a["sample"])
+        example["sample"]["component"] = "missing"
+        fixture["components"]["model"]["definition"].pop("zh")
+        fixture["components"]["model"]["family"] = "unknown"
+        fixture["families"]["glass"]["guidance"].pop("en")
+        errors = []
+        validate_gallery(errors, fixture)
+        for fragment in ("sample component", "empty definition", "invalid component example style", "empty guidance"):
+            self.assertTrue(any(fragment in e for e in errors), fragment)
+
+    def test_every_style_has_a_bilingual_guide_and_a_source(self):
+        guide = render_guides(self.catalog)
+        by_id = {s["id"]: s for s in self.catalog["styles"]}
+        for key, family in self.catalog["families"].items():
+            anchor = f'<a id="{key}"></a>'
+            self.assertEqual(guide.count(anchor), 1)
+            section = guide.split(anchor, 1)[1].split('<a id="', 1)[0]
+            item = by_id[family["example"]]
+            for lang in ("en", "zh"):
+                for field in ("definition", "guidance"):
+                    self.assertIn(family[field][lang], section)
+                self.assertIn(site_url(lang, view="components", family=key), section)
+                self.assertIn(site_url(lang, view="library", style=item["id"]), section)
+            self.assertTrue(any(r["url"] in section for r in item["resources"]))
+            self.assertNotIn("visual-languages.md#", section)
+            for resource in item["resources"]:
+                if "visual-languages.md#" in resource["url"]:
+                    self.assertTrue(resource["url"].endswith("#" + key))
+                    self.assertTrue(any(r["type"] == "visual_reference" for r in item["resources"]))
+
     def test_navigation_is_bilingual_and_the_examples_are_not_empty(self):
         for lang in ("en", "zh"):
             readme = render(self.catalog, lang)
@@ -77,9 +114,17 @@ class TestGallery(unittest.TestCase):
             for key in self.catalog["components"]:
                 self.assertIn(site_url(lang, component=key), readme)
             self.assertIn(site_url(lang, view="styles"), readme)
+            self.assertIn(site_url(lang, view="components"), readme)
+            for group in self.catalog["component_groups"]:
+                self.assertIn(site_url(lang, view="components", group=group), readme)
             self.assertIn(site_url(lang, view="styles", demo="model"), readme)
             self.assertIn(site_url(lang, component="model", linked=1), readme)
             self.assertIn(f"(docs/compare-{lang}.png)", readme)
+            self.assertIn(f"(docs/components-{lang}.jpg)", readme)
+            self.assertIn(f"(docs/agent-{lang}.jpg)", readme)
+            for filename in (f"agent-{lang}.jpg", f"components-{lang}.jpg", f"compare-{lang}.png"):
+                self.assertTrue((Path(__file__).parents[1] / "docs" / filename).is_file())
+            self.assertIn("(docs/visual-languages.md)", readme)
             for field, param in [("layouts", "layout"), ("traits", "trait"), ("tones", "tone")]:
                 for key in self.catalog[field]:
                     self.assertIn(site_url(lang, **{param: key}), readme)
@@ -119,6 +164,8 @@ class TestGallery(unittest.TestCase):
             first = f'href="{site_url(lang)}"'
             second = f'href="{site_url(alternate)}"'
             self.assertLess(intro.index(first), intro.index(second))
+            for url in (site_url(lang, view="styles"), site_url(lang, view="components"), site_url(lang, type="agent")):
+                self.assertIn(f'href="{url}"', intro)
             self.assertTrue(cover.startswith(f"]({site_url(lang)})"))
             self.assertIn(f"{len(self.catalog['styles']):,}", intro)
             self.assertIn(f"?lang={lang}", site_url(lang))

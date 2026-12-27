@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 74" fill="none">
+<defs><g id="curl" stroke="#a96e35" stroke-width="0.95">
+<path d="M-17 75Q-3 16 41 20C75 28 46 51 37 36Q35 31 44 34M-14 63Q-6 6 49 15Q79 18 71-10"/>
+<path d="M59 15Q85-2 113 7C137 18 119 43 105 22Q99 13 112 14Q120 16 114 21"/>
+<path d="M5 50Q-9 27 12 15Q-3 27 5 50ZM36 10Q41 0 56 7Q50 15 36 10" fill="#c99755"/>
+<path d="M-9 70C20 34 49 16 45 59C57 24 23 16-9 70" fill="#d2a152"/>
+</g></defs><use href="#curl"/><use href="#curl" transform="translate(144 74) rotate(180)"/>
+</svg>

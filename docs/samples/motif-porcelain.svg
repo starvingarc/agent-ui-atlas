@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<defs><g id="tile"><g transform="rotate(0 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g>
+<g transform="rotate(60 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g>
+<g transform="rotate(120 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g>
+<g transform="rotate(180 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g>
+<g transform="rotate(240 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g>
+<g transform="rotate(300 0 0)"><path d="M1-4Q-17-25-5-26Q9-28 1-4" fill="#3c5f9a" stroke="#223779" stroke-width="2"/><path d="M3-14Q33-4 28-28Q2-23 18-7" stroke="#1e377f" stroke-width="1.6"/></g><circle r="5" fill="#233e78"/></g></defs>
+<use href="#tile" x="48" y="48"/>
+<use href="#tile" x="0" y="0"/>
+<use href="#tile" x="0" y="96"/>
+<use href="#tile" x="96" y="0"/>
+<use href="#tile" x="96" y="96"/><path d="M0 48Q48 48 48 0M48 96Q48 48 96 48" stroke="#274081" stroke-width="1.8"/>
+</svg>

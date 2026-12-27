@@ -3,6 +3,7 @@ const esc = escapeHTML
 const $ = (s) => document.querySelector(s)
 const paths = {
   index: 'M3 5h3v3H3zM10 6.5h11M3 11h3v3H3zM10 12.5h11M3 17h3v3H3zM10 18.5h11',
+  components: 'M12 2l5 5-5 5-5-5zM2 12l5-5 5 5-5 5zM12 12l5-5 5 5-5 5zM7 17l5-5 5 5-5 5z',
   down: 'm6 9 6 6 6-6',
   share: 'M9 15l6-6m-3-2 2-2a4 4 0 1 1 6 6l-3 3M7 10l-3 3a4 4 0 1 0 6 6l2-2',
   deck: 'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
@@ -45,9 +46,9 @@ let filters,
   lookup,
   keywordTags = [],
   linked = false,
-  directory = false,
+  directory = '',
   comparison = '',
-  styleGroup = '',
+  indexGroup = '',
   kind = '',
   layers = {}
 let loading = false,
@@ -91,16 +92,19 @@ function applyTheme(a) {
     night = a.tone === 'dark'
   const tone = a.sample.accent || '#2548ce'
   const ink = night ? '#fafafa' : '#131315'
-  const face = f.some((k) =>
-    ['quiet', 'editorial', 'classic', 'deco', 'press', 'wabi', 'ink', 'luxury'].includes(k),
-  )
-    ? 'serif'
-    : f.some((k) => ['tech', 'retro', 'pixel', 'terminal'].includes(k))
-      ? 'mono'
-      : 'sans'
-  const sharp = f.some((k) =>
-    ['swiss', 'pixel', 'brutal', 'raw', 'geometric', 'retro', 'tech'].includes(k),
-  )
+  const has = (trait) => a.traits?.includes(trait)
+  const face =
+    has('serif') ||
+    f.some((k) =>
+      ['quiet', 'editorial', 'classic', 'deco', 'press', 'wabi', 'ink', 'luxury'].includes(k),
+    )
+      ? 'serif'
+      : has('mono') || f.some((k) => ['tech', 'retro', 'pixel', 'terminal'].includes(k))
+        ? 'mono'
+        : 'sans'
+  const sharp =
+    has('hard') ||
+    f.some((k) => ['swiss', 'pixel', 'brutal', 'raw', 'geometric', 'retro', 'tech'].includes(k))
   const [paper, color, accent, font = 'sans', curve = '99px', weight = 790] = scheme[a.id] || [
     `color-mix(in srgb,${tone} 15%,${night ? '#090a10' : '#fff'})`,
     ink,
@@ -135,6 +139,18 @@ function applyTheme(a) {
     night || ['neon-tokyo', 'pixel-anime', 'acid-graphics', 'art-deco'].includes(a.id),
   )
   root.dataset.theme = a.id
+  // Reuse the same CSS material rather than downloading a second backdrop.
+  const art = $('#theme-art')
+  art.hidden = !(listView && f.length && (theme || (directory === 'components' && comparison)))
+  if (!art.hidden) {
+    art.dataset.family = f[0]
+    art.dataset.tone = a.tone
+    art.style.setProperty('--swatch', tone)
+  }
+}
+function libraryTheme() {
+  const current = directory === 'components' && comparison && catalog.families[comparison]
+  applyTheme((current && byId.get(current.example)) || theme || cards[0])
 }
 function languageButton(button) {
   button.textContent = t('中文', 'English')
@@ -165,9 +181,14 @@ function chrome() {
   $('#position').setAttribute('aria-label', t('Card', '卡片位置'))
   $('#position').max = cards.length
   $('#credits').textContent = t('Sources & credits', '来源与署名')
+  $('#retry-previews').textContent = t('Reload missing previews', '重新加载缺失的预览')
 }
 function copyButton() {
   return btn('copy', icon('copy') + t('Copy prompt', '复制提示词'), 'pill primary')
+}
+function shareButton() {
+  const label = t('Copy link', '复制链接')
+  return btn('share', icon('share') + `<span>${label}</span>`, 'share', `aria-label="${label}"`)
 }
 function upgradePoster(i) {
   const el = fan.children[i]
@@ -257,9 +278,12 @@ function syncURL() {
   url.search = ''
   const state = {
     lang: lang === 'zh' || param.has('lang') ? lang : '',
-    view: listView ? (directory ? 'styles' : 'library') : active ? 'detail' : '',
-    group: listView && directory ? styleGroup : '',
-    demo: active ? modal.dataset.example : pendingDemo || (listView && directory ? comparison : ''),
+    view: listView ? directory || 'library' : active ? 'detail' : '',
+    group: listView && directory ? indexGroup : '',
+    family: listView && directory === 'components' ? comparison : '',
+    demo: active
+      ? modal.dataset.example
+      : pendingDemo || (listView && directory === 'styles' ? comparison : ''),
     linked: listView && !directory && linked ? '1' : '',
     style: active?.id || pendingRecord || (!listView && selected ? cards[selected].id : ''),
     theme: listView ? theme?.id || pendingTheme : '',
@@ -277,8 +301,9 @@ function switchView(toLibrary) {
   $('#deck').hidden = listView
   chrome()
   if (listView) {
-    applyTheme(theme || cards[0])
+    libraryTheme()
     loadLibrary()
+    loadPreviews()
     filterBar()
     filter()
   } else {
@@ -389,25 +414,47 @@ function findTag(input) {
     section.hidden = !section.querySelector('.choice:not([hidden])')
   menu.querySelector('p').hidden = !!menu.querySelector('.choice:not([hidden])')
 }
+const indexGroups = () =>
+  directory === 'components' ? catalog.component_groups : catalog.style_groups
+// Short filters leave room for the search and comparison controls on laptops.
+// Section headings and the mobile picker keep the full group names.
+const groupLabels = {
+  conversation: 'Chat',
+  agent: 'Agents',
+  workflow: 'Workflow',
+  dev: 'Code',
+  media: 'Media',
+  input: 'Forms',
+  navigation: 'Navigation',
+  display: 'Display',
+  feedback: 'Feedback',
+  charts: 'Charts',
+  mobile: 'Mobile',
+  screen: 'Interfaces',
+  modern: 'Modernism',
+  print: 'Typography',
+  decorative: 'Decorative',
+  expressive: 'Experimental',
+  illustration: 'Illustration',
+  retro: 'Retro',
+  future: 'Sci-fi',
+  atmosphere: 'Atmosphere',
+}
 function filterBar() {
-  $('#library').classList.toggle('directory', directory)
+  const components = directory === 'components'
+  $('#library').classList.toggle('directory', !!directory)
+  $('#library').classList.toggle('component-index', components)
   $('#compare').hidden = !directory
   $('#compare').innerHTML = directory
-    ? modeBar('compare', comparison) +
-      '<div id="study-sources"></div>' +
-      btn(
-        'share',
-        icon('share') + '<span>' + t('Copy link', '复制链接') + '</span>',
-        'share',
-        `aria-label="${t('Copy link', '复制链接')}"`,
-      )
+    ? modeBar('compare', comparison, components) + '<div id="study-sources"></div>' + shareButton()
     : ''
-  $('#library h1').textContent = directory ? t('Style index', '风格目录') : t('Library', '图库')
-  query.placeholder = directory
-    ? t('Search styles or aliases…', '搜索风格名称或别名…')
-    : kind === 'skills'
-      ? t('Search skills and resources…', '搜索技能与资源…')
-      : t('Search styles, tags, components…', '搜索风格、标签、组件…')
+  query.placeholder = components
+    ? t('Component or alias…', '搜索组件名称或别名…')
+    : directory
+      ? t('Search styles or aliases…', '搜索风格名称或别名…')
+      : kind === 'skills'
+        ? t('Search skills and resources…', '搜索技能与资源…')
+        : t('Styles, tags, components…', '搜索风格、标签、组件…')
   query.setAttribute('aria-label', query.placeholder)
   const source = options(
     'kind',
@@ -424,27 +471,25 @@ function filterBar() {
       )
     : ''
   if (directory) {
+    const all = components ? t('All components', '所有组件') : t('All styles', '所有风格')
+    const groups = Object.entries(indexGroups())
     const groupButton = (key, title) =>
       btn(
         'group',
-        esc(title),
+        esc(lang === 'en' ? groupLabels[key] || title : title),
         'group-link',
-        `aria-pressed="${styleGroup === key}" data-id="${key}"`,
+        `aria-pressed="${indexGroup === key}" data-id="${key}" title="${esc(title)}"`,
       )
     $('#filters').innerHTML =
       btn('examples', icon('prev') + t('All examples', '全部案例'), 'index-link') +
       options(
         'group',
-        t('All styles', '所有风格'),
-        Object.fromEntries(
-          Object.entries(catalog.style_groups).map(([key, title]) => [key, loc(title)]),
-        ),
-        styleGroup,
+        all,
+        Object.fromEntries(groups.map(([key, title]) => [key, loc(title)])),
+        indexGroup,
       ) +
-      groupButton('', t('All styles', '所有风格')) +
-      Object.entries(catalog.style_groups)
-        .map(([key, item]) => groupButton(key, loc(item)))
-        .join('') +
+      groupButton('', all) +
+      groups.map(([key, item]) => groupButton(key, loc(item))).join('') +
       clearTheme
     $('#selection').replaceChildren()
     return
@@ -452,6 +497,7 @@ function filterBar() {
   const extra = kind === 'skills' || kind.endsWith('_layer')
   $('#filters').innerHTML =
     btn('directory', icon('index') + t('Style index', '风格目录'), 'index-link') +
+    btn('components', icon('components') + t('Component index', '组件目录'), 'index-link') +
     (extra ? '' : facetKeys.map(filterMenu).join('')) +
     source +
     clearTheme
@@ -535,9 +581,7 @@ function refreshTags(counts, convertible) {
   }
   const active = badges.length || query.value
   $('#selection').innerHTML = active
-    ? badges.join('') +
-      btn('reset', t('Clear all', '清空筛选'), 'text') +
-      btn('share', icon('share') + t('Copy link', '复制链接'), 'share')
+    ? badges.join('') + btn('reset', t('Clear all', '清空筛选'), 'text') + shareButton()
     : ''
 }
 function emptyState() {
@@ -548,15 +592,38 @@ function emptyState() {
     '</div>'
   )
 }
+// Keep each control paired with the same style when the user searches or changes group.
+function componentTile(id, item, alternate) {
+  const family = comparison || item.family
+  const example = byId.get(catalog.families[family].example)
+  const attr = `data-id="${id}"`
+  const title = esc(loc(item))
+  const preview = btn(
+    'chooseComponent',
+    specimen(example, false, id, lang) +
+      `<strong><span>${title}</span><em>${icon('arrow')}</em></strong>${alternate}`,
+    'tile style-tile',
+    `${attr} data-style="${example.id}" title="${esc(label('family', family))}" aria-label="${title} · ${esc(label('family', family))}"`,
+  )
+  const compare = t('Compare styles', '对比风格')
+  const sources = t('Sources', '组件来源') + ' (' + lookup.sourceCounts[id] + ')'
+  return (
+    `<div class="component-tile">${preview}<div class="component-links">` +
+    btn('compareStyles', compare, '', `${attr} aria-label="${compare} · ${title}"`) +
+    btn('linkedList', sources + icon('next'), '', `${attr} aria-label="${sources} · ${title}"`) +
+    '</div></div>'
+  )
+}
 function renderDirectory() {
-  const terms = lookup.directory(query.value, styleGroup)
+  const components = directory === 'components'
+  const terms = lookup.directory(query.value, indexGroup, components ? 'component' : 'family')
   const n = terms.length
-  $('#count').textContent = t(`${n} style${n === 1 ? '' : 's'}`, `${n} 种风格`)
+  $('#count').textContent = components
+    ? t(`${n} component${n === 1 ? '' : 's'}`, `${n} 种组件`)
+    : t(`${n} style${n === 1 ? '' : 's'}`, `${n} 种风格`)
   $('#more').hidden = true
   const other = query.value.trim() ? lookup.search(query.value, filters).matches.length : 0
-  const sources = comparison
-    ? catalog.styles.filter((s) => s.component_links?.[comparison]).length
-    : 0
+  const sources = !components && lookup.sourceCounts[comparison]
   $('#study-sources').innerHTML = sources
     ? btn(
         'linkedList',
@@ -575,15 +642,16 @@ function renderDirectory() {
     : ''
   $('#grid').classList.remove('gallery-front')
   $('#grid').innerHTML =
-    Object.entries(catalog.style_groups)
+    Object.entries(indexGroups())
       .map(([group, title], i) => {
         const members = terms.filter(([, a]) => a.group === group)
         if (!members.length) return ''
         const tiles = members
           .map(([id, item]) => {
-            const preview = byId.get(item.example)
             const alternate =
               lang === 'zh' && item.en !== item.zh ? `<small lang="en">${esc(item.en)}</small>` : ''
+            if (components) return componentTile(id, item, alternate)
+            const preview = byId.get(item.example)
             const count = comparison ? '' : lookup.familyCounts[id]
             return btn(
               'chooseFamily',
@@ -601,6 +669,16 @@ function renderDirectory() {
 }
 function filter() {
   if (!filters.component.length) linked = false
+  $('#library h1').textContent =
+    directory === 'components'
+      ? t('Component index', '组件目录')
+      : directory
+        ? t('Style index', '风格目录')
+        : linked
+          ? t('Sources', '组件来源')
+          : kind
+            ? t(...types[kind])
+            : t('Library', '图库')
   if (!lookup) {
     if (!directory) refreshTags(null, false)
     libraryStatus()
@@ -633,35 +711,42 @@ function selectedComponents(a) {
     linked ? !!a.component_links?.[id] : a.components?.includes(id),
   )
 }
-function tileMeta(a) {
+function tileMeta(a, component) {
   const caption = isBase(a) ? label('family', a.families[0]) : t(...types[a.category])
   const trait =
     a.layouts?.find((key) => filters.layout.includes(key)) ||
     a.layouts?.find((key) => key !== 'grid')
-  const component = selectedComponents(a)[0]
   const context = component ? label('component', component) : trait && label('layout', trait)
   const parts = [caption, context].filter((v) => v && v !== name(a))
   return parts.length ? `<small>${esc(parts.join(' · '))}</small>` : ''
 }
+function exampleTile(a) {
+  if (!a.category)
+    return `<a class="skill" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.name)} ${icon('arrow')}</strong><span>${esc(loc(a.summary))}</span></a>`
+  const components = selectedComponents(a)
+  const preview = btn(
+    'detail',
+    specimen(a, false, a.sample.component ? components[0] : '', lang) +
+      `<strong><span>${esc(name(a))}</span>${icon('arrow')}</strong>` +
+      tileMeta(a, linked ? '' : components[0]),
+    'tile',
+    `data-id="${a.id}"`,
+  )
+  if (!linked || !components.length) return preview
+  const sources = components.map((id) => {
+    const href = componentURL(a, id)
+    const kind = href.startsWith('https://github.com/')
+      ? t('Code', '代码')
+      : href.startsWith('https://kzhrknt.github.io/')
+        ? t('Example', '示例')
+        : t('Source', '来源')
+    return link(href, kind + ' · ' + label('component', id))
+  })
+  return `<div class="source-tile">${preview}<div class="component-links">${sources.join('')}</div></div>`
+}
 function more() {
   const page = matches.slice(showing, showing + 30)
-  $('#grid').insertAdjacentHTML(
-    'beforeend',
-    page
-      .map((a) =>
-        a.category
-          ? btn(
-              'detail',
-              specimen(a) +
-                `<strong><span>${esc(name(a))}</span>${icon('arrow')}</strong>` +
-                tileMeta(a),
-              'tile',
-              `data-id="${a.id}"`,
-            )
-          : `<a class="skill" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.name)} ${icon('arrow')}</strong><span>${esc(loc(a.summary))}</span></a>`,
-      )
-      .join(''),
-  )
+  $('#grid').insertAdjacentHTML('beforeend', page.map(exampleTile).join(''))
   showing += page.length
   $('#more').hidden = showing >= matches.length
   $('#more').textContent = t('Show more', '加载更多')
@@ -670,20 +755,21 @@ function clearFilters() {
   pendingRecord = pendingDemo = ''
   linked = false
   query.value = ''
-  styleGroup = kind = ''
+  indexGroup = kind = ''
   filters = readFilters(catalog, new URLSearchParams())
 }
 function goToIndex(index, family = '', keyword = '', demo = '') {
+  if (active) closeRecord()
   history.replaceState({ scroll: window.scrollY }, '', location.href)
   history.pushState(null, '', location.href)
-  directory = index
-  comparison = index ? demo : ''
+  directory = index || ''
+  comparison = index === 'components' ? family : index ? demo : ''
   clearFilters()
   if (!index && demo) {
     filters.component = [demo]
     linked = true
   }
-  if (family) filters.family = [family]
+  if (!index && family) filters.family = [family]
   query.value = keyword
   switchView(true)
 }
@@ -718,29 +804,39 @@ function describe(a) {
     (a.sample.motion ? t('Motion study', '动效示例') : t('Original interpretation', '原创演绎'))
   )
 }
-function modeBar(action, selectedMode) {
-  const modes = {
-    '': t('Sample', '样本'),
-    composer: t('Prompt input', '输入框'),
-    tables: t('Table', '表格'),
-    dialog: t('Dialog', '弹窗'),
-  }
-  const prompt = t('More components', '更多组件')
-  const groups = Object.entries(catalog.component_groups).map(([group, title]) => {
-    const fields = Object.entries(catalog.components).filter(([, item]) => item.group === group)
-    return (
-      `<optgroup label="${esc(loc(title))}">` +
-      fields
-        .map(
-          ([id, item]) =>
-            `<option value="${id}" ${selectedMode === id ? 'selected' : ''}>${esc(loc(item))}</option>`,
-        )
-        .join('') +
-      '</optgroup>'
-    )
-  })
+function modeBar(action, selectedMode, chooseStyle = false) {
+  const modes = chooseStyle
+    ? {
+        '': t('Curated', '精选搭配'),
+        glass: label('family', 'glass'),
+        minimal: label('family', 'minimal'),
+      }
+    : {
+        '': t('Sample', '样本'),
+        composer: t('Prompt input', '输入框'),
+        tables: t('Table', '表格'),
+        dialog: t('Dialog', '弹窗'),
+      }
+  const prompt = chooseStyle ? t('More styles', '更多风格') : t('More components', '更多组件')
+  const legend = chooseStyle ? t('Preview style', '预览风格') : t('Compare components', '组件对比')
+  const terms = Object.entries(chooseStyle ? catalog.families : catalog.components)
+  const groups = Object.entries(chooseStyle ? catalog.style_groups : catalog.component_groups).map(
+    ([group, title]) => {
+      const fields = terms.filter(([, item]) => item.group === group)
+      return (
+        `<optgroup label="${esc(loc(title))}">` +
+        fields
+          .map(
+            ([id, item]) =>
+              `<option value="${id}" ${selectedMode === id ? 'selected' : ''}>${esc(loc(item))}</option>`,
+          )
+          .join('') +
+        '</optgroup>'
+      )
+    },
+  )
   return (
-    `<div class="modes" role="group" aria-label="${t('Compare components', '组件对比')}">` +
+    `<div class="modes" role="group" aria-label="${legend}">` +
     Object.entries(modes)
       .map(([id, title]) =>
         btn(action, title, '', `aria-pressed="${id === selectedMode}" data-id="${id}"`),
@@ -760,6 +856,7 @@ function showStudy(bar, id) {
   if (bar.closest('#compare')) {
     comparison = id
     pendingRecord = pendingDemo = ''
+    if (directory === 'components') libraryTheme()
     filter()
     return
   }
@@ -768,7 +865,25 @@ function showStudy(bar, id) {
   $('.visual > small').textContent = id
     ? t('Atlas · Component study', 'Atlas · 组件演绎')
     : describe(active)
+  showGuidance()
   syncURL()
+}
+function showGuidance() {
+  const host = $('.info .guidance')
+  const id = modal.dataset.example || active.sample.component
+  const component = catalog.components[id]
+  host.hidden = !component
+  if (!component) return
+  const attr = `data-id="${id}"`
+  // A local study can use any component. Only a documented pairing gets a direct link.
+  const source = componentURL(active, id)
+  const lookupLink = source
+    ? link(source, t('View source', '查看原件'))
+    : btn('linkedList', t('Find sources', '查看组件来源') + icon('next'), '', attr)
+  host.innerHTML =
+    `<strong>${esc(loc(component))}</strong>` +
+    (component.definition ? `<p>${esc(loc(component.definition))}</p>` : '') +
+    `<div class="component-links">${btn('compareStyles', t('Compare styles', '对比风格'), '', attr)}${lookupLink}</div>`
 }
 function componentURL(a, key) {
   const url = a.component_links?.[key]
@@ -786,6 +901,7 @@ function openRecord(a, mode) {
 }
 function renderRecord(a) {
   const example = modal.dataset.example
+  const guidance = catalog.families[a.families[0]]?.guidance
   const tags = []
   for (const key of facetKeys) {
     const items = values(a, key)
@@ -838,7 +954,14 @@ function renderRecord(a) {
     btn('language', '', 'record-language') +
     `<article class="record"><div class="visual">${isBase(a) ? modeBar('example', example) : ''}${specimen(a, true, example, lang)}<small>${example ? t('Atlas · Component study', 'Atlas · 组件演绎') : describe(a)}</small>${a.sample.motion ? btn('replay', t('Replay', '重新播放'), 'pill') : ''}</div>
     <div class="info"><h2 id="record-title">${esc(name(a))}</h2>
+    <section class="guidance" hidden></section>
     <p>${esc(list(a.visual_cues))}</p>
+    ${
+      guidance
+        ? `<p><strong>${t('Style tip', '风格要点')}</strong> · ${esc(loc(guidance))}</p>
+      ${btn('browseFamily', t('See all components in this style', '看这个风格的全部组件') + icon('next'), 'text browse-family')}`
+        : ''
+    }
     <p><strong>${t('Best for', '适用场景')}</strong> · ${esc(list(a.best_for))}</p>
     ${tags.length ? '<dl class="record-tags">' + tags.join('') + '</dl>' : ''}
     <h3>${t('Design prompt', '设计提示词')}</h3>${mixer}
@@ -847,6 +970,7 @@ function renderRecord(a) {
     <h3>${t('Design specs & resources', '规范与资源')}</h3>
     <div class="tags">${resources.join('')}</div></div></article>`
   languageButton($('.record-language'))
+  showGuidance()
 }
 function brief(a) {
   const items = [a, ...Object.values(layers).filter(Boolean)]
@@ -871,6 +995,9 @@ function brief(a) {
           ]
         : []),
       list(entry.visual_cues),
+      ...(catalog.families[entry.families?.[0]]?.guidance
+        ? [loc(catalog.families[entry.families[0]].guidance)]
+        : []),
       loc(reference.label) + ' — ' + reference.url,
     )
     for (const r of entry.resources.filter((r) => r.type === 'agent_skill' && r !== reference))
@@ -892,10 +1019,12 @@ function brief(a) {
       lines.push(t('Use the reference for scenery only.', '该来源仅用于场景背景。'))
   }
   const chosen = active && modal.dataset.example
-  const target = chosen || selectedComponents(a)[0]
+  const target = chosen || a.sample.component || selectedComponents(a)[0]
   if (target) {
     const label = loc(catalog.components[target])
     lines.push('', t('Component focus · ', '优先设计 · ') + label)
+    const guidance = catalog.components[target].definition
+    if (guidance) lines.push(loc(guidance))
     if (a.component_links?.[target]) lines.push(componentURL(a, target))
   }
   lines.push(
@@ -966,10 +1095,10 @@ function bind() {
   $('#filters').onchange = (e) => {
     if (e.target.id === 'group') {
       pendingRecord = pendingDemo = ''
-      styleGroup = e.target.value
+      indexGroup = e.target.value
       for (const group of document.querySelectorAll('.group-link'))
-        group.setAttribute('aria-pressed', String(group.dataset.id === styleGroup))
-      e.target.classList.toggle('active', !!styleGroup)
+        group.setAttribute('aria-pressed', String(group.dataset.id === indexGroup))
+      e.target.classList.toggle('active', !!indexGroup)
       filter()
       return
     }
@@ -1069,7 +1198,7 @@ function bind() {
     if (action === 'home') {
       e.preventDefault()
       clearFilters()
-      directory = false
+      directory = ''
       selected = 0
       theme = null
       switchView(false)
@@ -1117,8 +1246,11 @@ function bind() {
     }
     if (action === 'retryPreview') loadPreviews()
     if (action === 'share') copy(b)
-    if (action === 'directory') goToIndex(true)
-    if (action === 'compareStyles') goToIndex(true, '', '', id)
+    if (action === 'directory') goToIndex('styles')
+    if (action === 'browseFamily') goToIndex('components', active.families[0])
+    if (action === 'components') goToIndex('components', filters.family[0] || theme?.families[0])
+    if (action === 'chooseComponent') openRecord(byId.get(b.dataset.style), id)
+    if (action === 'compareStyles') goToIndex('styles', '', '', id)
     if (action === 'linkedList') goToIndex(false, '', '', id)
     if (action === 'linked') {
       linked = !linked
@@ -1133,7 +1265,7 @@ function bind() {
     }
     if (action === 'group') {
       pendingRecord = pendingDemo = ''
-      styleGroup = id
+      indexGroup = id
       $('#group').value = id
       $('#group').classList.toggle('active', !!id)
       for (const group of document.querySelectorAll('.group-link'))
@@ -1164,14 +1296,16 @@ function bind() {
     }
     if (action === 'resetTheme') {
       theme = null
-      applyTheme(cards[0])
+      pendingTheme = ''
+      if (directory === 'components') comparison = ''
+      libraryTheme()
       filterBar()
-      syncURL()
+      filter()
     }
     if (action === 'related') {
       closeRecord()
       if (!listView || directory) clearFilters()
-      directory = false
+      directory = ''
       filters[b.dataset.key] = [id]
       switchView(true)
     }
@@ -1181,9 +1315,10 @@ function bind() {
       theme = a
       if (!listView) switchView(true)
       else {
-        applyTheme(a)
+        if (directory === 'components') comparison = a.families[0] || ''
+        libraryTheme()
         filterBar()
-        syncURL()
+        filter()
         window.scrollTo(0, 0)
       }
     }
@@ -1211,15 +1346,23 @@ function restore() {
   theme = lookup ? byId.get(param.get('theme')) : cards.find((a) => a.id === param.get('theme'))
   selected = Math.max(0, index)
   query.value = param.get('q') || ''
-  directory = param.get('view') === 'styles'
+  const view = param.get('view')
+  directory = ['styles', 'components'].includes(view) ? view : ''
   const requested = param.get('demo') === 'chat' ? 'composer' : param.get('demo')
   const demo = Object.hasOwn(catalog.components, requested) ? requested : ''
   pendingRecord = !lookup && !record ? param.get('style') || '' : ''
   pendingTheme = !lookup && !theme ? param.get('theme') || '' : ''
   pendingDemo = pendingRecord ? demo : ''
-  comparison = directory ? demo : ''
-  styleGroup =
-    directory && Object.hasOwn(catalog.style_groups, param.get('group')) ? param.get('group') : ''
+  comparison =
+    directory === 'components'
+      ? Object.hasOwn(catalog.families, param.get('family'))
+        ? param.get('family')
+        : ''
+      : directory
+        ? demo
+        : ''
+  indexGroup =
+    directory && Object.hasOwn(indexGroups(), param.get('group')) ? param.get('group') : ''
   kind = !directory && Object.hasOwn(types, param.get('type')) ? param.get('type') : ''
   if (!kind && !directory && param.get('family') === 'kinetic') kind = 'motion_layer'
   filters = readFilters(
@@ -1273,6 +1416,7 @@ function specimen(a, detail, example, language) {
   return `<div class="frame pending-sample" data-sample="${a.id}" data-example="${example || ''}" data-detail="${detail ? '1' : ''}">${status}</div>`
 }
 function refreshPreviews() {
+  $('#retry-previews').hidden = !previewFailed
   // Replace only previews still on screen, leaving the query, menus and focus intact.
   for (const frame of document.querySelectorAll('.pending-sample')) {
     const { sample, detail, example } = frame.dataset
@@ -1288,7 +1432,7 @@ async function loadPreviews() {
   const sheets = []
   let timer
   try {
-    const styles = ['samples.css?v=5', 'components.css?v=5'].map(
+    const styles = ['samples.css?v=6', 'components.css?v=6'].map(
       (href) =>
         new Promise((resolve, reject) => {
           const sheet = document.createElement('link')
@@ -1300,7 +1444,7 @@ async function loadPreviews() {
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(reject, 30000)
     })
-    const src = './samples.js?v=5' + (retry ? '&retry=' + Date.now() : '')
+    const src = './samples.js?v=6' + (retry ? '&retry=' + Date.now() : '')
     const [module] = await Promise.race([Promise.all([import(src), ...styles]), timeout])
     renderSample = module.specimen
   } catch {
@@ -1320,8 +1464,7 @@ async function loadLibrary() {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 30000)
   try {
-    loadPreviews()
-    const response = await fetch('atlas.json?v=5', {
+    const response = await fetch('atlas.json?v=6', {
       signal: controller.signal,
       priority: listView ? 'high' : 'low',
       cache: retry ? 'reload' : 'default',
@@ -1345,12 +1488,14 @@ async function loadLibrary() {
   // cards, filters, or even views while the catalog was in flight.
   $('#grid').removeAttribute('aria-busy')
   delete $('#grid').dataset.state
+  if (active) showGuidance()
   if (!listView) return
   if (pendingTheme) {
     theme = byId.get(pendingTheme)
-    applyTheme(theme || cards[0])
+    pendingTheme = ''
     filterBar()
   }
+  libraryTheme()
   const record = byId.get(pendingRecord)
   const demo = pendingDemo
   pendingTheme = pendingRecord = pendingDemo = ''

@@ -17,6 +17,7 @@
 3. Treat a `reference_implementation` as visual evidence, not as a complete system.
 4. Treat a `background_theme` as scene direction only, never as component or layout guidance.
 5. If a linked skill cannot be installed or read, follow the available specification directly and do not claim that the skill ran.
+6. Use a `visual_reference` to understand the historical, artistic or material context of a style. Follow `guidance` for the Atlas interpretation and consult the linked component source for behavior.
 
 ## Preview before implementation
 
@@ -31,13 +32,15 @@ Missing `previews` means no preview has been curated, not that none exists. Neve
 
 ## Visual library
 
-The [style index](docs/coverage.md) uses one primary visual language per interface. The first entry in `families` determines its position. Add secondary families only when supported by the specification or the sample. Store each family's bilingual labels, definition, aliases, group and representative in the top-level dictionary. Use `tone` for the lightness of the local sample, `layouts` for composition, `traits` for visual features and `components` for UI patterns. Match bilingual labels and aliases. Combine alternatives within a dimension and intersect different dimensions.
+The [style index](docs/coverage.md) uses one primary visual language per interface. The first entry in `families` determines its position. Add secondary families only when supported by the specification or the sample. Store each family's bilingual labels, definition, practical `guidance`, aliases, group and representative in the top-level dictionary. These generate the [visual language field guide](docs/visual-languages.md). Use `tone` for the lightness of the local sample, `layouts` for composition, `traits` for visual features and `components` for UI patterns. Match bilingual labels and aliases. Combine alternatives within a dimension and intersect different dimensions.
 
 `category` determines base UI vs. image or motion layers. Supporting layers have `families: []` and no interface tags. `agent_ui` marks conversational, generation and agent-workspace references across categories.
 
 A `sample` selects exactly one local image, component study or motion example. Samples and theme colors are visual interpretations. Prefer the original specification for implementation. A component tag can describe a local study. Prefer `component_links` for a particular upstream control. Resolve fragment-only links against that record's Awesome Design MD JP preview.
 
-For a new component, include a bilingual study in `docs/patterns.js` or `docs/samples.js`. For a new visual style, include its treatment in `docs/components.css`. The style index pairs every study and style for comparison. Only a matching key in an example's `component_links` counts as an upstream source in the library.
+For a new component, include a bilingual study in `docs/patterns.js` or `docs/samples.js`. Give the component a group, a bilingual definition, aliases, a suggested `family` for the component index and at least one specific upstream link. A record using `sample.component` must list that control in `components`. Prefer stable documentation anchors or commit-pinned file links when available.
+
+For a new visual style, include its treatment in `docs/components.css`. Use `?view=styles&demo=approval` to check one control in all styles and `?view=components&family=glass` to check one style across controls. Only a matching key in an example's `component_links` counts as an upstream source in the library.
 
 ## Default skills
 
@@ -60,7 +63,7 @@ Brand and IP entries are reference directions. Do not copy protected assets, imp
 
 ## Maintenance
 
-Edit `catalog.yaml`, then run:
+Install the pinned build dependencies with `python3 -m pip install -r requirements-dev.txt`. Edit `catalog.yaml`, then run:
 
 ```bash
 python3 scripts/validate_catalog.py
@@ -72,4 +75,4 @@ node --test tests/*.mjs
 
 Keep IDs stable, keep English and Chinese records aligned, and add a canonical HTTPS resource for every new style.
 
-Keep the generated Markdown indexes and READMEs in sync. The Pages workflow generates both `docs/index.html` and `docs/atlas.json` with `--site`. Edit the page template in `scripts/index.html` and the JS and CSS sources in `docs/`. Rebuild before serving locally. See [the build and attribution notes](docs/updates/2026-12-22.md).
+Keep the generated Markdown indexes, field guide and READMEs in sync. The Pages workflow generates both `docs/index.html` and `docs/atlas.json` with `--site`. Edit the page template in `scripts/index.html` and the JS and CSS sources in `docs/`. Rebuild before serving locally. See [the build and attribution notes](docs/updates/2026-12-27.md).

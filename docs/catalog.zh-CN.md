@@ -55,6 +55,7 @@
 | [玻璃拟态智能体仪表盘](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glass-agent-panel&lang=zh) | 深色玻璃、玻璃卡片 | 靛蓝底上的磨砂面板，一张宽幅任务图和多块工具状态卡 | 智能体任务监控与工具状态 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/glassmorphism/style.md) |
 | [Linear/Cursor 玻璃 Bento 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glassmorphism-bento&lang=zh) | Linear Look | 暗色便当格、发丝边框、柔光、磨砂表面 | AI SaaS、功能展示和 Agent 看板 | [StyleKit 风格展示](https://www.stylekit.top/styles/glassmorphism/showcase) (风格展示) | [Huashu](https://github.com/alchaincyf/huashu-design/blob/master/references/design-styles.md) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/glassmorphism.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/glassmorphic-dark) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/glassmorphism) |
 | [液态玻璃风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=liquid-glass&lang=zh) | 流体半透明界面 | 变形玻璃、动态模糊、虹彩边缘和连续几何 | 高端产品、创意工具、沉浸导航和奢华电商 | [StyleKit 风格展示](https://www.stylekit.top/styles/liquid-glass/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/liquid-glass.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) |
+| [实时活动与灵动岛](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=apple-live-activities&lang=zh) | 锁屏状态 | 有起止时间的状态浓缩为持续显示的指示区 | 在锁屏上追踪出行进度 | 暂未收录 | [交互说明](https://primer.style/product/components/button/) |
 | [macOS 毛玻璃风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=macos-vibrancy&lang=zh) | 桌面半透明框架 | 磨砂侧栏、分层窗口、SF 式字体和细分割线 | 桌面工具、设置、效率和原生感 Web 应用 | [StyleKit 风格展示](https://www.stylekit.top/styles/macos-vibrancy/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/macos-vibrancy.ts) |
 | [午夜玻璃界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=midnight-glass&lang=zh) | 深色半透明夜间界面 | 午夜海军蓝、磨砂层和克制蓝紫辉光 | AI 控制台、金融和高端看板 | 暂未收录 | [Better Design](https://github.com/marvkr/better-design/tree/main/components/midnight-glass) |
 
@@ -66,9 +67,13 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [Flutter 生成式界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genui-flutter&lang=zh) | 移动生成式界面 | 结构化数据被呈现为按钮、选项与日期字段 | 用智能体回答生成移动表单 | 暂未收录 | [flutter/genui](https://github.com/flutter/genui) |
+| [Gemini × LangGraph 起步示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genui-google&lang=zh) | 搜索过程展示 | 助手答复旁展示可见的执行活动时间线 | 按可观察的步骤解释研究任务 | 暂未收录 | [google-gemini/gemini-fullstack-langgraph-quickstart](https://github.com/google-gemini/gemini-fullstack-langgraph-quickstart) |
 | [Google Material Design 3 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=google-material-design-3&lang=zh) | Material You | 色调角色、表达型形状、层级阴影和自适应组件 | Android、跨平台产品和可扩展设计系统 | [StyleKit 风格展示](https://www.stylekit.top/styles/material-design/showcase) (风格展示) | [Material Web](https://github.com/material-components/material-web) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/material-design.ts) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/material) |
+| [Ionic 移动组件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ionic-mobile&lang=zh) | 触控界面 | 移动端列表行滑动后露出上下文操作 | 单手批量处理收件箱 | 暂未收录 | [组件文档](https://ionicframework.com/docs/components) |
 | [Material 3 表现力设计](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=material-expressive&lang=zh) | 质感设计3 | 色调表面和变化的圆角形态区分控件组 | 移动任务列表和偏好设置 | 暂未收录 | [Material Design](https://m3.material.io/blog/building-with-m3-expressive) |
 | [MUI 组件库](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=material-ui&lang=zh) | 质感组件 | 浮起的白色表面、描边输入框与蓝色实底按钮 | 表单密集的 React 应用 | 暂未收录 | [Material UI 组件文档](https://mui.com/material-ui/all-components/) |
+| [Recharts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=recharts&lang=zh) | 矢量统计图 | 累加台阶显示增减项如何改变总数 | 解释预算差额 | [瀑布图示例](https://recharts.github.io/en-US/examples/Waterfall/) (风格展示) | [组件文档](https://recharts.github.io/en-US/examples) |
 
 <a id="style-terminal"></a>
 
@@ -78,9 +83,12 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [bolt.diy](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bolt-diy&lang=zh) | 网页开发环境 | 终端、补丁和连接权限围绕项目预览排列 | 核查网页工作台中生成的代码 | 暂未收录 | [stackblitz-labs/bolt.diy](https://github.com/stackblitz-labs/bolt.diy) |
+| [Claude Code](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=claude-code&lang=zh) | 命令行编程助手 | 紧凑指令与检查点构成可回退的编程会话 | 明确权限模式并安排代码修改 | 暂未收录 | [交互说明](https://code.claude.com/docs/en/interactive-mode) |
 | [Codex CLI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=codex-cli&lang=zh) | 智能体界面 | 命令历史、改动摘要与执行审批 | 在命令行审阅变更并确认命令执行 | [项目网站](https://developers.openai.com/codex/cli/) (真实网站) | [Codex CLI](https://github.com/openai/codex) |
 | [开发者终端 UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=developer-terminal&lang=zh) | 真实终端会话 | 荧光绿等宽字体、命令提示符、命令与输出配对、终端状态栏 | 开发者作品集、命令行产品、API 工具和技术文档 | [StyleKit 风格展示](https://www.stylekit.top/styles/developer-terminal/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/developer-terminal.ts) |
 | [Gemini CLI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gemini-cli&lang=zh) | 智能体界面 | 渐变终端标识与行内命令结果 | 将命令与结果并排呈现的交互式终端 | [项目网站](https://geminicli.com/) (真实网站) | [Gemini CLI](https://github.com/google-gemini/gemini-cli) |
+| [Gemini Live API 控制台](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mesh-frontend&lang=zh) | 实时音频调试 | 实时会话旁提供音色选择和事件面板 | 调试语音轮次与会话事件 | 暂未收录 | [google-gemini/live-api-web-console](https://github.com/google-gemini/live-api-web-console) |
 | [OpenCode TUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=opencode-tui&lang=zh) | 智能体界面 | 终端原生的文件变更与命令输出 | 在终端里检查文件改动和命令输出 | [项目网站](https://opencode.ai/) (真实网站) | [OpenCode TUI](https://github.com/anomalyco/opencode) |
 | [终端智能体](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ink-terminal&lang=zh) | 终端助手、代码审批 | 荧光绿等宽文字、块状光标与命令审批区 | 智能体命令执行前审核 | 暂未收录 | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L1180) |
 
@@ -103,6 +111,7 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [沉浸展览界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=immersive-exhibit-ui&lang=zh) | 空间文化体验 | 暗色展厅、满幅展品和引导式电影过渡 | 博物馆、展览和文化叙事 | 暂未收录 | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/immersive) |
+| [OpenAI 计算机操作示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=openai-cua&lang=zh) | 计算机使用智能体 | 屏幕快照旁显示操作记录与运行摘要 | 检查计算机操作任务的进度 | 暂未收录 | [openai/openai-cua-sample-app](https://github.com/openai/openai-cua-sample-app) |
 | [透视空间界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perspective-spatial-ui&lang=zh) | 纵深导向界面构图 | 倾斜平面、分层透视和空间纵深导航 | 产品演示、作品集和沉浸工具 | 暂未收录 | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/perspective) |
 | [空间界面风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spatial-ui-visionos&lang=zh) | 受 visionOS 启发的空间玻璃 | 半透明体块、深度、凝视焦点、柔和缩放和环境光响应 | XR、沉浸媒体、空间看板和未来工具 | 暂未收录 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) |
 
@@ -114,9 +123,16 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [Chatbox](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatbox&lang=zh) | 推理参数 | 推理强度、文件和语音共用输入工具栏 | 保留草稿并调节模型推理强度 | 暂未收录 | [Bin-Huang/chatbox](https://github.com/Bin-Huang/chatbox) |
+| [Cherry Studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cherry-studio&lang=zh) | 桌面助手授权 | 授权对话框把待确认的权限列成检查清单 | 逐项确认连接器权限 | 暂未收录 | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) |
+| [HeroUI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=heroui-react&lang=zh) | 日期区间控件 | 圆角日期段明确区分起止时间 | 选择住宿或报告期限 | [日期范围选择器示例](https://heroui.com/en/docs/react/components/date-range-picker) (风格展示) | [组件文档](https://heroui.com/en/docs/react/components) |
 | [高端柔和风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=high-end-soft-ui&lang=zh) | 精致安静高端界面 | 柔和对比、大量留白、高端字体、克制弹簧动效 | 高端 SaaS、作品集和精致消费产品 | [StyleKit 风格展示](https://www.stylekit.top/styles/soft-ui/showcase) (风格展示) | [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/soft-skill) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/soft-ui.ts) |
 | [内嵌暗色界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=inset-dark-ui&lang=zh) | 凹陷面板系统 | 内嵌表面、细腻内阴影和触感纵深 | 控制面板、音频工具和看板 | 暂未收录 | [Better Design](https://github.com/marvkr/better-design/tree/main/components/inset-dark) |
+| [Lobe UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lobe-ui&lang=zh) | 聊天组件 | 可编辑消息搭配输入、跳转和思考状态 | 在现有会话内修改提示词 | 暂未收录 | [lobehub/lobe-ui](https://github.com/lobehub/lobe-ui) |
 | [新拟物柔光风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neumorphism&lang=zh) | 柔光浮雕界面 | 单色粉彩表面、双阴影、凸起控件和内凹输入框 | 健康、智能家居控制和低密度实用应用 | [StyleKit 风格展示](https://www.stylekit.top/styles/neumorphism/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/neumorphism.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Components](https://github.com/marvkr/better-design/tree/main/components/pillow-light) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/neumorphism) |
+| [NextChat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nextchat&lang=zh) | 历史会话搜索 | 可搜索会话栏连接历史对话与生成产物 | 通过文字找回历史对话 | 暂未收录 | [ChatGPTNextWeb/NextChat](https://github.com/ChatGPTNextWeb/NextChat) |
+| [Preline UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=preline&lang=zh) | 面板分隔控件 | 明显的把手分隔可调整宽度的内容面板 | 分配相邻工作区的宽度 | [可调分栏示例](https://preline.co/docs/components/layout-splitter.html) (风格展示) | [组件文档](https://preline.co/docs/) |
+| [Web Awesome](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-awesome&lang=zh) | 圆环进度控件 | 圆形进度标记在中央保留精确百分比 | 在紧凑列表里监控批量上传 | [环形进度示例](https://webawesome.com/docs/components/progress-ring/) (风格展示) | [组件文档](https://webawesome.com/docs/components/button/) |
 
 <a id="style-skeuo"></a>
 
@@ -144,6 +160,7 @@
 |---|---|---|---|---|---|
 | [21_21 DS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=21-21-ds&lang=zh) | 日本品牌参考、2121designsight | 纯白与青蓝色 #0090df、橙色 #ff9900 与“NEW”徽标、字重 600 标题 + 字重 400 正文比例、采用常规字距、不启用比例字宽（palt）、圆形语言切换器 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/2121designsight/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/2121designsight/DESIGN.md) |
 | [45R 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=45r&lang=zh) | 日本品牌参考、45r | 鲜明设计细节、Indigo #1c2940、A1 Gothic、Morisawa、轨道线颜色 #e5e7e9、矩形 + 6px 圆角、传承感、蓝色、现代日式风格 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/45r/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/45r/DESIGN.md) |
+| [A2A 示例客户端](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=a2a-demo&lang=zh) | 智能体发现 | 智能体名片与对话并排显示能力说明 | 根据能力选择远程智能体 | 暂未收录 | [a2aproject/a2a-samples](https://github.com/a2aproject/a2a-samples) |
 | [A2UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=a2ui&lang=zh) | 智能体界面 | 由声明式数据生成的原生控件与表单 | 可编辑日期、目的地和选项的行程规划器 | [项目网站](https://a2ui.org/) (真实网站) | [A2UI](https://github.com/a2ui-project/a2ui) |
 | [AG-UI Dojo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ag-ui-playground&lang=zh) | 智能体界面 | 将事件呈现为进度、工具调用与共享状态 | 追踪任务进度并查看工具返回的更新 | 暂未收录 | [AG-UI Dojo](https://github.com/ag-ui-protocol/ag-ui) |
 | [Agora Agent UI Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agora-agent&lang=zh) | 智能体界面 | 带实时转写的语音交互 | 带实时字幕和文本回看的语音对话 | 暂未收录 | [Agora Agent UI Kit](https://github.com/AgoraIO-Conversational-AI/agent-uikit) |
@@ -151,23 +168,30 @@
 | [Akita International University 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aiu&lang=zh) | 日本品牌 · 院校与学术机构 | Playfair Display、#0c8729 | 院校与学术机构 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aiu/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aiu/DESIGN.md) |
 | [ALSOK 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=alsok&lang=zh) | 日本品牌 · 企业形象 | root 10px、#1d50a2 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/alsok/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/alsok/DESIGN.md) |
 | [amana 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=amana&lang=zh) | 日本品牌 · 企业形象 | Custom Helvetica、#8d5ea5、圆角 11 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/amana/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/amana/DESIGN.md) |
+| [Amazon Bedrock Claude 对话示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aws-chat&lang=zh) | 云端知识问答 | 反馈对话框把评分关联到具体答案与文件 | 收集文档助手回答的修正意见 | 暂未收录 | [aws-samples/bedrock-claude-chat](https://github.com/aws-samples/bedrock-claude-chat) |
 | [Aomori Museum of Art 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aomori-museum&lang=zh) | 日本品牌 · 展馆与文化项目 | Noto Sans JP、#91d2e5、圆角 0 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aomori-museum/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aomori-museum/DESIGN.md) |
 | [Asahi Shinkin Bank 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-shinkin&lang=zh) | 日本品牌 · 金融产品 | Noto Sans JP、#c21a00、竖排文字 | 金融产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahi-shinkin/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahi-shinkin/DESIGN.md) |
 | [Ayura 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ayura&lang=zh) | 日本品牌 · 健康服务 | Poppins、#f8f5f5、圆角 25px、胶囊形控件 | 健康服务 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ayura/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ayura/DESIGN.md) |
 | [BASE FOOD 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=base-food&lang=zh) | 日本品牌参考、basefood | 温暖 黄色、D2C 自然、胶囊形 CTA、黑色 surface 区块+白色表面、完全营养食品 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/basefood/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/basefood/DESIGN.md) |
 | [bitbank 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bitbank&lang=zh) | 日本品牌 · 金融产品 | Lato + Noto Sans JP、#2eac91 | 金融产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bitbank/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bitbank/DESIGN.md) |
 | [bitFlyer 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bitflyer&lang=zh) | 日本品牌 · 金融产品 | Noto Sans JP、#1980e5 | 金融产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bitflyer/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bitflyer/DESIGN.md) |
+| [Bootstrap](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bootstrap&lang=zh) | 响应式栅格 | 画布外侧的导航抽屉配合响应式页面网格 | 在小屏幕折叠导航 | [抽屉示例](https://getbootstrap.com/docs/5.3/components/offcanvas) (风格展示) | [组件文档](https://getbootstrap.com/docs/5.3/components/buttons/) |
 | [CALPIS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=calpis&lang=zh) | 日本品牌参考、calpis | 鲜明设计细节、Istle 蓝色、品牌特有细节、白蓝配色、系统字体 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/calpis/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/calpis/DESIGN.md) |
 | [CAMK 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=camk&lang=zh) | 日本品牌 · 展馆与文化项目 | Noto Sans JP、#5bb016 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/camk/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/camk/DESIGN.md) |
 | [Canva 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canva&lang=zh) | 友好创意工作台 | 明亮渐变、圆润控件、亲和模板和视觉优先层级 | 创意编辑器、模板产品和大众设计工具 | 暂未收录 | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/canva/DESIGN.md) |
 | [Chainlit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chainlit&lang=zh) | 智能体界面 | 会话旁的步骤记录和产物面板 | 对照研究步骤查看生成的文件和图表 | [项目网站](https://chainlit.io/) (真实网站) | [Chainlit](https://github.com/Chainlit/chainlit) |
 | [Chakra UI 组件库](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chakra-ui&lang=zh) | 界面控件 | 青绿色状态色、圆角输入框和清晰间距 | 团队工具与偏好面板 | 暂未收录 | [Chakra UI 组件文档](https://chakra-ui.com/docs/components/concepts/overview) |
+| [Chart.js](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chart-js&lang=zh) | 画布图表 | 径向轴以相同量程对比多项指标 | 浏览一组标准化分数 | [雷达图示例](https://www.chartjs.org/docs/latest/charts/radar.html) (风格展示) | [组件文档](https://www.chartjs.org/docs/latest/charts/line.html) |
 | [Chateraise 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chateraise&lang=zh) | 日本品牌 · 餐饮与食品 | Pro W6、#551937、圆角 2px、胶囊形控件 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chateraise/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chateraise/DESIGN.md) |
+| [Chatscope 聊天界面组件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chat-elements&lang=zh) | 即时聊天组件 | 会话行与消息气泡采用统一的紧凑节奏 | 构建点对点通信和客服对话 | 暂未收录 | [chatscope/chat-ui-kit-react](https://github.com/chatscope/chat-ui-kit-react) |
 | [CHUGOKU MARINE PAINTS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chugoku-paint&lang=zh) | 日本品牌 · 企业形象 | Local Noto Sans JP、#004ea2 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chugoku-paint/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chugoku-paint/DESIGN.md) |
 | [CloudSign 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cloudsign&lang=zh) | 日本品牌 · 软件产品 | Noto Sans JP + Inter、#f42859、圆角 4px | 软件产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cloudsign/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cloudsign/DESIGN.md) |
 | [CopilotKit Generative UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-generative-ui&lang=zh) | 智能体界面 | 消息内嵌的天气、选项与生成界面 | 在回答中嵌入天气预报等交互卡片 | 暂未收录 | [CopilotKit Generative UI](https://github.com/CopilotKit/generative-ui) |
+| [扣子开发平台](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coze-studio&lang=zh) | 扣子智能体制作 | 模型选择、对话输入和消息操作彼此相邻 | 试验模型选项对机器人回答的影响 | 暂未收录 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) |
 | [DAIBIRU 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=daibiru&lang=zh) | 日本品牌 · 建筑与地产 | YakuHanJP + Noto Sans JP、#005fce | 建筑与地产 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/daibiru/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/daibiru/DESIGN.md) |
 | [daisyUI 主题系统](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=daisyui-theme-system&lang=zh) | daisyUI 主题系统 | 语义 CSS 类、可换肤控件、可调配色与圆角 | 多主题应用、快速界面组合 | [体验主题](https://daisyui.com/theme-generator/) (交互演示) | [规范](https://daisyui.com/components/) |
+| [Deep Agents 界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=langchain-deep&lang=zh) | 深度智能体 | 任务与文件侧栏配合子智能体标记和授权提示 | 追踪分配出去的工作及相关文件 | 暂未收录 | [langchain-ai/deep-agents-ui](https://github.com/langchain-ai/deep-agents-ui) |
+| [Deep Chat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=deepchat&lang=zh) | 多模态聊天控件 | 相机、麦克风与文件控件位于同一文字输入栏 | 嵌入紧凑多模态输入栏 | 暂未收录 | [OvidijusParsiunas/deep-chat](https://github.com/OvidijusParsiunas/deep-chat) |
 | [dinii 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dinii&lang=zh) | 日本品牌 · 餐饮与食品 | Noto Sans JP、#ff7500 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dinii/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dinii/DESIGN.md) |
 | [Eikoh Seminar 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=eikoh&lang=zh) | 日本品牌 · 院校与学术机构 | root 18px、#b51114 | 院校与学术机构 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/eikoh/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/eikoh/DESIGN.md) |
 | [ElevenLabs UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=elevenlabs-ui&lang=zh) | 智能体界面 | 语音光球、波形与会话控件 | 用单个视觉焦点呈现收听与说话状态的语音助手 | 暂未收录 | [ElevenLabs UI](https://github.com/elevenlabs/ui) |
@@ -177,6 +201,7 @@
 | [Good Design Award 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=good-design-award&lang=zh) | 日本设计奖编辑风格 | 红色 G 标、克制画廊和证据导向项目展示 | 奖项、作品集和设计档案 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/g-mark/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/g-mark/DESIGN.md) |
 | [Goose](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=goose&lang=zh) | 智能体界面 | 桌面任务会话与扩展调用 | 跟踪跨多个扩展执行的桌面任务 | [项目网站](https://block.github.io/goose/) (真实网站) | [Goose](https://github.com/aaif-goose/goose) |
 | [GOV.UK 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gov-uk&lang=zh) | 英国公共服务设计 | 黑色正文、大量留白、强蓝链接、明确表单状态 | 政府服务、公共信息和无障碍事务流程 | 暂未收录 | [GOV.UK Frontend](https://github.com/alphagov/govuk-frontend) |
+| [Gradio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gradio&lang=zh) | 模型演示 | 模型控件、对话和媒体预览共用块式布局 | 搭建可交互模型演示 | 暂未收录 | [gradio-app/gradio](https://github.com/gradio-app/gradio) |
 | [HAKUTEN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hakuten&lang=zh) | 日本品牌 · 创意作品集 | Be Vietnam Pro + Noto Sans JP、#9a2b2b | 创意作品集 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hakuten/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hakuten/DESIGN.md) |
 | [Hands 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hands&lang=zh) | 日本品牌参考、hands | 深绿色、高密度零售、实用、系统字体、扁平 按钮 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hands/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hands/DESIGN.md) |
 | [Higashi Honganji 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=higashihonganji&lang=zh) | 日本品牌 · 企业形象 | YakuHanJP + Noto Sans JP、#c5aa5a、竖排文字 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/higashihonganji/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/higashihonganji/DESIGN.md) |
@@ -230,7 +255,9 @@
 | [NHS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nhs&lang=zh) | 公共服务无障碍风格 | 高可读字体、强蓝色、明确操作和安心层级 | 医疗、公共服务和高信任表单 | 暂未收录 | [NHS Frontend](https://github.com/nhsuk/nhsuk-frontend) |
 | [NIHON KOGAKUIN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neec&lang=zh) | 日本品牌 · 院校与学术机构 | LINE Seed JP、#d22502 | 院校与学术机构 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/neec/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/neec/DESIGN.md) |
 | [NIMS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nims&lang=zh) | 日本品牌 · 院校与学术机构 | Noto Sans JP、#15274c | 院校与学术机构 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nims/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nims/DESIGN.md) |
+| [NLUX](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nlux&lang=zh) | 自然语言界面 | 开场问题和角色标签围绕流式答复排列 | 用可选开场问题引导首次提问 | 暂未收录 | [nlkitai/nlux](https://github.com/nlkitai/nlux) |
 | [Nomura Research Institute 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nri&lang=zh) | 日本品牌 · 企业形象 | Noto Sans JP、#00196e、圆角 12px | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nri/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nri/DESIGN.md) |
+| [Nuxt UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nuxt-ui&lang=zh) | 命令面板 | 以检索为中心的命令面板分组显示目的地和操作 | 在 Vue 看板里寻找命令 | [命令面板示例](https://ui.nuxt.com/docs/components/command-palette) (风格展示) | [组件文档](https://ui.nuxt.com/docs/components) |
 | [OGAWA DENKI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ogawa-denki&lang=zh) | 日本品牌 · 工业产品目录 | Noto Sans JP Variable、#004ea2 | 工业产品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ogawa-denki/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ogawa-denki/DESIGN.md) |
 | [Oji Holdings 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ojiholdings&lang=zh) | 日本品牌 · 工业产品目录 | Noto Sans JP、#005bac | 工业产品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ojiholdings/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ojiholdings/DESIGN.md) |
 | [Okinawa Churaumi Aquarium 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=churaumi&lang=zh) | 日本品牌 · 企业形象 | Web、#032574 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/churaumi/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/churaumi/DESIGN.md) |
@@ -250,10 +277,12 @@
 | [SETAGAYA ART MUSEUM 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=setagayaartmuseum&lang=zh) | 日本品牌 · 展馆与文化项目 | YakuHanJP + Noto Sans CJK JP、#3e4eb8 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/setagayaartmuseum/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/setagayaartmuseum/DESIGN.md) |
 | [Shibaura Institute of Technology 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shibaura-it&lang=zh) | 日本品牌 · 院校与学术机构 | Noto Sans JP、#134e3b、竖排文字 | 院校与学术机构 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/shibaura-it/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/shibaura-it/DESIGN.md) |
 | [Shizuoka Prefectural Museum of Art 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spmoa&lang=zh) | 日本品牌 · 展馆与文化项目 | FOT-UD、#455788 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/spmoa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/spmoa/DESIGN.md) |
+| [Shoelace](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shoelace&lang=zh) | 原生网页组件 | 紧凑扫码区搭配功能相同的文字入口 | 跨设备分享页面 | [二维码示例](https://shoelace.style/components/qr-code) (风格展示) | [组件文档](https://shoelace.style/components/button) |
 | [siroca 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=siroca&lang=zh) | 日本品牌 · 企业形象 | Noto Sans JP self-host、#11ade6 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/siroca/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/siroca/DESIGN.md) |
 | [SMBC 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smbc&lang=zh) | 日本品牌 · 金融产品 | Noto Sans JP、#017a4f | 金融产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/smbc/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/smbc/DESIGN.md) |
 | [STANLEY ELECTRIC 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stanley&lang=zh) | 日本品牌 · 企业形象 | Noto Sans JP、#ff5611 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/stanley/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/stanley/DESIGN.md) |
 | [STORES 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stores&lang=zh) | 日本品牌参考、stores | 暖中性色、Vividblue、薄荷色 强调、ShoraiSansStdN、SaaS 可信感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/stores/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/stores/DESIGN.md) |
+| [Streamlit 对话控件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=streamlit-app&lang=zh) | 数据应用对话 | 对话消息与数据控件、回答评分并排 | 为数据分析应用补充反馈环节 | 暂未收录 | [组件文档](https://docs.streamlit.io/develop/api-reference) |
 | [Studio Ghibli 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=studio-ghibli&lang=zh) | 日本品牌参考、ghibli | 经典、温暖感、手工感、沉静、庄重 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ghibli/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ghibli/DESIGN.md) |
 | [Sumitomo Metal Mining 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smm&lang=zh) | 日本品牌 · 企业形象 | root 3、#2569a3、圆角 900px | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/smm/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/smm/DESIGN.md) |
 | [SUZURI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=suzuri&lang=zh) | 日本品牌 · 商品目录 | Noto Sans JP、#067bbf、圆角 8px | 商品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/suzuri/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/suzuri/DESIGN.md) |
@@ -296,6 +325,7 @@
 |---|---|---|---|---|---|
 | [Adobe Spectrum 2 设计系统](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=spectrum-two&lang=zh) | 创意工具 | 自适应灰色面板、紧凑字段与语义强调色 | 创作工具与媒体设置 | 暂未收录 | [Adobe Spectrum](https://spectrum.adobe.com/) |
 | [半扁平界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=flat-two&lang=zh) | 半扁平 | 轻微投影将白色设置面板与色块背景分开 | 设置页与新手引导 | 暂未收录 | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L674) |
+| [阪急巴士](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hankyubus&lang=zh) | 交通服务 | 圆润字体、浅天蓝底与清晰错位的按钮投影 | 时刻表查询与公交服务通知 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hankyubus/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hankyubus/DESIGN.md) |
 | [Mantine 组件库](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mantine&lang=zh) | 管理控件 | 柔和的灰色分隔线、紧凑控件与高饱和蓝色选中态 | 管理后台和项目工具 | 暂未收录 | [Mantine 组件文档](https://mantine.dev/core/button/) |
 | [Radix 主题组件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=radix-themes&lang=zh) | 主题控件 | 同色阶表面、紫色焦点环与紧凑的字号层级 | 设置对话框与紧凑控制面板 | 暂未收录 | [Radix Themes 组件文档](https://www.radix-ui.com/themes/docs/components/button) |
 | [TypeUI 精致高端](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=typeui-premium&lang=zh) | 精致高端 | Inter · #3b82f6, #8b5cf6 | 网站界面与落地页 | 暂未收录 | [TypeUI DESIGN.md](https://github.com/bergside/awesome-design-skills/tree/main/skills/premium/DESIGN.md) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/premium) |
@@ -308,8 +338,10 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [ChatKit 进阶示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatkit-examples&lang=zh) | 客服与新闻助手 | 对话面板与客户背景或新闻资料并排呈现 | 结合相邻工作区的信息回答问题 | 暂未收录 | [openai/openai-chatkit-advanced-samples](https://github.com/openai/openai-chatkit-advanced-samples) |
 | [Fluent 2 助手](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fluent-copilot&lang=zh) | 办公助手 | 柔和的亚克力面板、紧凑工具栏与悬浮助手输入框 | 办公助手与工作区 | 暂未收录 | [Microsoft Fluent 2](https://fluent2.microsoft.design/) |
 | [Microsoft Fluent 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=microsoft-fluent&lang=zh) | Fluent 2 设计系统 | 分层中性表面、克制色彩、柔和深度和熟悉控件 | 企业效率、协作和微软式应用 | [StyleKit 风格展示](https://www.stylekit.top/styles/fluent-design/showcase) (风格展示) | [Fluent UI](https://github.com/microsoft/fluentui) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/fluent-design.ts) · [Fluent 2 React 组件](https://fluent2.microsoft.design/components/web/react/) |
+| [VS Code 智能体会话](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vs-code-chat&lang=zh) | 编辑器会话管理 | 会话标题与状态标记共用编辑器侧栏 | 回到未完成的编程任务 | 暂未收录 | [交互说明](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions) |
 
 <a id="style-industrial"></a>
 
@@ -320,7 +352,9 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [amadana 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=amadana&lang=zh) | 日本品牌参考、amadana | 工业感、画廊式编排、暗色模式、红色强调、单一字体 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/amadana/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/amadana/DESIGN.md) |
+| [ComfyUI 前端](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=comfyui&lang=zh) | 节点工作流助手 | 停靠助手在图像工作流旁显示技能与运行审批 | 执行前检查图像工作流 | 暂未收录 | [Comfy-Org/ComfyUI_frontend](https://github.com/Comfy-Org/ComfyUI_frontend) |
 | [Dieter Rams 功能极简](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dieter-rams-functional-minimalism&lang=zh) | 十原则产品克制 | 中性网格、诚实材质和功能导向细节 | 硬件、工具和长生命周期产品界面 | 暂未收录 | [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
+| [FlowGram.AI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=flowgram&lang=zh) | 可视化编排画布 | 缩略视口和缩放控件辅助浏览大型节点集合 | 在工作流画布中帮助用户定位 | 暂未收录 | [bytedance/flowgram.ai](https://github.com/bytedance/flowgram.ai) |
 | [工业粗野主义风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=industrial-brutalist-ui&lang=zh) | 硬朗机械瑞士界面 | 锐利对比、瑞士字体、裸露结构、实验对齐 | 实验工具、技术品牌和文化网站 | 暂未收录 | [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/brutalist-skill) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/monochrome-industrial) |
 | [点阵工业界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dot-matrix&lang=zh) | 点阵风格、点阵 | 点阵网、黑白面板与红色仪表标记 | 硬件控制与声音设置 | 暂未收录 | [Nothing Design Skill](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/nothing-design/SKILL.md) |
 
@@ -353,15 +387,18 @@
 | [ANDPAD 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=andpad&lang=zh) | 日本品牌 · 建筑与地产 | TypeSquare、#ef3340 | 建筑与地产 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/andpad/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/andpad/DESIGN.md) |
 | [Ant Design 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ant-design&lang=zh) | 企业级中式设计语言 | 清晰蓝色强调、密集表单、结构化企业组件 | 后台系统、企业 SaaS 和数据密集业务应用 | 暂未收录 | [Ant Design](https://github.com/ant-design/ant-design) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/ant) |
 | [Ant Design X](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ant-design-x&lang=zh) | 智能体界面 | 含头像、发送框和步骤的企业消息气泡 | 在核对资料时显示进度的客服对话 | [项目网站](https://ant-design-x.antgroup.com/components/bubble) (真实网站) | [Ant Design X](https://github.com/ant-design/x) |
+| [AnythingLLM](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=anythingllm&lang=zh) | 工作区知识库对话 | 追问、文件卡片与引用留在同一条消息流中 | 运行工具前向用户追问缺失条件 | 暂未收录 | [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) |
 | [Asahi Beer 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-beer&lang=zh) | 日本品牌参考、asahibeer | 鲜明设计细节、亲和、企业风格、干净、促销感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahibeer/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahibeer/DESIGN.md) |
 | [Asahi Kasei 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahi-kasei&lang=zh) | 日本品牌 · 工业产品目录 | unicode-range、#005bac | 工业产品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahi-kasei/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahi-kasei/DESIGN.md) |
 | [Asahi Soft Drinks 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=asahiinryo&lang=zh) | 日本品牌 · 餐饮与食品 | Noto Sans CJK JP、#052d85 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/asahiinryo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/asahiinryo/DESIGN.md) |
 | [ASKUL 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=askul&lang=zh) | 日本品牌参考、askul | 实用、高效、高密度、可信感、商业 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/askul/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/askul/DESIGN.md) |
 | [Astellas Pharma 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=astellas&lang=zh) | 日本品牌 · 健康服务 | Noto Sans JP、#d91e49 | 健康服务 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/astellas/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/astellas/DESIGN.md) |
+| [Atlassian 设计系统](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=atlassian&lang=zh) | 协作产品指引 | 锚定在控件旁的聚光提示逐步介绍操作 | 引导新成员使用任务管理工具 | 暂未收录 | [组件文档](https://atlassian.design/components/) |
 | [AWS Cloudscape 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aws-cloudscape&lang=zh) | 云运维设计系统 | 结构化导航、密集资源表格和克制蓝灰层级 | 云控制台、基础设施工具和企业运维 | 暂未收录 | [AWS Cloudscape](https://github.com/cloudscape-design/components) |
 | [BANDAI NAMCO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bandai-namco&lang=zh) | 日本品牌参考、bandainamco | 暗色画布、内容优先、高密度 的 门户、平台徽标、锐利边缘 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/bandainamco/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/bandainamco/DESIGN.md) |
 | [Benesse 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=benesse&lang=zh) | 日本品牌参考、benesse | 暖灰色、企业蓝、编辑风格 大型 标题、Koburina Gothic 端正字形、可信感 的 education 与 life business | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/benesse/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/benesse/DESIGN.md) |
 | [Brother 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=brother&lang=zh) | 日本品牌参考、brother | 深海军蓝、可信的企业风格、Yu Gothic、结构化信息、锐利的矩形 UI、亲和的陪伴感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/brother/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/brother/DESIGN.md) |
+| [Browser Use 网页界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=browser-use-ui&lang=zh) | 浏览器智能体 | 浏览器与智能体设置紧邻任务区域 | 设置自动化浏览会话 | 暂未收录 | [browser-use/web-ui](https://github.com/browser-use/web-ui) |
 | [Calbee 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=calbee&lang=zh) | 日本品牌参考、calbee | 活力、亲和、Karby 红色、暖米色、食品 Corporation | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/calbee/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/calbee/DESIGN.md) |
 | [Canon 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canon&lang=zh) | 日本品牌参考、canon | Canon 红色、统一使用 Noto Sans JP、胶囊形按钮、现代企业风格、高端 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/canon/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/canon/DESIGN.md) |
 | [Canonical Vanilla 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=canonical-vanilla&lang=zh) | Ubuntu 产品设计语言 | 茄紫强调、暖中性色、精确网格和文档清晰度 | 开源产品、云平台和技术网站 | 暂未收录 | [Vanilla Framework](https://github.com/canonical/vanilla-framework) |
@@ -381,6 +418,7 @@
 | [Databricks 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=databricks&lang=zh) | 产品界面 · 商业分析 | DM Sans、#eb1600、#ffffff、#ff3621 | 商业分析 | [设计样本](https://getdesign.md/design-md/databricks/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/databricks/DESIGN.md) |
 | [DNP 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dnp&lang=zh) | 日本品牌 · 企业形象 | YakuHanJP + Noto Sans JP、#1432aa、圆角 0 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dnp/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dnp/DESIGN.md) |
 | [Elastic EUI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=elastic-eui&lang=zh) | 搜索与可观测设计系统 | 信息密集面板、语义色和精确分析控件 | 搜索、安全、可观测和分析产品 | 暂未收录 | [Elastic EUI](https://github.com/elastic/eui) |
+| [Element Plus 交互控件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=element-plus-controls&lang=zh) | 管理端控件 | 多列选项逐级缩小范围 | 选择地区和分层类别 | [级联选择器示例](https://element-plus.org/en-US/component/cascader) (风格展示) | [组件文档](https://element-plus.org/en-US/component/overview.html) |
 | [Element Plus X](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=element-plus-x&lang=zh) | 智能体界面 | Vue 对话气泡与输入操作 | 在对话里展示订单进度的客服助手 | 暂未收录 | [Element Plus X](https://github.com/element-plus-x/Element-Plus-X) |
 | [ENEOS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=eneos&lang=zh) | 日本品牌参考、eneos | 可信、稳健、企业风格、整齐、活力 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/eneos/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/eneos/DESIGN.md) |
 | [Epson 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=epson&lang=zh) | 日本品牌参考、epson | 稳健、干净、结构化信息、企业风格、科技 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/epson/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/epson/DESIGN.md) |
@@ -459,6 +497,7 @@
 | [Pasco Shikishima 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pasconet&lang=zh) | 日本品牌 · 餐饮与食品 | Noto Sans JP、#008f43 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/pasconet/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/pasconet/DESIGN.md) |
 | [Preferred Networks 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=preferred-networks&lang=zh) | 日本品牌 · 软件产品 | Noto Sans JP、#1a4aff | 软件产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/preferred-networks/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/preferred-networks/DESIGN.md) |
 | [RAKUS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rakus&lang=zh) | 日本品牌 · 软件产品 | Noto Sans JP、#f08300、圆角 5px | 软件产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/rakus/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/rakus/DESIGN.md) |
+| [React Suite](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rsuite&lang=zh) | 企业表单控件 | 复选列表与已选值汇总放在同一选择器中 | 在大型列表里管理成员 | [多选选择器示例](https://rsuitejs.com/components/check-picker/) (风格展示) | [组件文档](https://rsuitejs.com/components/overview/) |
 | [Recruit 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=recruit&lang=zh) | 日本品牌参考、recruit | 企业蓝、编辑风格、Tazugane Gothic与Graphik Web、日式-European 字体 对比、留白 Rhythm | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/recruit/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/recruit/DESIGN.md) |
 | [Red Hat PatternFly 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=red-hat-patternfly&lang=zh) | 企业开源设计系统 | 结构化导航、稳健数据视图和无障碍红色强调 | 企业平台、基础设施和后台管理 | 暂未收录 | [PatternFly](https://github.com/patternfly/patternfly) |
 | [Renesas 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=renesas&lang=zh) | 日本品牌 · 企业形象 | DM Sans、#2a289d、圆角 4 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/renesas/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/renesas/DESIGN.md) |
@@ -522,16 +561,20 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [1win 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=1win&lang=zh) | 产品界面 · 数字服务 | Inter、#00b24b、#0075ff、#ffffff | 数字服务 | [设计样本](https://getdesign.md/design-md/1win/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/1win/DESIGN.md) |
+| [AG Charts](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ag-charts&lang=zh) | 金融图表 | 蜡烛图与紧凑图例共用精确刻度 | 金融及运营图表布局 | 暂未收录 | [组件文档](https://www.ag-grid.com/charts/javascript/quick-start/) |
 | [and wander 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=and-wander&lang=zh) | 日本品牌参考、andwander | 默认暗色模式、极简、高端时尚户外、西文字体优先、较小的基础字号、字体驱动 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/andwander/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/andwander/DESIGN.md) |
 | [Audio-Technica 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=audio-technica&lang=zh) | 日本品牌参考、audio-technica | 锐利、技术感、高端、极简、精密 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/audio-technica/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/audio-technica/DESIGN.md) |
 | [Basecamp 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=basecamp&lang=zh) | 产品界面 · 工作效率工具 | Graphik、#2377d2、#ffffff、#ffdc74 | 工作效率工具 | [设计样本](https://getdesign.md/design-md/basecamp/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/basecamp/DESIGN.md) |
 | [光束边框暗色界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=beam-bordered-dark-ui&lang=zh) | 动画光束框架系统 | 近黑面板、游走边框光和精确辉光 | AI 产品、看板和功能展示 | 暂未收录 | [Better Design](https://github.com/marvkr/better-design/tree/main/components/beam-lib) · [Components（历史版本）](https://github.com/marvkr/better-design/tree/175e7ba49bcf83857abc32933686b5aa3abb197e/components/beam-custom) |
+| [big-AGI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=big-agi&lang=zh) | 多模型输入区 | 语音与附件操作集中在紧凑的提示词输入区 | 比较多模态输入的组织方式 | 暂未收录 | [enricoros/big-AGI](https://github.com/enricoros/big-AGI) |
 | [BMW M 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bmw-m&lang=zh) | 赛车性能风格 | 赛车高对比、M 色条、技术精度 | 性能产品和运动科技 | [设计样本](https://getdesign.md/design-md/bmw-m/preview.html) (风格展示) | [BMW M DESIGN.md](https://getdesign.md/bmw-m/design-md) |
+| [Bolt.new 参考实现](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bolt-stack&lang=zh) | 代码生成工作台 | 产物位于对话与代码预览之间 | 跟踪从提示词到项目预览的生成过程 | 暂未收录 | [stackblitz/bolt.new](https://github.com/stackblitz/bolt.new) |
 | [Bugatti 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=bugatti&lang=zh) | 电影黑超奢华 | 电影黑、单色克制、纪念碑式大字 | 奢侈品发布和高端产品展示 | [设计样本](https://getdesign.md/design-md/bugatti/preview.html) (风格展示) | [Bugatti DESIGN.md](https://getdesign.md/bugatti/design-md) |
 | [Catppuccin 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=catppuccin&lang=zh) | 舒缓粉彩代码主题 | 暖暗底色、薰衣草蓝强调和均衡粉彩语义色 | 开发工具、终端、编辑器和安静暗色看板 | 暂未收录 | [Catppuccin](https://github.com/catppuccin/catppuccin) |
 | [CircleCI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=circleci&lang=zh) | 产品界面 · 开发者工具 | Space Grotesk、#f4f6f9、#00db75、#005700 | 开发者工具 | [设计样本](https://getdesign.md/design-md/circleci/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/circleci/DESIGN.md) |
 | [ClickHouse 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=clickhouse&lang=zh) | 黄色技术文档 | 黄色强调、技术布局、文档优先层级 | 数据库、分析和技术文档 | [设计样本](https://getdesign.md/design-md/clickhouse/preview.html) (风格展示) | [ClickHouse DESIGN.md](https://getdesign.md/clickhouse/design-md) |
 | [Cline](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cline&lang=zh) | 智能体界面 | 带工具授权步骤的编码任务 | 在编码任务中逐项审批工具操作 | [项目网站](https://cline.bot/) (真实网站) | [Cline](https://github.com/cline/cline) |
+| [CloudCLI / Claude Code UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=claude-code-ui&lang=zh) | 编程助手网页面板 | 网页对话并列展示修订记录、技能和浏览活动 | 跨设备追踪代码会话 | 暂未收录 | [siteboon/claudecodeui](https://github.com/siteboon/claudecodeui) |
 | [Cohere 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cohere&lang=zh) | 鲜艳企业 AI | 鲜艳渐变、几何形态、数据密集看板 | 企业 AI 平台和分析产品 | [设计样本](https://getdesign.md/design-md/cohere/preview.html) (风格展示) | [Cohere DESIGN.md](https://getdesign.md/cohere/design-md) |
 | [Composio 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=composio&lang=zh) | 彩色集成暗色界面 | 现代暗色表面和彩色集成图标 | 集成目录和 Agent 工具平台 | [设计样本](https://getdesign.md/design-md/composio/preview.html) (风格展示) | [Composio DESIGN.md](https://getdesign.md/composio/design-md) |
 | [Continue](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=continue-dev&lang=zh) | 智能体界面 | 编辑器内的行内建议与文件上下文 | 结合当前文件的行内代码编辑 | [项目网站](https://www.continue.dev/) (真实网站) | [Continue](https://github.com/continuedev/continue) |
@@ -546,9 +589,11 @@
 | [FUJIPAN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fujipan&lang=zh) | 日本品牌 · 餐饮与食品 | Web、#e42a39 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/fujipan/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/fujipan/DESIGN.md) |
 | [GitLab 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gitlab&lang=zh) | 产品界面 · 开发者工具 | GitLab Sans、#18171d、#fcfbfc、#7759c2 | 开发者工具 | [设计样本](https://getdesign.md/design-md/gitlab/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/gitlab/DESIGN.md) |
 | [Goldwin 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=goldwin&lang=zh) | 日本品牌参考、goldwin | 户外、技术感、双字体系统、全局启用比例字宽（palt）、浅色 字重 300、深炭色 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/goldwin/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/goldwin/DESIGN.md) |
+| [Google ADK 调试界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=google-adk&lang=zh) | 智能体开发套件 | 追踪图、事件页签和工具确认围绕测试对话布局 | 在完整运行中定位工具调用问题 | 暂未收录 | [google/adk-web](https://github.com/google/adk-web) |
 | [Gruvbox 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gruvbox&lang=zh) | 复古暖色终端配色 | 深棕底色、柔橙、橄榄绿和低眩光对比 | 终端、编辑器、开发工具和复古技术看板 | 暂未收录 | [Gruvbox](https://github.com/morhetz/gruvbox) |
 | [HashiCorp 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hashicorp&lang=zh) | 企业基础设施黑白风 | 干净黑白、模块化基础设施图 | DevOps、基础设施和企业平台 | [设计样本](https://getdesign.md/design-md/hashicorp/preview.html) (风格展示) | [HashiCorp DESIGN.md](https://getdesign.md/hashicorp/design-md) |
 | [Hugging Face 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hugging-face&lang=zh) | 友好开放机器学习社区 | 暖黄色、表情式角色线索和实用模型卡片 | AI 社区、模型平台和开发者教育 | [设计样本](https://getdesign.md/design-md/huggingface/preview.html) (风格展示) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/huggingface/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/huggingface/DESIGN.md) |
+| [HumanLayer 会话管理](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-human&lang=zh) | 智能体会话监控 | 会话表突出待批准事项与继续输入入口 | 并行监督多个运行会话 | 暂未收录 | [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) |
 | [石巻工房 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ishinomaki-laboratory&lang=zh) | 日本品牌参考、ishinomaki-lab | Monospace (etc.)、General Grotesque 单色、零圆角直角造型、纯白 #FFF、黑色 #000、灰色 #8D8C8A、细线分隔 #f1f1f1、暗色 #151515、#F3EFE8、Plywood、DIY、本地制造感、鲜明设计细节 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ishinomaki-lab/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ishinomaki-lab/DESIGN.md) |
 | [KAPITAL 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kapital&lang=zh) | 日本品牌参考、kapital | 深棕色、Kameron serif、Courier New Monospace、描边 CTA、鲜明设计细节、工艺感、复古、Fork Loa | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kapital/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kapital/DESIGN.md) |
 | [KEYENCE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=keyence&lang=zh) | 日本品牌参考、keyence | 技术感、品牌特有细节、高性能感、红色强调、专业 B2B | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/keyence/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/keyence/DESIGN.md) |
@@ -557,6 +602,7 @@
 | [Linear 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=linear&lang=zh) | 精密紫色产品极简 | 超极简暗色、细分割线、克制紫色 | 任务管理、Agent 控制台和效率 SaaS | [StyleKit 风格展示](https://www.stylekit.top/styles/linear-style/showcase) (风格展示) · [打开示例](https://linear.app/) (真实网站) · [设计样本](https://getdesign.md/design-md/linear.app/preview.html) (风格展示) | [Linear DESIGN.md](https://getdesign.md/linear.app/design-md) · [StyleSeed skin](https://github.com/bitjaru/styleseed/blob/main/skins/linear/skin.json) · [Better Design](https://github.com/marvkr/better-design/tree/main/components/linear) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/linear-style.ts) · [Components](https://github.com/marvkr/better-design/tree/main/components/linear-quality) |
 | [Lovable 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lovable&lang=zh) | 友好渐变构建器 | 俏皮渐变、亲和文案、友好开发者质感 | AI 构建器和入门型开发工具 | [设计样本](https://getdesign.md/design-md/lovable/preview.html) (风格展示) | [Lovable DESIGN.md](https://getdesign.md/lovable/design-md) |
 | [流明暗色界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lumen-dark-ui&lang=zh) | 发光暗色产品界面 | 黑色层次、聚焦白光和冷色环境辉光 | 高端 AI、金融和媒体工具 | 暂未收录 | [Better Design](https://github.com/marvkr/better-design/tree/main/components/lumen-dark) |
+| [MCP 检查器](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mcp-inspector&lang=zh) | 模型上下文协议 | 资源与提示词面板共享工具调用历史 | 查看服务提供的提示词与工具 | 暂未收录 | [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector) |
 | [MiniMax 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=minimax&lang=zh) | 大胆霓虹 AI 暗色 | 大胆暗色界面和鲜明霓虹强调 | AI 模型平台和未来感产品发布 | [设计样本](https://getdesign.md/design-md/minimax/preview.html) (风格展示) | [MiniMax DESIGN.md](https://getdesign.md/minimax/design-md) |
 | [Mintlify 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mintlify&lang=zh) | 绿色阅读型文档 | 干净文档表面、绿色强调、清晰导航 | 文档、API 参考和知识库 | [设计样本](https://getdesign.md/design-md/mintlify/preview.html) (风格展示) | [Mintlify DESIGN.md](https://getdesign.md/mintlify/design-md) |
 | [三井不動産 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mitsui-fudosan&lang=zh) | 日本品牌参考、mitsui-fudosan | 权威感、精致、高端、字体排版、锐利 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mitsui-fudosan/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mitsui-fudosan/DESIGN.md) |
@@ -567,6 +613,7 @@
 | [Nuxt 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nuxt&lang=zh) | 产品界面 · 开发者工具 | Outfit、#00dc82、#171717、#75edae | 开发者工具 | [设计样本](https://getdesign.md/design-md/nuxt/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/nuxt/DESIGN.md) |
 | [NVIDIA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nvidia&lang=zh) | 绿黑技术力量感 | 绿黑能量、技术图示、高性能语气 | AI 硬件、算力和技术发布 | [设计样本](https://getdesign.md/design-md/nvidia/preview.html) (风格展示) | [NVIDIA DESIGN.md](https://getdesign.md/nvidia/design-md) |
 | [Ollama 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ollama&lang=zh) | 黑白本地终端 | 终端优先黑白极简和朴素留白 | 本地 AI 工具、CLI 和模型目录 | [设计样本](https://getdesign.md/design-md/ollama/preview.html) (风格展示) | [Ollama DESIGN.md](https://getdesign.md/ollama/design-md) |
+| [Open Lovable](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-lovable&lang=zh) | 网站构建助手 | 代码更新进度与侧栏输入并列 | 在网站构建期间反馈进度 | 暂未收录 | [firecrawl/open-lovable](https://github.com/firecrawl/open-lovable) |
 | [OpenCode 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=opencode&lang=zh) | 开发者暗色编程界面 | 暗色编程表面、终端线索、紧凑技术层级 | 编程 Agent、IDE 和开发者控制台 | [设计样本](https://getdesign.md/design-md/opencode.ai/preview.html) (风格展示) | [OpenCode DESIGN.md](https://getdesign.md/opencode.ai/design-md) |
 | [OpenHands](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=openhands&lang=zh) | 智能体界面 | 编码对话与终端、文件视图并列 | 对照终端输出和项目文件审阅代码改动 | [项目网站](https://openhands.dev/) (真实网站) | [OpenHands](https://github.com/OpenHands/OpenHands) |
 | [Palantir 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=palantir&lang=zh) | 产品界面 · 商业分析 | Alliance No.2、#1e2124、#1e1f2b、#2b5945 | 商业分析 | [设计样本](https://getdesign.md/design-md/palantir/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/palantir/DESIGN.md) |
@@ -604,6 +651,7 @@
 | [XIAS Atlas 仪表盘](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=xias-atlas-dashboard&lang=zh) | XIAS Atlas 仪表盘 | 突出的收入指标、多种图表形式、明暗主题令牌 | 分析控制台、业务仪表盘 | [体验仪表盘](https://plugin87.github.io/ux-ui-agent-skills/showcase/) (交互演示) | [规范](https://github.com/plugin87/ux-ui-agent-skills/tree/main/examples/showcase) |
 | [XIAS Meridian 终端](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=xias-meridian-terminal&lang=zh) | XIAS Meridian 终端 | 密集市场面板、紧凑图表、结构化数据层级 | 高密度监控界面、交易界面参考 | [体验终端](https://plugin87.github.io/ux-ui-agent-skills/terminal/) (交互演示) | [规范](https://github.com/plugin87/ux-ui-agent-skills) |
 | [雅马哈风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=yamaha&lang=zh) | 精工声音与出行 | 黑白精度、丰富产品影像和技术传承 | 音乐、乐器、出行和工程产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/yamaha/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/yamaha/DESIGN.md) |
+| [Zed 智能体面板](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=zed-agent&lang=zh) | 编辑器助手面板 | 紧凑对话和输入区并排停靠在代码编辑器旁 | 同时查看提示词与源文件 | 暂未收录 | [交互说明](https://zed.dev/docs/ai/agent-panel) |
 
 <a id="style-outline"></a>
 
@@ -613,7 +661,40 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [Base UI 基础控件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=base-ui-primitives&lang=zh) | 基础交互控件 | 检索框、焦点状态和选项列表构成一个选择单元 | 定制可用键盘操作的选择器 | [组合框示例](https://base-ui.com/react/components/combobox) (风格展示) | [组件文档](https://base-ui.com/react/components) |
+| [英国政府设计系统](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=govuk&lang=zh) | 政务服务表单 | 清晰的字段标签与错误说明紧邻对应输入 | 帮助用户修正未完成的表单 | [出错与重试示例](https://design-system.service.gov.uk/components/error-message/) (风格展示) | [组件文档](https://design-system.service.gov.uk/components/) |
 | [线框界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=outline-interface&lang=zh) | 线框 | 粗细一致的描边、留空字段与线框按钮 | 表单构建器与线框原型 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/outlineStyle/style.md) |
+| [Radix 基础控件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=radix-primitives&lang=zh) | 上下文浮层 | 菜单对齐上下文命令、子菜单与快捷键 | 为选中对象提供次级操作 | [上下文菜单示例](https://www.radix-ui.com/primitives/docs/components/context-menu) (风格展示) | [组件文档](https://www.radix-ui.com/primitives/docs/overview/introduction) |
+
+<a id="style-metro"></a>
+
+### [Metro 设计语言 · Metro design language](https://starvingarc.github.io/agent-ui-atlas/?family=metro&lang=zh)
+
+矩形色块承担导航，用大字号与轻量图标取代繁复边框。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [Metro 设计语言](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=metro-interface&lang=zh) | 磁贴设计、动态磁贴 | 矩形色块承担导航，用大字号与轻量图标取代繁复边框 | 触控启动器和服务目录 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#metro) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Metro_(design_language)) |
+
+<a id="style-aqua"></a>
+
+### [Aqua 水晶界面 · Aqua interface](https://starvingarc.github.io/agent-ui-atlas/?family=aqua&lang=zh)
+
+半透明水蓝控件搭配细条纹亮面底板。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [Aqua 水晶界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aqua-interface&lang=zh) | 水晶按钮、果冻按钮 | 半透明水蓝控件搭配细条纹亮面底板 | 媒体工具和桌面偏好设置 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#aqua) · [Apple · 视觉背景](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/) |
+
+<a id="style-operator"></a>
+
+### [工业人机界面 · Industrial HMI](https://starvingarc.github.io/agent-ui-atlas/?family=operator&lang=zh)
+
+深色仪表面板对齐读数、单位、阈值与状态信号。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [工业人机界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=operator-interface&lang=zh) | 组态屏、工控界面、监控面板 | 深色仪表面板对齐读数、单位、阈值与状态信号 | 运行看板与流程模拟 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#operator) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Industrial_control_system) |
 
 <a id="group-modern"></a>
 
@@ -632,6 +713,7 @@
 | [瑞士国际主义风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-international-style&lang=zh) | 网格主导现代字体风格 | 严格网格、无衬线字、不对称平衡和客观层级 | 企业网站、文档、作品集和信息设计 | [StyleKit 风格展示](https://www.stylekit.top/styles/swiss-style/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/swiss-style.ts) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
 | [瑞士海报风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-poster&lang=zh) | 国际主义海报界面 | 严格网格、不对称字体和高冲击几何色 | 活动、文化和字体型落地页 | [StyleKit 风格展示](https://www.stylekit.top/styles/swiss-poster/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/swiss-poster.ts) |
 | [交通导视](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=transit-wayfinding&lang=zh) | 交通导视 | 用醒目的线路色、字母标记和站台箭头串联换乘图与到站时刻表，让乘客一眼找到目的地和下一步方向。 | 视觉识别 | [StyleKit 风格展示](https://www.stylekit.top/styles/transit-wayfinding/showcase) (风格展示) | [StyleKit](https://www.stylekit.top/api/styles/transit-wayfinding) |
+| [Tremor](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=tremor&lang=zh) | 紧凑趋势图 | 微型趋势线与最新值和统计周期并列 | 快速浏览看板上的多组指标 | [迷你趋势图示例](https://www.tremor.so/docs/visualizations/spark-chart) (风格展示) | [组件文档](https://www.tremor.so/docs/visualizations/area-chart) |
 
 <a id="style-bauhaus"></a>
 
@@ -659,6 +741,7 @@
 | [Afternoon Tea 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=afternoon-tea&lang=zh) | 日本品牌参考、afternoontea | 深绿色、Dosis 几何字体、宽松字距 1.12px、温暖感、生活方式、柔美、直角 CTA | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/afternoontea/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/afternoontea/DESIGN.md) |
 | [Agentic 对话界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agentic-conversational-ui&lang=zh) | 动作感知 Agent 工作台 | 对话、工具状态、审批和结构化结果卡片 | AI Agent、副驾驶和工作流助手 | 暂未收录 | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/agentic) |
 | [Agents Kit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agents-kit&lang=zh) | 智能体界面 | 模块式语音和会话界面 | 在语音与文字输入之间切换的助手 | 暂未收录 | [Agents Kit](https://github.com/agents-ui/agents-kit) |
+| [Agno 智能体界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agent-chat-agno&lang=zh) | Agno 对话 | 会话侧栏固定在多模态对话旁，顶部提供对象选择 | 切换智能体并返回历史会话 | 暂未收录 | [agno-agi/agent-ui](https://github.com/agno-agi/agent-ui) |
 | [AI Elements](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ai-elements&lang=zh) | 智能体界面、shadcn/ui 智能体组件 | 组合推理过程与来源的研究对话 | 需要核对回答出处的研究对话 | [shadcn/ui 组件示例](https://ui.shadcn.com/docs/ai-elements) (风格展示) · [项目网站](https://elements.ai-sdk.dev/) (真实网站) | [shadcn/ui AI Elements 组件](https://ui.shadcn.com/docs/ai-elements) · [AI Elements](https://github.com/vercel/ai-elements) |
 | [Aichi Prefectural Museum of Art 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=apmoa&lang=zh) | 日本品牌 · 展馆与文化项目 | Noto Sans JP、#009fe8、圆角 0 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/apmoa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/apmoa/DESIGN.md) |
 | [airCloset 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=air-closet&lang=zh) | 日本品牌 · 时尚与美妆 | Inter、#bf0c0c、圆角 144px | 时尚与美妆 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/air-closet/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/air-closet/DESIGN.md) |
@@ -689,14 +772,17 @@
 | [Character.AI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=character&lang=zh) | 产品界面 · 对话工具 | atHauss、#202024、#fafafa、#131316 | 角色对话、切换回复和比较不同语气 | [设计样本](https://getdesign.md/design-md/character/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/character/DESIGN.md) |
 | [Chase 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chase&lang=zh) | 产品界面 · 商业分析 | Open Sans、#0060f0、#002f6c、#0a4386 | 商业分析 | [设计样本](https://getdesign.md/design-md/chase/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/chase/DESIGN.md) |
 | [Chatbot UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatbot-ui&lang=zh) | 智能体界面 | 带历史会话的紧凑型聊天工作区 | 找回历史聊天并继续对话 | 暂未收录 | [Chatbot UI](https://github.com/mckaywrigley/chatbot-ui) |
+| [ChatKit 起步示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatkit-starter&lang=zh) | 对话起始页 | 简短欢迎状态引向单一对话线程 | 在新产品中嵌入对话助手 | 暂未收录 | [openai/openai-chatkit-starter-app](https://github.com/openai/openai-chatkit-starter-app) |
 | [Chatwork 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chatwork&lang=zh) | 日本品牌参考、chatwork | 暖中性色、品牌红色、品牌特有细节、面向小型企业、深海军蓝页脚 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/chatwork/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/chatwork/DESIGN.md) |
 | [CHOYA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=choya&lang=zh) | 日本品牌参考、choya | 明朝体、传统、绿色、多色分类、幽灵式按钮 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/choya/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/choya/DESIGN.md) |
 | [电影视频主视觉](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cinematic-video-hero&lang=zh) | 全屏视频落地页 | 满幅影像、稀疏叠字和戏剧节奏 | 影视、旅行、产品和营销发布 | [StyleKit 风格展示](https://www.stylekit.top/styles/cinematic-video-hero/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cinematic-video-hero.ts) |
 | [CITIZEN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=citizen&lang=zh) | 日本品牌参考、citizen | 产品、深海军蓝、现代无衬线体、精密、美妆、全局比例字宽（palt） | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/citizen/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/citizen/DESIGN.md) |
+| [Codex 工作台](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=codex-workspace&lang=zh) | 代码审核工作区 | 代码评审、产物与浏览结果使用独立面板 | 接收智能体改动前核对结果 | 暂未收录 | [交互说明](https://developers.openai.com/codex/code-review) |
 | [COHINA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cohina&lang=zh) | 日本品牌参考、cohina | 暖奶油色、Optima 标题、大地色、宽字距、柔美、D2C 时尚 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cohina/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cohina/DESIGN.md) |
 | [CondeHouse 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=condehouse&lang=zh) | 日本品牌参考、condehouse | 端正、静谧、自然、编辑风格、工艺感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/condehouse/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/condehouse/DESIGN.md) |
 | [connpass 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=connpass&lang=zh) | 日本品牌参考、connpass | 实用、简洁、信息密度、橙色、面向工程师 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/connpass/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/connpass/DESIGN.md) |
 | [CopilotKit](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=copilotkit&lang=zh) | 智能体界面 | 侧边助手与应用操作共享上下文 | 围绕当前文档操作的应用内侧栏助手 | [项目网站](https://www.copilotkit.ai/) (真实网站) | [CopilotKit](https://github.com/CopilotKit/CopilotKit) |
+| [coss ui](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coss-ui&lang=zh) | 基础数字控件 | 成对步进按钮围绕可直接编辑的数值 | 用键盘或指针调整数量 | [数字输入框示例](https://coss.com/ui/docs/components/number-field) (风格展示) | [组件文档](https://coss.com/ui/docs) |
 | [Cybozu 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cybozu&lang=zh) | 日本品牌参考、cybozu | 诚实、Teamwork、易读、宽松、可信感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cybozu/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cybozu/DESIGN.md) |
 | [Cygames 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cygames&lang=zh) | 日本品牌参考、cygames | 单色、鲜明设计细节、大胆、游戏感、内容优先 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cygames/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cygames/DESIGN.md) |
 | [D-BROS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=d-bros&lang=zh) | 日本品牌参考、d-bros | Inter与Yu Gothic、洋红色 强调、统一使用 300 字重、Tailwind CSS、设计师导向 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/d-bros/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/d-bros/DESIGN.md) |
@@ -735,6 +821,7 @@
 | [Hamamatsu Science Museum 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mirai-ra&lang=zh) | 日本品牌 · 展馆与文化项目 | Morisawa Fonts Web、#189ec7 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mirai-ra/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mirai-ra/DESIGN.md) |
 | [HARIO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hario&lang=zh) | 日本品牌参考、hario | 中灰色、Jost 几何无衬线体、克制、干净、分类徽标、品牌特有细节、通透感、精密 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hario/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hario/DESIGN.md) |
 | [HASAMI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hasami&lang=zh) | 日本品牌参考、hasami-porcelain | 单色、建筑感、窄体、静谧、产品优先 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hasami-porcelain/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hasami-porcelain/DESIGN.md) |
+| [Headless UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=headless-ui&lang=zh) | 无样式控件 | 选项列表分开表示已选状态和键盘焦点 | 设计定制列表的键盘导航 | 暂未收录 | [组件文档](https://headlessui.com/) |
 | [Hender Scheme 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hender-scheme&lang=zh) | 日本品牌参考、henderscheme | Ultralight、Futura 单色 字体、纯白、单色、字重 100、手工制作、鲜明设计细节 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/henderscheme/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/henderscheme/DESIGN.md) |
 | [飛騨産業 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hida-sangyo&lang=zh) | 日本品牌参考、hida | 静谧、自然的未饰木材、端正、留白、工匠主导 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hida/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hida/DESIGN.md) |
 | [日立製作所 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hitachi&lang=zh) | 日本品牌参考、hitachi | 权威感、鲜明设计细节、干净、结构化、全局 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hitachi/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hitachi/DESIGN.md) |
@@ -743,6 +830,7 @@
 | [横滚画廊](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=horizontal-gallery&lang=zh) | 横滚画廊 | 横向图片轨道、充裕留白、小号编号图注 | 摄影作品集、艺术收藏展示 | [预览](https://www.stylekit.top/styles/horizontal-gallery/showcase) (风格展示) | [规范](https://www.stylekit.top/api/styles/horizontal-gallery) |
 | [HOSOO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hosoo&lang=zh) | 日本品牌参考、hosoo | 静谧、庄重、克制严谨、品牌特有细节、留白 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hosoo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hosoo/DESIGN.md) |
 | [HOTEL THE MITSUI KYOTO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mitsui-kyoto&lang=zh) | 日本品牌 · 旅行与酒店 | Morisawa Fonts Web、#ff4d4d、圆角 3px | 旅行与酒店 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mitsui-kyoto/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mitsui-kyoto/DESIGN.md) |
+| [Hugging Face 对话界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=huggingchat&lang=zh) | 开源模型会话 | 备选回答、停止操作与产物面板围绕对话展开 | 在备选答案间切换并保留分支 | 暂未收录 | [huggingface/chat-ui](https://github.com/huggingface/chat-ui) |
 | [HUMAN MADE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=human-made&lang=zh) | 日本品牌参考、humanmade | 街头风、波普 文化、复古、锐利 CTA、多彩、Avenir Next、字重 400 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/humanmade/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/humanmade/DESIGN.md) |
 | [HYKE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hyke&lang=zh) | 日本品牌参考、hyke | 极简、单色、画廊、建筑感、克制 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hyke/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hyke/DESIGN.md) |
 | [沉浸摄影界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=immersive-photo-ui&lang=zh) | 摄影主导导航 | 全屏图像、克制框架和视觉序列优先 | 旅行、时尚、作品集和视觉新闻 | [StyleKit 风格展示](https://www.stylekit.top/styles/immersive-photo/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/immersive-photo.ts) |
@@ -777,12 +865,15 @@
 | [KUREHA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kureha&lang=zh) | 日本品牌 · 工业产品目录 | root 10px、#00787e | 工业产品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kureha/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kureha/DESIGN.md) |
 | [Kyodo Printing 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kyodoprinting&lang=zh) | 日本品牌 · 企业形象 | Noto Sans JP、#f494ac | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kyodoprinting/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kyodoprinting/DESIGN.md) |
 | [Landscape Products 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=landscape-products&lang=zh) | 日本品牌参考、landscape-products | 画廊、图像优先、黑色舞台、鲜明设计细节、中性 Grotesque 无衬线体 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/landscape-products/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/landscape-products/DESIGN.md) |
+| [LangGraph 智能体收件箱](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=langchain-inbox&lang=zh) | 人工干预收件箱 | 暂停的任务排成队列，旁边展示上下文和输入区 | 集中处理多个需要人工决定的任务 | 暂未收录 | [langchain-ai/agent-inbox](https://github.com/langchain-ai/agent-inbox) |
 | [LAWSON 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lawson&lang=zh) | 日本品牌参考、lawson | 亲和、干净、圆润造型、蓝色、实用 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lawson/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lawson/DESIGN.md) |
 | [LEMNOS 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lemnos&lang=zh) | 日本品牌参考、lemnos | 静谧、单色、留白、产品画廊、双字体系统、设计师导向 Clock | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lemnos/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lemnos/DESIGN.md) |
+| [LibreChat](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=librechat&lang=zh) | 工具授权 | 授权提示集中说明 MCP 访问与工具权限 | 为对话申请限定范围的工具 | 暂未收录 | [danny-avila/LibreChat](https://github.com/danny-avila/LibreChat) |
 | [浅色市集 UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=light-marketplace&lang=zh) | 扁平实用电商 | 浅色画布、扁平商品卡片、炭黑按钮、无阴影、图片优先层级 | 市集、列表、转售和直接明了的电商 | 暂未收录 | [Components](https://github.com/marvkr/better-design/tree/main/components/light-marketplace) |
 | [LINE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=line&lang=zh) | 友好消息生态 | LINE 绿、圆润角色和清晰对话模式 | 消息、社交工具和消费服务 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/line/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/line/DESIGN.md) |
 | [LION 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lion&lang=zh) | 日本品牌 · 企业形象 | Noto + Noto Sans JP、#007a46、圆角 50 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lion/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lion/DESIGN.md) |
 | [LIXIL 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lixil&lang=zh) | 日本品牌参考、lixil | 暖奶油色、LIXIL 橙色、锐利边缘 CTA、Hiragino Kaku Gothic、住宅设备、可信 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lixil/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lixil/DESIGN.md) |
+| [LlamaIndex 对话界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=llamaindex-chat&lang=zh) | 检索问答组件 | 来源、自定义控件与可编辑产物作为消息片段出现 | 将有出处的回答和结构化操作组合 | 暂未收录 | [run-llama/chat-ui](https://github.com/run-llama/chat-ui) |
 | [LobeHub](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lobehub&lang=zh) | 智能体界面 | 带智能体头像和话题分组的多助手工作区 | 按主题组织多个分工不同的助手 | [项目网站](https://lobehub.com/) (真实网站) | [LobeHub](https://github.com/lobehub/lobehub) |
 | [LOGISTEED 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=logisteed&lang=zh) | 日本品牌 · 企业形象 | Noto Sans JP、#1a5fe8、圆角 80px | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/logisteed/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/logisteed/DESIGN.md) |
 | [LOTTE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lotte&lang=zh) | 日本品牌参考、lotte | 红色、双语标题、大胆粗体、紧凑 line-height、温暖中性色 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lotte/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lotte/DESIGN.md) |
@@ -856,6 +947,7 @@
 | [Seiko 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=seiko&lang=zh) | 日本品牌参考、seiko | 鲜明设计细节、精致、锐利、可信、干净 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/seiko/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/seiko/DESIGN.md) |
 | [Sekisui House 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sekisui-house&lang=zh) | 日本品牌参考、sekisuihouse | 静谧、精致、单色、Yu Gothic Pr6N、庄重 的 residential 品牌 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sekisuihouse/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sekisuihouse/DESIGN.md) |
 | [Sghr 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sghr&lang=zh) | 日本品牌参考、sghr | 通透感、Bluegray、手工制作、画廊式、鲜明设计细节 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sghr/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sghr/DESIGN.md) |
+| [shadcn/studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shadcn-studio&lang=zh) | 组件变体 | 独立验证码格子标明数字与当前位置 | 设计分段验证码输入 | [验证码输入示例](https://shadcnstudio.com/docs/components/input-otp) (风格展示) | [组件文档](https://shadcnstudio.com/docs/components/accordion) |
 | [shadcn/ui 组件系统](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shadcn-ui-system&lang=zh) | shadcn/ui 组件系统 | 语义颜色令牌、一致的控件、可配置预设 | 产品界面、仪表盘 | [体验预设](https://ui.shadcn.com/create) (交互演示) · [tweakcn 主题编辑器](https://tweakcn.com/editor/theme) (交互演示) | [规范](https://ui.shadcn.com/docs) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/shadcn) |
 | [SHARP 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sharp&lang=zh) | 日本品牌参考、sharp | 干净&浅色、Noto Sans JP alone、品牌特有细节、摄影、自然 科技 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/sharp/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/sharp/DESIGN.md) |
 | [Shimano 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shimano&lang=zh) | 日本品牌参考、shimano | 稳健、精密、工业感、干净、可信 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/shimano/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/shimano/DESIGN.md) |
@@ -941,6 +1033,7 @@
 |---|---|---|---|---|---|
 | [Aman Tokyo 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aman-tokyo&lang=zh) | 日本品牌参考、aman-tokyo | 静谧、温暖 极简、低调奢华、日式静谧、不使用粗体 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/aman-tokyo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/aman-tokyo/DESIGN.md) |
 | [東屋 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=azmaya&lang=zh) | 日本品牌参考、azmaya | 静谧、端正、明朝体、单色、留白 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/azmaya/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/azmaya/DESIGN.md) |
+| [飞驒高山旅游指南](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hidatakayama&lang=zh) | 高山旅游 | 明朝体标题叠在暗化照片上，用朱红标记分区 | 目的地叙事与地域浏览 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hidatakayama/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hidatakayama/DESIGN.md) |
 | [HIGASHIYA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=higashiya&lang=zh) | 日本品牌参考、higashiya | 静谧、留白、画廊、鲜明设计细节、Aesthetics 的 subtraction | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/higashiya/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/higashiya/DESIGN.md) |
 | [星野度假村风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hoshino-resorts&lang=zh) | 精致目的地叙事 | 氛围摄影、日式安静和行程导向编辑 | 旅行、酒店和高端体验 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/hoshinoresorts/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/hoshinoresorts/DESIGN.md) |
 | [IKEUCHI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ikeuchi&lang=zh) | 日本品牌参考、ikeuchi | 有机、大地色、Gidole 几何无衬线体、三字体系统、胶囊形 CTA、极简、Towels | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ikeuchi/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ikeuchi/DESIGN.md) |
@@ -949,12 +1042,15 @@
 | [釜浅商店 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kama-asa&lang=zh) | 日本品牌参考、kamaasa | 诚实、温暖、手工制作、沉静、端正 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kamaasa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kamaasa/DESIGN.md) |
 | [茅乃舎 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kayanoya&lang=zh) | 日本品牌参考、kayanoya | Photographyhero 区块、鲜明设计细节、季节性风格、品牌特有细节，搭配 #1c130a、Kaya #5b5d22、English、宽字距(0.3〜0.5em)、无圆角、不启用比例字宽（palt） | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kayanoya/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kayanoya/DESIGN.md) |
 | [原研哉白盒画廊风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kenya-hara-white-gallery&lang=zh) | Aesop 式日式留白 | 近白画布、细分割线、克制字体、内容提供色彩 | 策展电商、建筑和设计作品集 | 暂未收录 | [Huashu](https://github.com/alchaincyf/huashu-design/blob/master/references/design-styles.md) · [Designer Skills](https://github.com/julianoczkowski/designer-skills/blob/main/frontend-design/SKILL.md) |
+| [Khoj](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=research-khoj&lang=zh) | 个人知识检索 | 文件片段与智能体、模型选项共用工作区 | 在提问前选择本地上下文 | 暂未收录 | [khoj-ai/khoj](https://github.com/khoj-ai/khoj) |
+| [城崎温泉](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kinosaki-spa&lang=zh) | 温泉旅行 | 大幅照片搭配竖排明朝体与深藏青强调色 | 温泉度假与地方旅行指南 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kinosaki-spa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kinosaki-spa/DESIGN.md) |
 | [MARUGAME SEIMEN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=marugame&lang=zh) | 日本品牌 · 餐饮与食品 | TypeSquare、#c81432、圆角 6px | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/marugame/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/marugame/DESIGN.md) |
 | [无印良品风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=muji&lang=zh) | 无名自然极简主义 | 牛皮纸中性色、诚实产品摄影和克制排版 | 零售、家居、生活方式和安静服务设计 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/muji/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/muji/DESIGN.md) |
 | [中川政七商店 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nakagawa-masashichi&lang=zh) | 日本品牌参考、nakagawa | 端正、品牌特有细节、工艺感、Yu Gothic、明朝体、奈良传统、长生命周期设计 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nakagawa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nakagawa/DESIGN.md) |
 | [NDC 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ndc&lang=zh) | 日本品牌参考、ndc | 编辑风格、Variable 字体、Three-language support、明朝体 与 无衬线体 pairing、细致 precision、设计-studio confidence | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ndc/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ndc/DESIGN.md) |
 | [nendo 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nendo&lang=zh) | 概念物件极简主义 | 大量留白、趣味概念转折和物件中心摄影 | 设计工作室、物件和概念作品集 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nendo/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nendo/DESIGN.md) |
 | [NINBEN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ninben&lang=zh) | 日本品牌 · 餐饮与食品 | ProN、#e7190a、竖排文字 | 餐饮与食品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/ninben/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/ninben/DESIGN.md) |
+| [Obsidian 笔记助手](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=obsidian-copilot&lang=zh) | 笔记库问答 | 紧凑查找栏与历史浮层让搜索紧邻笔记 | 记笔记时定位过去的回复 | 暂未收录 | [logancyang/obsidian-copilot](https://github.com/logancyang/obsidian-copilot) |
 | [POSTALCO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=postalco&lang=zh) | 日本品牌参考、postalco | 皮革 products、鲜明设计细节、-白色、Jost、品牌特有细节、矩形 close to 圆角 3px、克制 twill、Store & Archive | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/postalco/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/postalco/DESIGN.md) |
 | [東京茶寮 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=tokyo-saryo&lang=zh) | 日本品牌参考、tokyosaryo | 奶油色 #f3f0e0、Kusuda 金色 #b3873d、Cardo serif、日式 typesans-serif、圆角0、静谧、极简、编辑风格 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/tokyosaryo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/tokyosaryo/DESIGN.md) |
 | [虎屋风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=toraya&lang=zh) | 和果子传统极简 | 季节色、精致日文字体和安静工艺摄影 | 传统品牌、食品和文化叙事 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/toraya/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/toraya/DESIGN.md) |
@@ -1090,6 +1186,46 @@
 |---|---|---|---|---|---|
 | [未来主义海报](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=futurist-poster&lang=zh) | 意大利未来主义 | 倾斜字形和汇聚射线刻画竞速节奏 | 展览与赛事日程 | 暂未收录 | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L1142) |
 
+<a id="style-stijl"></a>
+
+### [风格派 · De Stijl](https://starvingarc.github.io/agent-ui-atlas/?family=stijl&lang=zh)
+
+黑色横竖分割线把白底划成大小不一的原色色域。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [风格派](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stijl-interface&lang=zh) | 新造型主义、蒙德里安、荷兰风格派 | 黑色横竖分割线把白底划成大小不一的原色色域 | 模块化目录与空间看板 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stijl) · [MoMA · 视觉背景](https://www.moma.org/collection/terms/de-stijl) |
+
+<a id="style-suprematism"></a>
+
+### [至上主义 · Suprematism](https://starvingarc.github.io/agent-ui-atlas/?family=suprematism&lang=zh)
+
+长条、圆盘和方块以不同角度悬置在留白中。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [至上主义](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=suprematism-interface&lang=zh) | 马列维奇、几何抽象派 | 长条、圆盘和方块以不同角度悬置在留白中 | 文化海报与发布页 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#suprematism) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Suprematism) |
+
+<a id="style-isotype"></a>
+
+### [国际图形教育法 · Isotype pictograms](https://starvingarc.github.io/agent-ui-atlas/?family=isotype&lang=zh)
+
+等尺寸图标排成行，把数量换成可数的单位。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [国际图形教育法](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=isotype-interface&lang=zh) | 图形统计、象形统计图 | 等尺寸图标排成行，把数量换成可数的单位 | 公共统计与教育图解 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#isotype) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Isotype_(picture_language)) |
+
+<a id="style-concrete"></a>
+
+### [具体艺术 · Concrete art](https://starvingarc.github.io/agent-ui-atlas/?family=concrete&lang=zh)
+
+精确的色面和可度量的间隔构成独立的几何秩序。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [具体艺术](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=concrete-interface&lang=zh) | 具体主义、几何构成艺术 | 精确的色面和可度量的间隔构成独立的几何秩序 | 系统目录与设计变量 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#concrete) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Concrete_art) |
+
 <a id="group-print"></a>
 
 ## 字体与印刷
@@ -1144,6 +1280,7 @@
 | [GENKOSHA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=genkosha&lang=zh) | 日本品牌 · 出版与媒体 | dm-sans + dnp-shuei-gothic-kin-std、#19448e | 出版与媒体 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/genkosha/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/genkosha/DESIGN.md) |
 | [Ghost 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ghost&lang=zh) | 产品界面 · 媒体与作品集 | Inter、#15171a、#ffffff、#d1ff19 | 媒体与作品集 | [设计样本](https://getdesign.md/design-md/ghost/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ghost/DESIGN.md) |
 | [good design company 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=good-design-company&lang=zh) | 日本品牌参考、good-design-company | 单色、纯白 #fff、浅灰色 #f5f5f5、明朝体(century-old-风格-std)、幽灵式按钮、大量留白、编辑风格、静谧、不启用比例字宽（palt） | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/good-design-company/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/good-design-company/DESIGN.md) |
+| [GPT Researcher](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=gpt-researcher&lang=zh) | 智能研究报告 | 研究界面并排呈现资料来源与人工反馈步骤 | 发布研究简报前核查资料 | 暂未收录 | [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) |
 | [graf 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graf&lang=zh) | 日本品牌参考、graf | 极简、ART 画廊、字重、留白、单色与炭灰、Artists、编辑风格 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graf/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graf/DESIGN.md) |
 | [Graphpaper 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graphpaper&lang=zh) | 日本品牌参考、graphpaper | Helvetica、品牌特有细节、零圆角直角造型、纯白 #fff、近黑色 #212121、细线分隔 #f1f1f1、板岩蓝 #8191a4、) #ab8c52、大写标签、编辑风格 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graphpaper/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graphpaper/DESIGN.md) |
 | [GREEN SPOON 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=green-spoon&lang=zh) | 日本品牌参考、greenspoon | 温暖象牙色、自然 绿色、编辑风格 食品、生活方式 奢华、手工质感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/greenspoon/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/greenspoon/DESIGN.md) |
@@ -1157,10 +1294,13 @@
 | [K5 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=k5&lang=zh) | 日本品牌参考、k5 | 白色表面、摄影、字重、Yu Gothic、K5字体、比例字宽（palt）、鲜明设计细节、编辑风格、深蓝色 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/k5/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/k5/DESIGN.md) |
 | [Kami 纸张编辑风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kami-paper-editorial&lang=zh) | 触感纸张出版 | 纤维纹理、墨感字体、折叠层次和手作间距 | 出版、文化、工艺和沉思型产品 | 暂未收录 | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/kami/DESIGN.md) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/paper) |
 | [KASHIYAMA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kashiyama&lang=zh) | 日本品牌参考、kashiyama | 高端极简、深炭色、低饱和配色、大幅摄影、Tailoring | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kashiyama/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kashiyama/DESIGN.md) |
+| [川岛织物](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kawashimaselkon&lang=zh) | 室内织物 | 低饱和直角色块搭配 Garamond 与明朝体 | 布艺与室内家居系列展示 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kawashimaselkon/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kawashimaselkon/DESIGN.md) |
 | [KOBUNSHA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kobunsha&lang=zh) | 日本品牌 · 出版与媒体 | Noto Sans JP、#292929、圆角 1440px | 出版与媒体 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kobunsha/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kobunsha/DESIGN.md) |
 | [KUON 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kuon&lang=zh) | 日本品牌参考、kuon | 工匠感、传统、Serif / 优先、编辑风格、海军蓝强调色、锐利边缘、安静 奢华 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kuon/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kuon/DESIGN.md) |
 | [Kurashi no Techo 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kurashi-no-techo&lang=zh) | 日本品牌参考、kurashi-no-techo | 明朝体、鲜明设计细节、颜色、手工制作、宽松 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kurashi-no-techo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kurashi-no-techo/DESIGN.md) |
 | [KYOBUNKWAN 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kyobunkwan&lang=zh) | 日本品牌 · 商品目录 | Shippori Mincho B1、#dcd3b7、竖排文字 | 商品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kyobunkwan/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kyobunkwan/DESIGN.md) |
+| [LangChain 开放画布](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-artifacts&lang=zh) | 文档协作画布 | 固定产物画布把源码编辑区与对话分开 | 多轮编辑生成的文档或代码 | 暂未收录 | [langchain-ai/open-canvas](https://github.com/langchain-ai/open-canvas) |
+| [本地深度研究](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=local-deep-research&lang=zh) | 本地研究历史 | 检索活动、报告历史和文库指标分别展示 | 回看长时间研究任务及相关资料 | 暂未收录 | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) |
 | [Loftwork 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=loftwork&lang=zh) | 日本品牌参考、loftwork | 创意、编辑风格、大胆、黄色、知性 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/loftwork/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/loftwork/DESIGN.md) |
 | [LUMINE 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lumine&lang=zh) | 日本品牌参考、lumine | 单色、编辑风格、精致、静谧、时尚 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lumine/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lumine/DESIGN.md) |
 | [杂志网格布局](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=magazine-grid&lang=zh) | 版式设计 | 灵感来自印刷杂志的多栏网格布局，通过不同大小的内容块创造丰富的视觉层次，适合新闻、博客、内容聚合。 | 页面构图 | [StyleKit 风格展示](https://www.stylekit.top/styles/magazine-grid/showcase) (风格展示) | [StyleKit](https://www.stylekit.top/api/styles/magazine-grid) |
@@ -1185,6 +1325,7 @@
 | [OSAJI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=osaji&lang=zh) | 日本品牌参考、osaji | Skin Care、深绿色、Noto Sans JP、Zen Old 明朝体、零圆角矩形 CTA、鲜明设计细节、伦理友好 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/osaji/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/osaji/DESIGN.md) |
 | [Oura 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=oura&lang=zh) | 产品界面 · 产品展示 | Editorial New、#2a72de、#ffffff、#4a4741 | 产品展示 | [设计样本](https://getdesign.md/design-md/oura/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/oura/DESIGN.md) |
 | [Pen Online 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pen-online&lang=zh) | 日本品牌参考、penonline | 单色、品牌特有细节、全面启用比例字宽（palt）、纯白、S line-only 按钮 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/penonline/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/penonline/DESIGN.md) |
+| [Perplexica](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perplexica&lang=zh) | 智能检索界面 | 文字来源和媒体结果与重新回答入口相邻 | 参考已有资料重新生成回答 | 暂未收录 | [ItzCrazyKns/Perplexica](https://github.com/ItzCrazyKns/Perplexica) |
 | [Perplexity 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=perplexity&lang=zh) | 引用优先答案界面 | 纸感中性色、简洁来源和搜索中心对话布局 | 研究 Agent、答案引擎和证据型产品 | [设计样本](https://getdesign.md/design-md/perplexity/preview.html) (风格展示) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/perplexity/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/perplexity/DESIGN.md) |
 | [Pinterest 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pinterest&lang=zh) | 图片优先瀑布流发现 | 瀑布流、图片卡片、红色操作强调 | 灵感库、视觉搜索和媒体收藏 | [设计样本](https://getdesign.md/design-md/pinterest/preview.html) (风格展示) | [Pinterest DESIGN.md](https://getdesign.md/pinterest/design-md) |
 | [PlayStation 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=playstation&lang=zh) | 青色交互游戏零售 | 明暗层级、青色悬停信号、游戏图像 | 游戏商店、娱乐平台和发布页 | [设计样本](https://getdesign.md/design-md/playstation/preview.html) (风格展示) | [PlayStation DESIGN.md](https://getdesign.md/playstation/design-md) |
@@ -1259,7 +1400,6 @@
 | [Clé de Peau 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cle-de-peau&lang=zh) | 日本品牌参考、cledepeau | 奢华、轻量(300)、暖奶油色、深海军蓝、克制 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cledepeau/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cledepeau/DESIGN.md) |
 | [COCOMEISTER 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cocomeister&lang=zh) | 日本品牌 · 商品目录 | Noto Serif JP、#a5843a、圆角 0 | 商品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/cocomeister/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/cocomeister/DESIGN.md) |
 | [COEDO 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=coedo&lang=zh) | 日本品牌参考、coedo | Serif、工艺感、传承感、金色强调、零圆角 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/coedo/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/coedo/DESIGN.md) |
-| [蓝晒图鉴](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-atlas&lang=zh) | 蓝晒图鉴 | 普鲁士蓝感光纸上，海藻与蕨叶留下浅色负像。用斜体学名、图版号与细线题签编排可翻阅的自然史图鉴。 | 视觉识别 | [StyleKit 风格展示](https://www.stylekit.top/styles/cyanotype-atlas/showcase) (风格展示) | [StyleKit](https://www.stylekit.top/api/styles/cyanotype-atlas) |
 | [Dandelion 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dandelion&lang=zh) | 日本品牌参考、dandelionchocolate | 明朝体、暖奶油色、金色 CTA、胶囊形按钮、全局使用 400 字重、深炭色、手工质感 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/dandelionchocolate/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/dandelionchocolate/DESIGN.md) |
 | [DEAN&DELUCA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dean-and-deluca&lang=zh) | 日本品牌参考、deandeluca | 纯白背景、黑色基调、Serif 标题、Yu Gothic 正文、品牌特有细节、圆角 CTA、暖棕色、双语排版 标签、食品 摄影 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/deandeluca/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/deandeluca/DESIGN.md) |
 | [DECORTÉ 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=decorte&lang=zh) | 日本品牌参考、decorte | 奢华、极简、单色、建筑感、静谧 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/decorte/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/decorte/DESIGN.md) |
@@ -1298,6 +1438,7 @@
 | [NIPPONIA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nipponia&lang=zh) | 日本品牌 · 建筑与地产 | YakuHanMP + Noto Serif JP、#8a001a、竖排文字 | 建筑与地产 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nipponia/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nipponia/DESIGN.md) |
 | [Nomura Securities 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nomura&lang=zh) | 日本品牌 · 企业形象 | Noto Serif JP 400、#ca2420、圆角 0 | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nomura/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nomura/DESIGN.md) |
 | [OKURA ART CHINA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=okura-touen&lang=zh) | 日本品牌 · 企业形象 | Noto Serif JP 400、#24315a | 企业形象 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/okura-touen/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/okura-touen/DESIGN.md) |
+| [Open Notebook](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=open-notebook&lang=zh) | 资料笔记本 | 来源栏和会话区围绕带引用的对话布局 | 从笔记本答复回查资料来源 | 暂未收录 | [lfnovo/open-notebook](https://github.com/lfnovo/open-notebook) |
 | [PRESS BUTTER SAND 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=press-butter-sand&lang=zh) | 日本品牌参考、buttersand | 品牌特有细节、和洋融合、Orangered、明朝体、Cinematic、鲜明设计细节 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/buttersand/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/buttersand/DESIGN.md) |
 | [Rhizomatiks 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rhizomatiks&lang=zh) | 日本品牌 · 展馆与文化项目 | Noto Serif JP + Libre Baskerville、#c4c4c4 | 展馆与文化项目 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/rhizomatiks/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/rhizomatiks/DESIGN.md) |
 | [ROYCE' 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=royce&lang=zh) | 日本品牌参考、royce | 优雅、古典、海军蓝、品牌特有细节、Gifts | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/royce/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/royce/DESIGN.md) |
@@ -1380,7 +1521,91 @@
 
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
+| [AutoGen Studio](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=autogen-studio&lang=zh) | 多智能体协作图 | 节点图展示团队内不同智能体的消息传递 | 检查多智能体会话的交接过程 | 暂未收录 | [microsoft/autogen](https://github.com/microsoft/autogen) |
 | [蓝图风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=blueprint&lang=zh) | 技术制图界面 | 青色线条、尺寸标记、网格纸和示意注释 | 工程、建筑、基础设施和说明界面 | [StyleKit 风格展示](https://www.stylekit.top/styles/blueprint/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/blueprint.ts) |
+| [RAGFlow](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ragflow&lang=zh) | 知识检索编排 | 检索与循环节点通过带说明的条件分支相连 | 搭建含备用分支的文档流程 | 暂未收录 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) |
+| [React Flow](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=react-flow&lang=zh) | 节点连线编辑 | 端口与带方向的曲线展示画布中的依赖关系 | 设计节点式流程编辑器 | 暂未收录 | [组件文档](https://reactflow.dev/api-reference/components) |
+
+<a id="style-letterpress"></a>
+
+### [凸版印刷 · Letterpress](https://starvingarc.github.io/agent-ui-atlas/?family=letterpress&lang=zh)
+
+深色油墨压入暖色纸面，在字形和边缘留下浅凹痕。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [凸版印刷](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=letterpress-interface&lang=zh) | 活版印刷、压凹印刷 | 深色油墨压入暖色纸面，在字形和边缘留下浅凹痕 | 请柬与文具编辑器 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#letterpress) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Letterpress_printing) |
+
+<a id="style-cyanotype"></a>
+
+### [蓝晒摄影 · Cyanotype](https://starvingarc.github.io/agent-ui-atlas/?family=cyanotype&lang=zh)
+
+浅色植物剪影从浓郁的普鲁士蓝底色中浮现。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [蓝晒摄影](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-interface&lang=zh) | 蓝晒、氰版摄影、日光印相 | 浅色植物剪影从浓郁的普鲁士蓝底色中浮现 | 标本目录与自然档案 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cyanotype) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Cyanotype) |
+| [蓝晒图鉴](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyanotype-atlas&lang=zh) | 蓝晒图鉴 | 普鲁士蓝感光纸上，海藻与蕨叶留下浅色负像。用斜体学名、图版号与细线题签编排可翻阅的自然史图鉴。 | 视觉识别 | [StyleKit 风格展示](https://www.stylekit.top/styles/cyanotype-atlas/showcase) (风格展示) | [StyleKit](https://www.stylekit.top/api/styles/cyanotype-atlas) |
+
+<a id="style-halftone"></a>
+
+### [半调网点 · Halftone](https://starvingarc.github.io/agent-ui-atlas/?family=halftone&lang=zh)
+
+规则网点用不同覆盖率模拟连续的印刷明暗。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [半调网点](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=halftone-interface&lang=zh) | 印刷网点、半色调、网点风 | 规则网点用不同覆盖率模拟连续的印刷明暗 | 乐评与印刷推广 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#halftone) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Halftone) |
+
+<a id="style-screenprint"></a>
+
+### [丝网印刷 · Screen printing](https://starvingarc.github.io/agent-ui-atlas/?family=screenprint&lang=zh)
+
+少量高遮盖油墨形成大色面，叠印处轻微错版。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [丝网印刷](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=screenprint-interface&lang=zh) | 丝印、绢印 | 少量高遮盖油墨形成大色面，叠印处轻微错版 | 节庆公告与限量版页面 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#screenprint) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Screen_printing) |
+
+<a id="style-zine"></a>
+
+### [朋克独立刊物 · Punk zine](https://starvingarc.github.io/agent-ui-atlas/?family=zine&lang=zh)
+
+撕边、复印黑和剪贴字打断规整的页面网格。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [朋克独立刊物](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=zine-interface&lang=zh) | 地下刊物、朋克拼贴 | 撕边、复印黑和剪贴字打断规整的页面网格 | 独立出版与演出日历 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#zine) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Punk_zine) |
+
+<a id="style-swiss-wave"></a>
+
+### [新浪潮排版 · New Wave typography](https://starvingarc.github.io/agent-ui-atlas/?family=swiss-wave&lang=zh)
+
+错落基线与拉开的字距打破精确的排印网格。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [新浪潮排版](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=swiss-wave-interface&lang=zh) | 瑞士朋克、新浪潮字体 | 错落基线与拉开的字距打破精确的排印网格 | 实验杂志与设计活动手册 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#swiss-wave) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/New_Wave_(design)) |
+
+<a id="style-stencil"></a>
+
+### [漏版图形 · Stencil graphics](https://starvingarc.github.io/agent-ui-atlas/?family=stencil&lang=zh)
+
+字腔连接桥、粗数字与少量定位记号形成器材标记感。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [漏版图形](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stencil-interface&lang=zh) | 模板喷印、镂空字体 | 字腔连接桥、粗数字与少量定位记号形成器材标记感 | 库存清单与外勤器材 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stencil) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Stencil) |
+
+<a id="style-linocut"></a>
+
+### [油毡版画 · Linocut](https://starvingarc.github.io/agent-ui-atlas/?family=linocut&lang=zh)
+
+厚实墨面通过有方向的刻痕留出亮部。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [油毡版画](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=linocut-interface&lang=zh) | 胶版版画、油毡刻印 | 厚实墨面通过有方向的刻痕留出亮部 | 文学期刊与工坊手册 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#linocut) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Linocut) |
 
 <a id="group-decorative"></a>
 
@@ -1472,6 +1697,146 @@
 |---|---|---|---|---|---|
 | [宋刻本风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=song-edition&lang=zh) | 宋版书、宋刻本、宋韵 | 双边栏框、竖排正文与中央版心 | 古籍阅读与数字典藏 | 暂未收录 | [Huashu](https://github.com/alchaincyf/huashu-design/blob/6ac2c1cd578d84efe7064cafaaf8b99e152785d8/references/design-styles.md#L704) |
 | [数字浮世绘风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ukiyo-e-digital&lang=zh) | 日式木版画启发界面 | 平面靛蓝、朱红、波浪线、纸张肌理和描边场景 | 文化、旅行、叙事和艺术电商 | [StyleKit 风格展示](https://www.stylekit.top/styles/ukiyo-e-digital/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/ukiyo-e-digital.ts) |
+
+<a id="style-arts-crafts"></a>
+
+### [工艺美术运动 · Arts and Crafts](https://starvingarc.github.io/agent-ui-atlas/?family=arts-crafts&lang=zh)
+
+叶片连续纹样搭配节制的大地色，围绕书籍式排印。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [工艺美术运动](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=arts-crafts-interface&lang=zh) | 莫里斯纹样、工艺美术风格 | 叶片连续纹样搭配节制的大地色，围绕书籍式排印 | 手作市集与花园日历 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#arts-crafts) · [V&A · 视觉背景](https://www.vam.ac.uk/articles/arts-and-crafts-an-introduction) |
+
+<a id="style-rococo"></a>
+
+### [洛可可 · Rococo](https://starvingarc.github.io/agent-ui-atlas/?family=rococo&lang=zh)
+
+不对称贝壳曲线与纤细金边叠在柔和粉彩底上。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [洛可可](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=rococo-interface&lang=zh) | 洛可可风格、贝壳纹饰 | 不对称贝壳曲线与纤细金边叠在柔和粉彩底上 | 展览邀请与人物小传 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#rococo) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Rococo) |
+
+<a id="style-baroque"></a>
+
+### [巴洛克 · Baroque](https://starvingarc.github.io/agent-ui-atlas/?family=baroque&lang=zh)
+
+镀金轮廓与戏剧性光区把视线引向画面中心。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [巴洛克](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=baroque-interface&lang=zh) | 巴罗克、巴洛克风格 | 镀金轮廓与戏剧性光区把视线引向画面中心 | 歌剧节目单与典礼页面 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#baroque) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Baroque) |
+
+<a id="style-stained"></a>
+
+### [彩绘玻璃 · Stained glass](https://starvingarc.github.io/agent-ui-atlas/?family=stained&lang=zh)
+
+宝石色玻璃块被较粗的深色铅条分隔。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [彩绘玻璃](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=stained-interface&lang=zh) | 彩窗、教堂玻璃、彩色镶嵌玻璃 | 宝石色玻璃块被较粗的深色铅条分隔 | 文化路线与展馆导航 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#stained) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Stained_glass) |
+
+<a id="style-mosaic"></a>
+
+### [马赛克镶嵌 · Mosaic](https://starvingarc.github.io/agent-ui-atlas/?family=mosaic&lang=zh)
+
+细小色砖通过清晰灰缝拼出更大的图案。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [马赛克镶嵌](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mosaic-interface&lang=zh) | 镶嵌艺术、马赛克拼花 | 细小色砖通过清晰灰缝拼出更大的图案 | 遗产地图与纹样收藏 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#mosaic) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Mosaic) |
+
+<a id="style-cloisonne"></a>
+
+### [掐丝珐琅 · Cloisonné enamel](https://starvingarc.github.io/agent-ui-atlas/?family=cloisonne&lang=zh)
+
+细密金属丝围合高饱和、带玻璃光泽的釉色。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [掐丝珐琅](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cloisonne-interface&lang=zh) | 景泰蓝、铜胎掐丝珐琅 | 细密金属丝围合高饱和、带玻璃光泽的釉色 | 藏品目录与语音导览 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cloisonne) · [The Met · 视觉背景](https://www.metmuseum.org/essays/chinese-cloisonne) |
+
+<a id="style-batik"></a>
+
+### [蜡染 · Batik](https://starvingarc.github.io/agent-ui-atlas/?family=batik&lang=zh)
+
+重复团纹与纤细防染线条在大面积染布上留白。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [蜡染](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=batik-interface&lang=zh) | 蜡防染、蜡染纹样 | 重复团纹与纤细防染线条在大面积染布上留白 | 布艺选样与手工艺商店 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#batik) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Batik) |
+
+<a id="style-streamline"></a>
+
+### [流线型现代主义 · Streamline Moderne](https://starvingarc.github.io/agent-ui-atlas/?family=streamline&lang=zh)
+
+圆弧收边与平行水平速度线形成运动感。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [流线型现代主义](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=streamline-interface&lang=zh) | 流线现代、流线型风格 | 圆弧收边与平行水平速度线形成运动感 | 交通终端与音频控制台 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#streamline) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Streamline_Moderne) |
+
+<a id="style-illuminated"></a>
+
+### [泥金装饰手抄本 · Illuminated manuscript](https://starvingarc.github.io/agent-ui-atlas/?family=illuminated&lang=zh)
+
+金色细线、彩色首字和手稿边饰围合长文。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [泥金装饰手抄本](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=illuminated-interface&lang=zh) | 彩饰手抄本、泥金手稿 | 金色细线、彩色首字和手稿边饰围合长文 | 数字手稿与文学目录 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#illuminated) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Illuminated_manuscript) |
+
+<a id="style-ikat"></a>
+
+### [伊卡特扎经织纹 · Ikat](https://starvingarc.github.io/agent-ui-atlas/?family=ikat&lang=zh)
+
+带有羽化边缘的色带沿织纹方向延展。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [伊卡特扎经织纹](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ikat-interface&lang=zh) | 絣织、扎经染、伊卡特 | 带有羽化边缘的色带沿织纹方向延展 | 样布册与家居系列 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#ikat) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Ikat) |
+
+<a id="style-azulejo"></a>
+
+### [葡式彩釉瓷砖 · Azulejo tilework](https://starvingarc.github.io/agent-ui-atlas/?family=azulejo&lang=zh)
+
+釉面方砖的网格中反复出现钴蓝花章与对角细节。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [葡式彩釉瓷砖](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=azulejo-interface&lang=zh) | 葡萄牙瓷砖、蓝白花砖 | 釉面方砖的网格中反复出现钴蓝花章与对角细节 | 建筑导览与活动日历 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#azulejo) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Azulejo) |
+
+<a id="style-porcelain"></a>
+
+### [青花瓷 · Blue-and-white porcelain](https://starvingarc.github.io/agent-ui-atlas/?family=porcelain&lang=zh)
+
+钴蓝线描与同心细边围住清透的白瓷表面。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [青花瓷](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=porcelain-interface&lang=zh) | 青花、青花釉下彩 | 钴蓝线描与同心细边围住清透的白瓷表面 | 器物标签与收藏档案 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#porcelain) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Blue_and_white_pottery) |
+
+<a id="style-sashiko"></a>
+
+### [刺子绣 · Sashiko stitching](https://starvingarc.github.io/agent-ui-atlas/?family=sashiko&lang=zh)
+
+浅色短针脚在靛蓝布面上构成匀整的几何连续纹。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [刺子绣](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=sashiko-interface&lang=zh) | 刺子织、日式刺子绣 | 浅色短针脚在靛蓝布面上构成匀整的几何连续纹 | 纹样库与工艺教程 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#sashiko) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Sashiko) |
+
+<a id="style-shibori"></a>
+
+### [绞缬染 · Shibori](https://starvingarc.github.io/agent-ui-atlas/?family=shibori&lang=zh)
+
+绑扎和折叠让布面形成晕染的靛蓝环与不规则浅色中心。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [绞缬染](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shibori-interface&lang=zh) | 日式扎染、绞染 | 绑扎和折叠让布面形成晕染的靛蓝环与不规则浅色中心 | 织物画廊与创意提示 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#shibori) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Shibori) |
 
 <a id="group-expressive"></a>
 
@@ -1627,6 +1992,67 @@
 | [故障广播](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=broadcast-glitch&lang=zh) | 故障广播 | CRT 深色背景、通道错位、阶梯式信号失真 | 音乐与活动网站、实验性媒体 | [预览](https://www.stylekit.top/styles/broadcast-glitch/showcase) (风格展示) | [规范](https://www.stylekit.top/api/styles/broadcast-glitch) |
 | [故障艺术风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=glitch-art&lang=zh) | 数字错误美学 | RGB 分离、错位叠层、噪点、扫描线和破碎过渡 | 音乐、游戏、科技文化和实验作品集 | [StyleKit 风格展示](https://www.stylekit.top/styles/glitch-art/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/glitch-art.ts) |
 
+<a id="style-dada"></a>
+
+### [达达主义 · Dada](https://starvingarc.github.io/agent-ui-atlas/?family=dada&lang=zh)
+
+现成印刷碎片与错位文字形成有意的视觉断裂。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [达达主义](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=dada-interface&lang=zh) | 达达派、达达拼贴 | 现成印刷碎片与错位文字形成有意的视觉断裂 | 艺术评论与展览目录 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#dada) · [MoMA · 视觉背景](https://www.moma.org/collection/terms/dada) |
+
+<a id="style-fauve"></a>
+
+### [野兽派 · Fauvism](https://starvingarc.github.io/agent-ui-atlas/?family=fauve&lang=zh)
+
+未经调和的强烈非写实色块与有力笔触共同塑形。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [野兽派](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fauve-interface&lang=zh) | 野兽主义、野兽派绘画 | 未经调和的强烈非写实色块与有力笔触共同塑形 | 绘画展厅与视觉叙事 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#fauve) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Fauvism) |
+
+<a id="style-psychedelic"></a>
+
+### [迷幻艺术 · Psychedelic art](https://starvingarc.github.io/agent-ui-atlas/?family=psychedelic&lang=zh)
+
+高饱和互补色带围绕主体卷曲起伏。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [迷幻艺术](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=psychedelic-interface&lang=zh) | 迷幻海报、迷幻风格 | 高饱和互补色带围绕主体卷曲起伏 | 音乐节展示与语音体验 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#psychedelic) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Psychedelic_art) |
+
+<a id="style-graffiti"></a>
+
+### [街头涂鸦 · Graffiti lettering](https://starvingarc.github.io/agent-ui-atlas/?family=graffiti&lang=zh)
+
+喷漆长线、记号笔外轮廓和错位阴影增强字形重量感。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [街头涂鸦](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-interface&lang=zh) | 喷漆字、涂鸦字体 | 喷漆长线、记号笔外轮廓和错位阴影增强字形重量感 | 街头文化与社区标签 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#graffiti) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Graffiti) |
+| [街头涂鸦风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-street&lang=zh) | 城市喷绘界面 | 喷漆肌理、马克笔字、水泥灰和荧光标签 | 街头服饰、音乐、活动和青年社区 | [StyleKit 风格展示](https://www.stylekit.top/styles/graffiti-street/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/graffiti-street.ts) |
+
+<a id="style-field"></a>
+
+### [色域绘画 · Color Field painting](https://starvingarc.github.io/agent-ui-atlas/?family=field&lang=zh)
+
+大块柔边色面控制画面节奏，几乎不使用线条。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [色域绘画](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=field-interface&lang=zh) | 大色域、色域画派 | 大块柔边色面控制画面节奏，几乎不使用线条 | 展览页面与氛围公告 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#field) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Color_field) |
+
+<a id="style-deconstruct"></a>
+
+### [解构主义 · Deconstructivism](https://starvingarc.github.io/agent-ui-atlas/?family=deconstruct&lang=zh)
+
+斜切与错位平面显露相互交错的轴线。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [解构主义](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=deconstruct-interface&lang=zh) | 解构设计、解构主义建筑 | 斜切与错位平面显露相互交错的轴线 | 实验作品集与分栏工作台 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#deconstruct) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Deconstructivism) |
+
 <a id="group-illustration"></a>
 
 ## 插画与造型
@@ -1641,7 +2067,6 @@
 |---|---|---|---|---|---|
 | [Autify 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=autify&lang=zh) | 日本品牌 · 软件产品 | Noto Sans JP、#00b398、圆角 4px | 软件产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/autify/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/autify/DESIGN.md) |
 | [田园浪漫风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cottagecore&lang=zh) | 手作田园界面 | 奶油纸色、植物细节、温柔衬线字和质朴肌理 | 生活方式、餐饮、手作、日记和温馨电商 | [StyleKit 风格展示](https://www.stylekit.top/styles/cottagecore/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cottagecore.ts) |
-| [街头涂鸦风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graffiti-street&lang=zh) | 城市喷绘界面 | 喷漆肌理、马克笔字、水泥灰和荧光标签 | 街头服饰、音乐、活动和青年社区 | [StyleKit 风格展示](https://www.stylekit.top/styles/graffiti-street/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/graffiti-street.ts) |
 | [MIMIGURI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mimiguri&lang=zh) | 日本品牌 · 创意作品集 | Tazugane Gothic、#dd0000、圆角 50px、胶囊形控件 | 创意作品集 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mimiguri/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mimiguri/DESIGN.md) |
 | [Minna no Ginko 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=minna-no-ginko&lang=zh) | 日本品牌 · 金融产品 | Hiragino Sans、#eeff00 | 金融产品 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/minna-no-ginko/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/minna-no-ginko/DESIGN.md) |
 | [NIPPON SHOKUBAI 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nippon-shokubai&lang=zh) | 日本品牌 · 工业产品目录 | Noto Sans JP、#009961 | 工业产品目录 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/nippon-shokubai/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/nippon-shokubai/DESIGN.md) |
@@ -1684,7 +2109,6 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [AIRI 动漫 AI 伴侣风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=airi-anime-ai-companion&lang=zh) | 赛博虚拟角色界面 | 动漫角色聚焦、柔和赛博光、沉浸式陪伴控件 | AI 伴侣、虚拟主播和角色优先 Agent | 暂未收录 | [AIRI](https://github.com/moeru-ai/airi) |
-| [赛璐璐渲染界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-shaded-ui&lang=zh) | 图形化卡通明暗 | 硬边阴影、描边形体和高饱和立体色 | 游戏、角色产品和趣味界面 | [StyleKit 风格展示](https://www.stylekit.top/styles/cel-shading/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cel-shading.ts) |
 | [赛博动漫风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cyber-anime&lang=zh) | 霓虹角色优先动漫界面 | 动漫角色、青紫灯光、全息面板和未来叠层 | AI 陪伴、游戏、粉丝工具和角色产品 | [StyleKit 风格展示](https://www.stylekit.top/styles/cyber-anime/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cyber-anime.ts) |
 | [吉卜力启发风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ghibli-inspired&lang=zh) | 手绘温馨奇幻界面 | 水彩场景、暖自然光、奇趣细节和温柔故事书字体 | 故事、旅行、温馨游戏和陪伴体验 | [StyleKit 风格展示](https://www.stylekit.top/styles/ghibli-style/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/ghibli-style.ts) |
 | [日式角色扮演游戏风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=jrpg&lang=zh) | 奇幻指令菜单界面 | 华丽边框、角色头像、水晶强调和分层状态面板 | 角色扮演工具、队伍看板和叙事游戏 | [StyleKit 风格展示](https://www.stylekit.top/styles/jrpg/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/jrpg.ts) |
@@ -1727,6 +2151,7 @@
 | [graniph 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=graniph&lang=zh) | 日本品牌参考、graniph | 多彩、波普、艺术感、休闲、亲和 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/graniph/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/graniph/DESIGN.md) |
 | [Intercom 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=intercom&lang=zh) | 友好对话式 SaaS | 友好蓝色、圆润对话模式 | 消息、客服和对话产品 | [设计样本](https://getdesign.md/design-md/intercom/preview.html) (风格展示) | [Intercom DESIGN.md](https://getdesign.md/intercom/design-md) |
 | [Jobright 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=jobright&lang=zh) | 产品界面 · 工作效率工具 | Titillium Web、#00f0a0、#000000、#ffffff | 工作效率工具 | [设计样本](https://getdesign.md/design-md/jobright/preview.html) (风格展示) | [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/jobright/DESIGN.md) |
+| [KATARIBA 教育公益](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=katariba&lang=zh) | 教育公益 | 倾斜照片面板、绿色标题与珊瑚色行动按钮 | 教育活动与志愿者招募 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/katariba/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/katariba/DESIGN.md) |
 | [Loom 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=loom&lang=zh) | 友好异步视频风格 | 柔紫色、大圆角卡片和以人为本的录制流程 | 视频协作、异步工作和创作者工具 | [设计样本](https://getdesign.md/design-md/loom/preview.html) (风格展示) | [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/loom/DESIGN.md) · [VoltAgent DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/loom/DESIGN.md) |
 | [LUSH 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lush&lang=zh) | 日本品牌参考、lush | 鲜明设计细节、趣味、沉浸感、暗色、多彩 | 日本市场界面、品牌参考、忠实复现 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/lush/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/lush/DESIGN.md) |
 | [Mercari 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mercari&lang=zh) | 亲和二手交易市场 | 明亮红、友好卡片和照片优先发布流程 | 市场、二手交易和消费电商 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/mercari/preview.html) (风格展示) | [Japanese DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/mercari/DESIGN.md) |
@@ -1796,6 +2221,87 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [印象派油画 UI](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=impressionist-oil-ui&lang=zh) | 绘画画布界面 | 可见笔触纹理、温暖画布、斑驳光影、颜料般的层叠景深 | 艺术家作品集、展览、文化和表现性叙事 | [StyleKit 风格展示](https://www.stylekit.top/styles/impressionist-oil/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/impressionist-oil.ts) |
+
+<a id="style-watercolor"></a>
+
+### [水彩晕染 · Watercolor wash](https://starvingarc.github.io/agent-ui-atlas/?family=watercolor&lang=zh)
+
+透明色层在不规则边缘积色，露出明亮纸底。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [水彩晕染](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=watercolor-interface&lang=zh) | 水彩、湿画法 | 透明色层在不规则边缘积色，露出明亮纸底 | 旅行手记与季节预订 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#watercolor) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Watercolor_painting) |
+
+<a id="style-pointillism"></a>
+
+### [点彩主义 · Pointillism](https://starvingarc.github.io/agent-ui-atlas/?family=pointillism&lang=zh)
+
+不同颜色的小笔触并置，远看形成连续的色块。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [点彩主义](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pointillism-interface&lang=zh) | 点描派、点彩画 | 不同颜色的小笔触并置，远看形成连续的色块 | 艺术收藏与季度报告 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#pointillism) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Pointillism) |
+
+<a id="style-low-poly"></a>
+
+### [低多边形建模 · Low-poly modeling](https://starvingarc.github.io/agent-ui-atlas/?family=low-poly&lang=zh)
+
+纯色三角面片以明暗差表现折面关系。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [低多边形建模](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=low-poly-interface&lang=zh) | 低多边形、低模风格 | 纯色三角面片以明暗差表现折面关系 | 地形浏览与地理看板 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#low-poly) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Low_poly) |
+
+<a id="style-voxel"></a>
+
+### [体素艺术 · Voxel art](https://starvingarc.github.io/agent-ui-atlas/?family=voxel&lang=zh)
+
+立方单元沿三维网格堆叠，轮廓呈阶梯状。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [体素艺术](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=voxel-interface&lang=zh) | 立体像素、方块体素 | 立方单元沿三维网格堆叠，轮廓呈阶梯状 | 积木编辑器与构建工具 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#voxel) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Voxel) |
+
+<a id="style-cel"></a>
+
+### [赛璐璐渲染 · Cel shading](https://starvingarc.github.io/agent-ui-atlas/?family=cel&lang=zh)
+
+明确的轮廓与硬边明暗分区压平立体体积。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [赛璐璐渲染](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-interface&lang=zh) | 卡通渲染、二分阴影 | 明确的轮廓与硬边明暗分区压平立体体积 | 角色工具与插画界面 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#cel) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Cel_shading) |
+| [赛璐璐渲染界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=cel-shaded-ui&lang=zh) | 图形化卡通明暗 | 硬边阴影、描边形体和高饱和立体色 | 游戏、角色产品和趣味界面 | [StyleKit 风格展示](https://www.stylekit.top/styles/cel-shading/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/cel-shading.ts) |
+
+<a id="style-line-art"></a>
+
+### [线描艺术 · Line art](https://starvingarc.github.io/agent-ui-atlas/?family=line-art&lang=zh)
+
+连续的轮廓在未填色的底面上勾勒形态。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [线描艺术](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=line-art-interface&lang=zh) | 线稿、白描、线描 | 连续的轮廓在未填色的底面上勾勒形态 | 写生簿与轻量编辑器 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#line-art) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Line_art) |
+
+<a id="style-hatch"></a>
+
+### [交叉排线 · Cross-hatching](https://starvingarc.github.io/agent-ui-atlas/?family=hatch&lang=zh)
+
+多组细密线条交叠，形成类似版刻的阶调。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [交叉排线](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=hatch-interface&lang=zh) | 蚀刻排线、交叉线描 | 多组细密线条交叠，形成类似版刻的阶调 | 科学笔记与图解文章 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#hatch) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Hatching) |
+
+<a id="style-scratchboard"></a>
+
+### [刮画 · Scratchboard](https://starvingarc.github.io/agent-ui-atlas/?family=scratchboard&lang=zh)
+
+细亮刻痕从浓黑墨底中显现。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [刮画](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=scratchboard-interface&lang=zh) | 刮板画、刮刻画 | 细亮刻痕从浓黑墨底中显现 | 博物学与过程叙事 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#scratchboard) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Scratchboard) |
 
 <a id="group-retro"></a>
 
@@ -1897,6 +2403,66 @@
 |---|---|---|---|---|---|
 | [VHS 录像带风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vhs-aesthetic&lang=zh) | 模拟录像错误界面 | 追踪噪点、时间戳叠层、褪色和横向扭曲 | 电影、音乐、复古媒体和恐怖体验 | [StyleKit 风格展示](https://www.stylekit.top/styles/vhs-aesthetic/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/vhs-aesthetic.ts) |
 
+<a id="style-ascii"></a>
+
+### [ASCII 字符画 · ASCII art](https://starvingarc.github.io/agent-ui-atlas/?family=ascii&lang=zh)
+
+图案与文字共用等宽字符网格。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [ASCII 字符画](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=ascii-interface&lang=zh) | 字符画、文本模式 | 图案与文字共用等宽字符网格 | 命令行工具与调试日志 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#ascii) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/ASCII_art) |
+
+<a id="style-web-one"></a>
+
+### [早期个人网页 · Early personal web](https://starvingarc.github.io/agent-ui-atlas/?family=web-one&lang=zh)
+
+蓝色下划线链接、斜面分隔线与平铺小背景构成早期主页。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [早期个人网页](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-one-interface&lang=zh) | 个人主页、古早网页 | 蓝色下划线链接、斜面分隔线与平铺小背景构成早期主页 | 个人索引与怀旧导航 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#web-one) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/GeoCities) |
+
+<a id="style-vector"></a>
+
+### [矢量显示器 · Vector display](https://starvingarc.github.io/agent-ui-atlas/?family=vector&lang=zh)
+
+细窄的发光路径悬浮在近黑屏幕上，内部不填色。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [矢量显示器](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=vector-interface&lang=zh) | 矢量屏、矢量街机 | 细窄的发光路径悬浮在近黑屏幕上，内部不填色 | 网络查看器与仪器显示屏 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#vector) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Vector_monitor) |
+
+<a id="style-lcd"></a>
+
+### [段码液晶屏 · Segment LCD](https://starvingarc.github.io/agent-ui-atlas/?family=lcd&lang=zh)
+
+分段数字与未点亮的浅色笔段叠在有底色的反射屏上。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [段码液晶屏](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=lcd-interface&lang=zh) | 七段数码管、液晶屏 | 分段数字与未点亮的浅色笔段叠在有底色的反射屏上 | 计时器、计算器与设备面板 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#lcd) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Seven-segment_display) |
+
+<a id="style-web-two"></a>
+
+### [Web 2.0 亮面风 · Web 2.0 gloss](https://starvingarc.github.io/agent-ui-atlas/?family=web-two&lang=zh)
+
+亮面渐变按钮、圆角面板和徽章从白底上凸起。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [Web 2.0 亮面风](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=web-two-interface&lang=zh) | 亮面按钮、水晶高光 | 亮面渐变按钮、圆角面板和徽章从白底上凸起 | 社区门户与注册页面 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#web-two) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Web_2.0) |
+
+<a id="style-pixel-matrix"></a>
+
+### [点阵显示 · Dot-matrix display](https://starvingarc.github.io/agent-ui-atlas/?family=pixel-matrix&lang=zh)
+
+发光单元均匀排布，形成块状标记与读数。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [点阵显示](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pixel-matrix-interface&lang=zh) | 点阵屏、发光点阵 | 发光单元均匀排布，形成块状标记与读数 | 交通标牌与信号仪表 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#pixel-matrix) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Dot-matrix_display) |
+
 <a id="group-future"></a>
 
 ## 未来与科幻美学
@@ -1981,6 +2547,26 @@
 | [全息风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=holographic&lang=zh) | 虹彩未来表面 | 棱镜渐变、半透明叠层、光谱高光和柔光 | 时尚、音乐、高端发布和概念界面 | [StyleKit 风格展示](https://www.stylekit.top/styles/holographic/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/holographic.ts) |
 | [彩色金属特效](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=metal-fx-chromatic&lang=zh) | 虹彩金属界面 | 彩色反射、抛光斜面和光谱高光 | 音乐、时尚和未来发布 | 暂未收录 | [Better Design](https://github.com/marvkr/better-design/tree/main/components/metal-fx-chromatic) |
 
+<a id="style-diesel"></a>
+
+### [柴油朋克 · Dieselpunk](https://starvingarc.github.io/agent-ui-atlas/?family=diesel&lang=zh)
+
+铆接外壳、暗金属和黄铜刻度构成架空机械仪表。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [柴油朋克](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=diesel-interface&lang=zh) | 柴油机朋克、重工业复古未来 | 铆接外壳、暗金属和黄铜刻度构成架空机械仪表 | 机械模拟与载具仪表 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#diesel) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Dieselpunk) |
+
+<a id="style-atomic"></a>
+
+### [原子时代设计 · Atomic Age design](https://starvingarc.github.io/agent-ui-atlas/?family=atomic&lang=zh)
+
+轨道椭圆、星芒与收尖造型传达太空时代的乐观气质。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [原子时代设计](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=atomic-interface&lang=zh) | 原子美学、太空时代平面 | 轨道椭圆、星芒与收尖造型传达太空时代的乐观气质 | 科普展陈与趣味看板 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#atomic) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Atomic_Age_(design)) |
+
 <a id="group-atmosphere"></a>
 
 ## 光影与氛围
@@ -1994,6 +2580,8 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [流体形态](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=fluid-matter&lang=zh) | 液态造型 | 黏稠水滴叠映在音量表周围 | 语音工具与音频可视化 | 暂未收录 | [UI Design Gallery](https://github.com/MdSagorMunshi/UIDesignGallery/blob/37d6feb41d8e15f4e7576b2f21a721534a5095de/index.html#L908) |
+| [大阪海游馆](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=kaiyukan&lang=zh) | 水族馆 | 深海渐变配合大幅度的不对称圆角 | 水族馆参观与展览导览 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/kaiyukan/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/kaiyukan/DESIGN.md) |
+| [Pipecat 语音界面组件](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=pipecat-ui&lang=zh) | 实时通话组件 | 悬浮转录覆盖在设备、静音与共享控件上方 | 在实时通话中同步显示文字 | 暂未收录 | [pipecat-ai/voice-ui-kit](https://github.com/pipecat-ai/voice-ui-kit) |
 
 <a id="style-cinema"></a>
 
@@ -2047,6 +2635,7 @@
 | [HALEKULANI OKINAWA 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=halekulani-okinawa&lang=zh) | 日本品牌 · 旅行与酒店 | Web、#5ea4bf | 旅行与酒店 | [界面样本](https://kzhrknt.github.io/awesome-design-md-jp/design-md/halekulani-okinawa/preview.html) (风格展示) | [DESIGN.md](https://github.com/kzhrknt/awesome-design-md-jp/blob/main/design-md/halekulani-okinawa/DESIGN.md) |
 | [网格渐变](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=mesh-gradient&lang=zh) | 渐变网格 | 多处色彩锚点在浅色输入框后平滑过渡 | 创作助手和产品引导 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/gradients/style.md) |
 | [现代渐变风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=modern-gradient&lang=zh) | 当代柔和渐变产品界面 | 平滑色场、干净卡片、友好字体和精致深度 | SaaS、移动产品、引导和现代品牌网站 | [StyleKit 风格展示](https://www.stylekit.top/styles/modern-gradient/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/modern-gradient.ts) · [TypeUI Skill](https://github.com/bergside/awesome-design-skills/tree/main/skills/gradient) |
+| [nivo](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=nivo&lang=zh) | 数据关系图 | 带状连线沿圆周连接不同类别 | 比较组别间流量 | [弦图示例](https://nivo.rocks/chord/) (风格展示) | [组件文档](https://nivo.rocks/components/) |
 | [Renault 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=renault&lang=zh) | 极光渐变无圆角 | 鲜艳极光渐变、锐利无圆角控件、大胆字体 | 汽车和表达型产品营销 | [设计样本](https://getdesign.md/design-md/renault/preview.html) (风格展示) | [Renault DESIGN.md](https://getdesign.md/renault/design-md) |
 | [Roku 风格](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=roku&lang=zh) | 远距流媒体界面 | 大焦点状态、横向媒体轨道和遥控器优先导航 | 电视应用、媒体浏览和客厅体验 | 暂未收录 | [TypeUI](https://github.com/bergside/awesome-design-skills/tree/main/skills/roku) |
 | [着色器渐变界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=shader-gradient&lang=zh) | 实时流体色场 | GPU 渐变、发光噪声和平滑演化有机色 | AI 发布、音乐和表达型主视觉 | [StyleKit 风格展示](https://www.stylekit.top/styles/shader-gradient/showcase) (风格展示) | [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/shader-gradient.ts) |
@@ -2064,6 +2653,8 @@
 | [烟雾光效](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=smoke-ui&lang=zh) | 烟雾 | 多层雾状光带沿语音指示器边缘起伏 | 音频工具与语音会话 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/smoke/style.md) |
 | [极光玻璃](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aurora-glass&lang=zh) | 极光毛玻璃 | 磨砂输入框下透出紫色和薄荷色光晕 | 聊天助手与创意工具 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/auroraGlass/style.md) |
 | [极光界面](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aurora-ui&lang=zh) | 发光网格渐变界面 | 流动青紫渐变、氛围深度和缓慢色彩变形 | SaaS 主视觉、音乐、生活方式和高端创意产品 | [StyleKit 风格展示](https://www.stylekit.top/styles/neon-gradient/showcase) (风格展示) | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/styles.csv) · [StyleKit](https://github.com/AnxForever/stylekit/blob/main/lib/styles/neon-gradient.ts) |
+| [LiveKit 语音助手起步示例](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=agents-starter&lang=zh) | 语音助手起步模板 | 声音图形搭配转录区与紧凑通话栏 | 制作能辨认发言轮次的语音助手 | 暂未收录 | [livekit-examples/agent-starter-react](https://github.com/livekit-examples/agent-starter-react) |
+| [OpenAI 实时语音智能体](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=voice-agent-openai&lang=zh) | 实时语音交接 | 转录中的限制提示与可查阅的事件记录互相配合 | 解释被中断的语音轮次 | 暂未收录 | [openai/openai-realtime-agents](https://github.com/openai/openai-realtime-agents) |
 
 <a id="style-liminal"></a>
 
@@ -2074,6 +2665,76 @@
 | 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
 |---|---|---|---|---|---|
 | [阈限空间](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=liminal-space&lang=zh) | 阈限空间 | 空旷走廊的门框向暗处的消失点收拢 | 展览入口与叙事网站 | 暂未收录 | [UI Styles](https://github.com/chrzamz/ui-styles-skill/blob/672f50d1fcfb90fb0365ef04eed23024da68b27e/prompts/visual/liminalSpace/style.md) |
+
+<a id="style-infrared"></a>
+
+### [伪彩红外摄影 · False-color infrared](https://starvingarc.github.io/agent-ui-atlas/?family=infrared&lang=zh)
+
+玫红植被与冷青阴影改变熟悉的景物色彩。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [伪彩红外摄影](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=infrared-interface&lang=zh) | 红外假彩色、红外摄影 | 玫红植被与冷青阴影改变熟悉的景物色彩 | 摄影工具与风景档案 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#infrared) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Infrared_photography) |
+
+<a id="style-chiaroscuro"></a>
+
+### [明暗对照法 · Chiaroscuro](https://starvingarc.github.io/agent-ui-atlas/?family=chiaroscuro&lang=zh)
+
+定向光线在大片深影里塑造局部主体。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [明暗对照法](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=chiaroscuro-interface&lang=zh) | 明暗法、强明暗对比 | 定向光线在大片深影里塑造局部主体 | 博物馆叙事与戏剧阅读 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#chiaroscuro) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Chiaroscuro) |
+
+<a id="style-high-key"></a>
+
+### [高调布光 · High-key lighting](https://starvingarc.github.io/agent-ui-atlas/?family=high-key&lang=zh)
+
+明亮的表面与柔影让画面主体接近白色。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [高调布光](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=high-key-interface&lang=zh) | 高调摄影、高明度光效 | 明亮的表面与柔影让画面主体接近白色 | 影棚作品与明亮阅读界面 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#high-key) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/High-key_lighting) |
+
+<a id="style-marbling"></a>
+
+### [大理石纹纸 · Paper marbling](https://starvingarc.github.io/agent-ui-atlas/?family=marbling&lang=zh)
+
+纤细旋纹把多种颜色折叠在不规则的纸面上。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [大理石纹纸](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=marbling-interface&lang=zh) | 水拓画、浮水印花、墨流 | 纤细旋纹把多种颜色折叠在不规则的纸面上 | 书籍装帧与声音收藏 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#marbling) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Paper_marbling) |
+
+<a id="style-photogram"></a>
+
+### [物影摄影 · Photogram](https://starvingarc.github.io/agent-ui-atlas/?family=photogram&lang=zh)
+
+柔边负像轮廓在暗底上显露物体外形。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [物影摄影](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=photogram-interface&lang=zh) | 物影照片、无相机摄影 | 柔边负像轮廓在暗底上显露物体外形 | 摄影展览与艺术家简介 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#photogram) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Photogram) |
+
+<a id="style-aerography"></a>
+
+### [喷绘插画 · Airbrush illustration](https://starvingarc.github.io/agent-ui-atlas/?family=aerography&lang=zh)
+
+喷雾式高光与漫散阴影让柔和色域显出圆润体积。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [喷绘插画](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=aerography-interface&lang=zh) | 喷笔画、喷枪渐变 | 喷雾式高光与漫散阴影让柔和色域显出圆润体积 | 个性化设置与创意工具 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#aerography) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Airbrush) |
+
+<a id="style-neon-sign"></a>
+
+### [霓虹灯牌 · Neon signage](https://starvingarc.github.io/agent-ui-atlas/?family=neon-sign&lang=zh)
+
+亮色灯芯与多层光晕在暗墙上勾出弯管灯牌。
+
+| 案例 | 别名 | 视觉特征 | 适合场景 | 预览 / 体验 | Agent 可用资源 |
+|---|---|---|---|---|---|
+| [霓虹灯牌](https://starvingarc.github.io/agent-ui-atlas/?view=library&style=neon-sign-interface&lang=zh) | 霓虹灯管、霓虹招牌 | 亮色灯芯与多层光晕在暗墙上勾出弯管灯牌 | 夜生活指南与直播音频 | 暂未收录 | [界面设计要点](https://github.com/starvingarc/agent-ui-atlas/blob/main/docs/visual-languages.md#neon-sign) · [Wikipedia · 视觉背景](https://en.wikipedia.org/wiki/Neon_sign) |
 
 <a id="image-layers"></a>
 
