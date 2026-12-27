@@ -1,4 +1,4 @@
-// Inlined with markup.js and search.js in one module by scripts/index.html.
+// Inlined with markup.js and search.js in one closure by scripts/index.html.
 const esc = escapeHTML
 const $ = (s) => document.querySelector(s)
 const paths = {
@@ -368,7 +368,7 @@ function filterMenu(key) {
      <div class="choices" role="group" aria-label="${title}">
      ${Object.keys(dictionary).length > 8 ? `<input type="search" class="find-tag" aria-label="${placeholder}" placeholder="${placeholder}" autocomplete="off">` : ''}
      <div class="choice-list">${entries}</div>
-     <p hidden>${t('No matching tags', '找不到匹配的标签')}</p>
+     <p role="status" hidden></p>
      <div class="menu-foot">
        <button data-action="unselect" data-key="${key}">${t('Clear', '清除')}</button>
        <button data-action="done" class="done">${t('Done', '完成')}</button>
@@ -412,7 +412,31 @@ function findTag(input) {
   }
   for (const section of menu.querySelectorAll('section'))
     section.hidden = !section.querySelector('.choice:not([hidden])')
-  menu.querySelector('p').hidden = !!menu.querySelector('.choice:not([hidden])')
+  const status = menu.querySelector('p')
+  status.hidden = !!menu.querySelector('.choice:not([hidden])')
+  if (!status.hidden)
+    status.textContent =
+      !lookup && document.readyState === 'loading'
+        ? t('Searching aliases…', '正在查找别名…')
+        : t('No matching tags', '找不到匹配的标签')
+}
+
+function finishFilters() {
+  // Only the labels and groups are needed for the initial menus. Keep any
+  // input entered while the end of the HTML response was still in flight.
+  if (!lookup) {
+    let aliases
+    try {
+      aliases = JSON.parse($('#aliases')?.textContent)
+    } catch {
+      // A truncated response can still start the deck. The full index also has aliases.
+      return
+    }
+    for (const [field, tags] of Object.entries(aliases))
+      for (const [id, terms] of Object.entries(tags)) catalog[field][id].aliases = terms
+  }
+  const input = $('.facet[open] .find-tag')
+  if (input?.value) findTag(input)
 }
 const indexGroups = () =>
   directory === 'components' ? catalog.component_groups : catalog.style_groups
@@ -1488,6 +1512,7 @@ async function loadLibrary() {
   // cards, filters, or even views while the catalog was in flight.
   $('#grid').removeAttribute('aria-busy')
   delete $('#grid').dataset.state
+  finishFilters()
   if (active) showGuidance()
   if (!listView) return
   if (pendingTheme) {
@@ -1507,6 +1532,7 @@ function start() {
   catalog = JSON.parse($('#featured').textContent)
   byId = new Map(catalog.styles.map((a) => [a.id, a]))
   cards = catalog.deck.map((id) => byId.get(id))
+  document.addEventListener('DOMContentLoaded', finishFilters, { once: true })
   bind()
   $('#startup').hidden = true
   $('header').hidden = false

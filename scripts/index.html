@@ -41,18 +41,15 @@
       if ([...entry.keys()].every((key) => key === 'lang' || key === 'v')) {
         Object.assign(preload, { as: 'image', href: 'deck-preview.webp' })
         document.head.append(preload)
-      } else if (['library', 'styles', 'components'].includes(entry.get('view'))) {
+      } else if (
+        ['library', 'styles', 'components'].includes(entry.get('view')) ||
+        ['type', 'q', 'family', 'tone', 'layout', 'trait', 'component', 'theme'].some((k) => entry.get(k))
+      ) {
         Object.assign(preload, { as: 'fetch', href: 'atlas.json?v=6', crossOrigin: 'anonymous' })
         document.head.append(preload)
       }
     </script>
     <style>{{atlas.css}}</style>
-    <script type="application/json" id="featured">{{featured}}</script>
-    <script type="module">
-      {{markup.js}}
-      {{search.js}}
-      {{atlas.js}}
-    </script>
   </head>
   <body>
     <div id="theme-art" class="demo-ui" aria-hidden="true" hidden></div>
@@ -116,6 +113,17 @@
     </main>
     <dialog aria-labelledby="record-title" id="details"></dialog>
     <div id="toast" role="status"></div>
+    <script type="application/json" id="featured">{{featured}}</script>
+    <!-- Start as soon as the controls arrive. WebKit defers inline modules until EOF. -->
+    <script id="boot">
+      (() => {
+        'use strict'
+        {{markup.js}}
+        {{search.js}}
+        {{atlas.js}}
+      })()
+    </script>
+    <script type="application/json" id="aliases">{{aliases}}</script>
     <noscript>
       <style>
         #startup,

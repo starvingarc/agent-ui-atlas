@@ -459,7 +459,11 @@ def render_guides(catalog: dict) -> str:
 def featured_catalog(catalog: dict) -> dict:
     """Everything needed to browse the deck and copy a complete brief before search loads."""
     by_id = {a["id"]: a for a in catalog["styles"]}
-    cards = [by_id[key] for key in catalog["deck"]]
+    # Search-only fields on individual cards already travel with the full index.
+    cards = [
+        {k: v for k, v in by_id[key].items() if k not in ("aliases", "keywords", "sort_key")}
+        for key in catalog["deck"]
+    ]
     layers = [a for a in catalog["styles"] if a["category"].endswith("_layer")]
     fields = ("id", "category", "name", "visual_cues", "resources", "skill_overrides")
     needed = {key for a in cards + layers for key in a.get("skill_overrides", [])}
@@ -491,11 +495,24 @@ def render_home(catalog: dict) -> str:
     for asset in ("atlas.css", "markup.js", "search.js", "atlas.js"):
         source = (ROOT / "docs" / asset).read_text(encoding="utf-8")
         if asset.endswith(".js"):
+            # The page shares the same declarations as the standalone ES modules.
+            source = "\n".join(line.removeprefix("export ") for line in source.splitlines())
             source = jsmin(source)
         template = template.replace("{{" + asset + "}}", source)
-    data = json.dumps(featured_catalog(catalog), ensure_ascii=False, separators=(",", ":"))
-    # Catalog text is data, including any literal HTML or closing script tags.
-    return template.replace("{{featured}}", data.replace("<", r"\u003c"))
+    # Keep the filter aliases in this response, after the interactive deck.
+    featured = featured_catalog(catalog)
+    aliases = {
+        field: {key: tag.pop("aliases") for key, tag in featured[field].items() if "aliases" in tag}
+        for field in ("families", "tones", "layouts", "traits", "components")
+    }
+
+    def inline(value: dict) -> str:
+        # Catalog text can contain literal HTML, closing script tags and template markers.
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+    head, rest = template.split("{{featured}}")
+    body, tail = rest.split("{{aliases}}")
+    return head + inline(featured) + body + inline(aliases) + tail
 
 
 def main() -> int:

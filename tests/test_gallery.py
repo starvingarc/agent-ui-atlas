@@ -30,7 +30,9 @@ class TestGallery(unittest.TestCase):
         full = {a["id"]: a for a in self.catalog["styles"]}
         self.assertEqual(data["deck"], self.catalog["deck"])
         for key in data["deck"]:
-            self.assertEqual(by_id[key], full[key])
+            self.assertEqual(by_id[key], {
+                k: v for k, v in full[key].items() if k not in ("aliases", "keywords", "sort_key")
+            })
             family = by_id[key]["families"][0]
             self.assertEqual(data["families"][family]["guidance"],
                              self.catalog["families"][family]["guidance"])
@@ -52,16 +54,33 @@ class TestGallery(unittest.TestCase):
     def test_home_is_self_contained_and_catalog_text_cannot_end_the_data_element(self):
         catalog = copy.deepcopy(self.catalog)
         card = next(s for s in catalog["styles"] if s["id"] == catalog["deck"][0])
-        card["name"]["en"] = 'A </script><div> & "B"'
+        card["name"]["en"] = 'A </script><div> & "B" {{aliases}}'
+        catalog["components"]["approval"]["aliases"].append("</script>{{featured}}")
         html = render_home(catalog)
         embedded = html.split('<script type="application/json" id="featured">')[1].split("</script>")[0]
-        self.assertEqual(json.loads(embedded), featured_catalog(catalog))
-        self.assertNotIn("<", embedded)
+        aliases = html.split('<script type="application/json" id="aliases">')[1].split("</script>")[0]
+        self.assertNotIn("<", embedded + aliases)
+        data = json.loads(embedded)
+        for field, tags in json.loads(aliases).items():
+            for key, terms in tags.items():
+                self.assertNotIn("aliases", data[field][key])
+                data[field][key]["aliases"] = terms
+        self.assertEqual(data, featured_catalog(catalog))
         self.assertNotRegex(html, r"<script\b[^>]*\bsrc=")
         self.assertNotRegex(html, r'<link\b[^>]*rel="stylesheet"')
         self.assertNotIn("{{atlas.", html)
         # Leave headroom for small changes while catching accidental inclusion of all records.
         self.assertLess(len(gzip.compress(html.encode())), 64 * 1024)
+
+    def test_deck_starts_before_aliases_arrive(self):
+        html = render_home(self.catalog)
+        before, after = html.split('<script id="boot">')
+        startup, tail = after.split("</script>", 1)
+        for control in ("next", "details", "query", "toast", "featured"):
+            self.assertIn(f'id="{control}"', before)
+        self.assertIn("start()", startup)
+        self.assertIn('id="aliases"', tail)
+        self.assertLess(len(gzip.compress((before + startup).encode())), 52 * 1024)
 
     def test_bad_gallery_entries_fail_validation(self):
         fixture = copy.deepcopy(self.catalog)

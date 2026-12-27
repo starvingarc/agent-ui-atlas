@@ -22,12 +22,12 @@ const find = (input = '', query = '', kind = '') => lookup.search(input, filters
 const ids = (...args) => find(...args).matches.map((a) => a.id)
 const sorted = (...args) => ids(...args).sort()
 
-test('the generated home module parses without a blocking import', () => {
+test('the streamed deck runs as a classic script without a blocking import', () => {
   const html = readFileSync(new URL('index.html', docs), 'utf8')
-  const [, entry] = html.match(/<script type="module">([\s\S]+?)<\/script>/)
+  const [, entry] = html.match(/<script id="boot">([\s\S]+?)<\/script>/)
   assert.doesNotMatch(entry, /^\s*import\s/m)
   assert.doesNotMatch(entry, /\{\{[\w.]+\}\}/)
-  execFileSync(process.execPath, ['--input-type=module', '--check'], { input: entry })
+  execFileSync(process.execPath, ['--input-type=commonjs', '--check'], { input: entry })
 })
 
 test('every term in both languages returns its representative and every style has a directory entry', () => {
